@@ -398,379 +398,182 @@ function HistoryView({ runs, onReplay }: { runs: LiveRun[]; onReplay: (datasetId
 }
 
 /**
- * The step bar under every pipeline page.
- *
- * Two problems it closes: the pages dead-ended unless you went back to the
- * sidebar, and `Step` answered a finished run with a toast and no visible
- * change. Every pipeline page now carries previous / next and one sentence
- * saying what this stage has recorded and what to do next.
- */
-/**
-
  * Pipeline dock.
-
  *
-
  * The step bar used to be a sticky slab across the bottom of every pipeline
-
  * page, so it sat on top of the score ring or chart a reader was looking at.
-
- * It is now a small launcher above the activity terminal: closed by default,
-
- * and it expands to the same previous / next / record actions plus the whole
-
- * ten-stage rail, which can be jumped from directly. Nothing is pinned over
-
- * the page until the reader asks for it.
-
+ * It is now a small tab on the right edge: closed by default, it opens to the
+ * same previous / next / record actions plus the whole ten-stage rail, which
+ * can be jumped from directly. Nothing is pinned over the page until the
+ * reader asks for it.
  */
-
 function PipelineDock({
-
   view,
-
   stageStatus,
-
   allDone,
-
   busy,
-
   doneIds,
-
   onNavigate,
-
   onStep,
-
 }: {
-
   view: NavId;
-
   stageStatus: string;
-
   allDone: boolean;
-
   busy: boolean;
-
   doneIds: string[];
-
   onNavigate: (view: NavId) => void;
-
   onStep: () => void;
-
 }) {
-
   const [open, setOpen] = useState(false);
-
   const wrapRef = useRef<HTMLDivElement>(null);
-
   const index = pipelineStages.findIndex(stage => stage.id === view);
-
   const stageKeyOf = (stage: (typeof pipelineStages)[number]) => STAGE_KEY_BY_VIEW[stage.id] ?? stage.id;
-
-
-
   // Moving to another page is navigation, not a request to keep this panel open
-
   // on top of the page the reader just arrived at.
-
   useEffect(() => {
-
     setOpen(false);
-
   }, [view]);
-
-
-
   // Escape and a click anywhere else close it, the way every other popover in
-
   // the shell behaves.
-
   useEffect(() => {
-
     if (!open) return;
-
     const onKey = (event: KeyboardEvent) => {
-
       if (event.key === "Escape") setOpen(false);
-
     };
-
     const onPointer = (event: PointerEvent) => {
-
       const node = wrapRef.current;
-
       if (node && event.target instanceof Node && !node.contains(event.target)) setOpen(false);
-
     };
-
     document.addEventListener("keydown", onKey);
-
     document.addEventListener("pointerdown", onPointer);
-
     return () => {
-
       document.removeEventListener("keydown", onKey);
-
       document.removeEventListener("pointerdown", onPointer);
-
     };
-
   }, [open]);
-
-
-
   if (index < 0) return null;
-
   const stage = pipelineStages[index];
-
   const previous = pipelineStages[index - 1];
-
   const next = pipelineStages[index + 1];
-
   const recorded = stageStatus === "completed";
-
   const doneCount = pipelineStages.filter(item => doneIds.includes(stageKeyOf(item))).length;
-
   const ringLength = 2 * Math.PI * 12.5;
-
   const label = `${stage.label} · step ${index + 1} of ${pipelineStages.length}`;
-
-
-
   return (
-
     <div className={`pipeline-dock ${open ? "is-open" : ""}`} ref={wrapRef}>
-
       {open ? (
-
         <section className="pipeline-dock__panel" role="dialog" aria-label="Pipeline steps">
-
           <header className="pipeline-dock__head">
-
             <div className="pipeline-dock__title">
-
               <span className="pipeline-dock__eyebrow">Pipeline</span>
-
               <strong>
-
                 <span className="mono-note">{stage.short}</span> {stage.label}
-
               </strong>
-
             </div>
-
             <div className="pipeline-dock__head-right">
-
               <span className={`pipeline-dock__state ${recorded ? "is-recorded" : ""}`}>
-
                 {recorded ? "Recorded" : "Not recorded"}
-
               </span>
-
               <button
-
                 type="button"
-
                 className="pipeline-dock__close"
-
                 aria-label="Close pipeline steps"
-
                 onClick={() => setOpen(false)}
-
               >
-
                 <X size={13} />
-
               </button>
-
             </div>
-
           </header>
-
-
-
           <p className="pipeline-dock__hint">
-
             {recorded
-
               ? allDone
-
                 ? "All ten stages are recorded. Open the report, or start a new run."
-
                 : `${stage.label} is recorded. Continue to ${next?.label ?? "the report"}.`
-
               : `${stage.label} has not been recorded yet. Record it, then continue.`}
-
           </p>
-
-
-
           <ol className="pipeline-dock__rail" aria-label="Ten pipeline stages">
-
             {pipelineStages.map((item, i) => {
-
               const done = doneIds.includes(stageKeyOf(item));
-
               return (
-
                 <li key={item.id}>
-
                   <button
-
                     type="button"
-
                     className={`pipeline-dock__seg ${done ? "is-done" : ""} ${i === index ? "is-current" : ""}`}
-
                     onClick={() => onNavigate(item.id)}
-
                     title={`${item.short} · ${item.label}${done ? " (recorded)" : ""}`}
-
                     aria-label={`Stage ${i + 1}, ${item.label}${done ? ", recorded" : ""}`}
-
                     aria-current={i === index ? "step" : undefined}
-
                   >
-
                     {done ? <Check size={10} /> : item.short}
-
                   </button>
-
                 </li>
-
               );
-
             })}
-
           </ol>
-
-
-
           <footer className="pipeline-dock__foot">
-
             <button
-
               type="button"
-
               className="pipeline-dock__ghost"
-
               onClick={() => previous && onNavigate(previous.id)}
-
               disabled={!previous}
-
             >
-
               <ChevronLeft size={13} />
-
               <span>{previous ? previous.label : "Start"}</span>
-
             </button>
-
             {!recorded ? (
-
               <button type="button" className="pipeline-dock__primary" onClick={onStep} disabled={busy}>
-
                 <Play size={11} /> {busy ? "Running…" : "Record stage"}
-
               </button>
-
             ) : allDone ? (
-
               <button type="button" className="pipeline-dock__primary" onClick={() => onNavigate("reports")}>
-
                 Open report <ChevronRight size={12} />
-
               </button>
-
             ) : null}
-
             <button
-
               type="button"
-
               className="pipeline-dock__ghost"
-
               onClick={() => next && onNavigate(next.id)}
-
               disabled={!next}
-
             >
-
               <span>{next ? next.label : "End"}</span>
-
               <ChevronRight size={13} />
-
             </button>
-
           </footer>
-
         </section>
-
       ) : null}
-
-
-
       <button
-
         type="button"
-
         className="pipeline-dock__launcher"
-
         onClick={() => setOpen(value => !value)}
-
         aria-expanded={open}
-
         aria-haspopup="dialog"
-
         aria-label={`${label}. Open pipeline steps`}
-
         title={label}
-
       >
-
         <span className="pipeline-dock__badge">
-
           <svg className="pipeline-dock__ring" viewBox="0 0 30 30" aria-hidden="true">
-
             <circle className="pipeline-dock__ring-track" cx="15" cy="15" r="12.5" />
-
             <circle
-
               className="pipeline-dock__ring-value"
-
               cx="15"
-
               cy="15"
-
               r="12.5"
-
               strokeDasharray={ringLength}
-
               strokeDashoffset={ringLength * (1 - doneCount / pipelineStages.length)}
-
             />
-
           </svg>
-
           {allDone ? <Check size={13} /> : <Layers3 size={13} />}
-
         </span>
-
                 <span className="pipeline-dock__label">
           <strong>
             {doneCount}/{pipelineStages.length}
           </strong>
         </span>
         {open ? <ChevronRight size={13} /> : <ChevronLeft size={13} />}
-
       </button>
-
     </div>
-
   );
-
 }
-
-
 
 function NotificationsView() {
   // The recorded `operation` is always the audit action ("execute"), so the
@@ -931,508 +734,244 @@ function SoundPlayer({ kind, onPlay, when = true }: SoundPlayerProps) {
 }
 
 function SignInView({ onEnter }: { onEnter: () => void }) {
-
   // Prefilled with the seeded workspace account so a demonstration never starts
-
   // with an unknown credential set. See docs/STATUS.md for the seed.
-
   const [email, setEmail] = useState("admin@ecomind.ai");
-
   const [password, setPassword] = useState("admin123");
-
   const [showPassword, setShowPassword] = useState(false);
-
   const [error, setError] = useState("");
-
   const [busy, setBusy] = useState(false);
-
   const [focused, setFocused] = useState<"email" | "password" | null>(null);
-
   /** Register a brand-new workspace account (the backend has no SSO flow). */
-
   const createAccount = async () => {
-
     if (busy) return;
-
     setBusy(true);
-
     setError("");
-
     const pass = password || "Passw0rd!";
-
     try {
-
       await auth.register(email, pass, email.split("@")[0] || "Analyst");
-
       playCompletionChime();
-
       onEnter();
-
     } catch (err) {
-
       setError(err instanceof Error ? err.message : "Account creation failed. Check the API is running.");
-
     } finally {
-
       setBusy(false);
-
     }
-
   };
-
   const submit = async () => {
-
     if (busy) return;
-
     if (!password) {
-
       setError("Enter your password to continue.");
-
       return;
-
     }
-
     setBusy(true);
-
     setError("");
-
     try {
-
       await auth.login(email, password);
-
       playCompletionChime();
-
       onEnter();
-
     } catch (err) {
-
       const status = (err as { status?: number }).status;
-
       setError(
-
         status === 401 || status === 400
-
           ? "Those credentials were not accepted. Check the email and password, or create a new workspace account."
-
           : err instanceof Error
-
             ? err.message
-
             : "Sign in failed. Check the API is running."
-
       );
-
     } finally {
-
       setBusy(false);
-
     }
-
   };
-
   return (
-
     <div className="auth">
-
       {/* One atmosphere layer behind both columns: aurora, grid, scan sweep and
-
           the energy trace the product itself draws. Pure CSS/SVG, no assets. */}
-
       <div className="auth-atmos" aria-hidden="true">
-
         <span className="auth-atmos__grid" />
-
         <span className="auth-atmos__glow auth-atmos__glow--mint" />
-
         <span className="auth-atmos__glow auth-atmos__glow--teal" />
-
         <span className="auth-atmos__sweep" />
-
         <svg className="auth-atmos__wave" viewBox="0 0 1440 260" preserveAspectRatio="none">
-
           <path
-
             className="auth-atmos__wave-fill"
-
             d="M0 168 C 150 168 214 92 366 118 C 512 143 566 214 720 190 C 872 166 930 74 1080 92 C 1214 108 1310 176 1440 152 L1440 260 L0 260 Z"
-
           />
-
           <path
-
             className="auth-atmos__wave-line"
-
             d="M0 168 C 150 168 214 92 366 118 C 512 143 566 214 720 190 C 872 166 930 74 1080 92 C 1214 108 1310 176 1440 152"
-
           />
-
         </svg>
-
       </div>
-
-
-
       <section className="auth-story">
-
         <header className="auth-story__head">
-
           <span className="auth-brand">
-
             <span className="auth-brand__mark">
-
               <EcoMindMark size={24} />
-
             </span>
-
             <strong>EcoMind</strong>
-
             <small>AI</small>
-
           </span>
-
           <span className="auth-flag">
-
             <span className="status-dot status-dot--lime" />
-
             Systems online
-
           </span>
-
         </header>
-
-
-
         <div className="auth-story__body">
-
           <p className="auth-eyebrow">
-
             <span aria-hidden="true" />
-
             Energy intelligence, end to end
-
           </p>
-
           <h1>
-
             Every kilowatt,
-
             <br />
-
             <em>explained.</em>
-
           </h1>
-
           <p className="auth-lede">
-
             A ten-stage pipeline turns a raw meter export into an auditable operating decision — quality,
-
             anomalies, forecasts and savings, each one recorded with the evidence behind it.
-
           </p>
-
-
-
           <ul className="auth-metrics">
-
             <li>
-
               <strong>10</strong>
-
               <span>recorded stages</span>
-
             </li>
-
             <li>
-
               <strong>6</strong>
-
               <span>quality rules</span>
-
             </li>
-
             <li>
-
               <strong>100%</strong>
-
               <span>raw rows kept</span>
-
             </li>
-
           </ul>
-
-
-
           <div className="auth-rail" aria-hidden="true">
-
             <div className="auth-rail__track">
-
               {pipelineStages.map((stage, i) => (
-
                 <span key={stage.id} style={{ animationDelay: `${(i * 0.24).toFixed(2)}s` }} />
-
               ))}
-
             </div>
-
             <div className="auth-rail__labels">
-
               <span>Ingest</span>
-
               <span>Validate</span>
-
               <span>Model</span>
-
               <span>Decide</span>
-
             </div>
-
           </div>
-
         </div>
-
-
-
         <footer className="auth-story__foot">
-
           <span>
-
             <ShieldCheck size={12} />
-
             Source never rewritten
-
           </span>
-
           <span>
-
             <LockKeyhole size={12} />
-
             Bearer-token scoped API
-
           </span>
-
           <span>
-
             <DatabaseZap size={12} />
-
             Build{" "}{__BUILD_STAMP__}
-
           </span>
-
         </footer>
-
       </section>
-
-
-
       <section className="auth-panel">
-
         <div className="auth-card">
-
           <span className="auth-card__beam" aria-hidden="true" />
-
           <header className="auth-card__head">
-
             <span className="auth-card__mark">
-
               <EcoMindMark size={22} />
-
             </span>
-
             <div>
-
               <h2>Welcome back</h2>
-
               <p>Sign in to your energy workspace</p>
-
             </div>
-
           </header>
-
-
-
           <form
-
             onSubmit={event => {
-
               event.preventDefault();
-
               void submit();
-
             }}
-
           >
-
             <div className="auth-field">
-
               <label htmlFor="auth-email">Work email</label>
-
               <div className={`auth-input ${focused === "email" ? "is-focused" : ""}`}>
-
                 <Mail size={15} />
-
                 <input
-
                   id="auth-email"
-
                   value={email}
-
                   onFocus={() => setFocused("email")}
-
                   onBlur={() => setFocused(null)}
-
                   onChange={event => setEmail(event.target.value)}
-
                   type="email"
-
                   autoComplete="username"
-
                   placeholder="you@company.com"
-
                 />
-
               </div>
-
             </div>
-
-
-
             <div className="auth-field">
-
               <label htmlFor="auth-password">Password</label>
-
               <div className={`auth-input ${focused === "password" ? "is-focused" : ""}`}>
-
                 <LockKeyhole size={15} />
-
                 <input
-
                   id="auth-password"
-
                   value={password}
-
                   onFocus={() => setFocused("password")}
-
                   onBlur={() => setFocused(null)}
-
                   onChange={event => setPassword(event.target.value)}
-
                   type={showPassword ? "text" : "password"}
-
                   autoComplete="current-password"
-
                 />
-
                 <button
-
                   type="button"
-
                   className="auth-reveal"
-
                   onClick={() => setShowPassword(value => !value)}
-
                   aria-label={showPassword ? "Hide password" : "Show password"}
-
                 >
-
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-
                 </button>
-
               </div>
-
             </div>
-
-
-
             {error ? (
-
               <p className="auth-error" role="alert">
-
                 <AlertTriangle size={13} />
-
                 <span>{error}</span>
-
               </p>
-
             ) : null}
-
-
-
             <button className="auth-submit" type="submit" disabled={busy}>
-
               <span className="auth-submit__label">{busy ? "Verifying…" : "Enter workspace"}</span>
-
               <span className="auth-submit__arrow">
-
                 <ArrowRight size={15} />
-
               </span>
-
             </button>
-
           </form>
-
-
-
           <div className="auth-demo">
-
             <div>
-
               <strong>Demo workspace</strong>
-
               <span>admin@ecomind.ai · admin123</span>
-
             </div>
-
             <button
-
               type="button"
-
               onClick={() => {
-
                 setEmail("admin@ecomind.ai");
-
                 setPassword("admin123");
-
                 setError("");
-
               }}
-
             >
-
               Use
-
             </button>
-
           </div>
-
-
-
           <button className="auth-secondary" type="button" disabled={busy} onClick={() => void createAccount()}>
-
             <Plus size={13} />
-
             Create an account with this email
-
           </button>
-
         </div>
-
         <p className="auth-note">
-
           Uploaded files are read once and never rewritten — every repair becomes a new version.
-
         </p>
-
       </section>
-
     </div>
-
   );
-
 }
-
-
 
 function fieldIconFor(family: FieldFamily): LucideIcon {
   if (family === "motor") return Cpu;
