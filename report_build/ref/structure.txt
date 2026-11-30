@@ -1,0 +1,571 @@
+SECTION 0: page 210.1x297.0mm margins L27.4 R22.6 T25.2 B16.0
+  header: ['']
+  footer: ['']
+SECTION 1: page 210.1x297.0mm margins L27.5 R22.5 T25.0 B15.9
+  header: ['']
+  footer: ['']
+SECTION 2: page 210.1x297.0mm margins L27.5 R22.5 T25.0 B15.9
+  header: ['']
+  footer: ['']
+SECTION 3: page 210.1x297.0mm margins L27.5 R22.5 T25.0 B15.9
+  header: ['']
+  footer: ['']
+SECTION 4: page 210.1x297.0mm margins L27.5 R22.5 T25.0 B15.9
+  header: ['']
+  footer: ['']
+SECTION 5: page 210.8x298.4mm margins L25.4 R25.4 T25.4 B25.4
+  header: ['', '']
+  footer: ['']
+SECTION 6: page 210.1x297.1mm margins L38.1 R25.4 T25.4 B25.4
+  header: ['', '']
+  footer: ['']
+SECTION 7: page 210.1x297.1mm margins L33.0 R20.3 T20.3 B20.3
+  header: ['AI Based Multi Attack Detection System', '']
+  footer: ['Page ', '']
+paragraphs=659 tables=15 images=12
+[0] <Normal> font=None size=15.5 bold=True italic=None align=CENTER (1) :: VISVESVARAYA TECHNOLOGICAL UNIVERSITY
+[1] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: BELAGAVI 590018, KARNATAKA
+[3] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: A 
+PROJECT REPORT ON
+[4] <Heading 1> font=None size=14.0 bold=None italic=None align=None :: “AI BASED MULTI ATTACK DETECTION SYSTEM”
+[5] <Normal> font=None size=13.0 bold=True italic=None align=CENTER (1) :: BACHELOR OF ENGINEERING
+[6] <Normal> font=None size=13.0 bold=True italic=None align=CENTER (1) :: IN
+[7] <Normal> font=None size=13.0 bold=True italic=None align=CENTER (1) :: CSE (IoT & Cyber Security including Blockchain Technology)
+[8] <Normal> font=None size=11.5 bold=True italic=None align=CENTER (1) :: Submitted by: -
+[11] <Normal> font=None size=11.5 bold=True italic=None align=CENTER (1) :: UNDER THE GUIDANCE OF
+[12] <Normal> font=None size=11.5 bold=True italic=None align=CENTER (1) :: Prof. Shubha C
+[13] <Normal> font=None size=11.5 bold=True italic=None align=CENTER (1) :: Assistant Professor
+[14] <Normal> font=None size=11.5 bold=True italic=None align=CENTER (1) :: Dept of CSE (IoT & CyS including BCT)
+[16] <Normal> font=None size=11.5 bold=True italic=None align=CENTER (1) :: EAST WEST INSTITUTE OF TECHNOLOGY
+[17] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: (An Autonomous Institute under VTU , Belagavi, Karnataka)
+[18] <Normal> font=None size=11.5 bold=True italic=None align=CENTER (1) :: Off Magadi Main Road, Bengaluru, Karnataka — 560091
+[19] <Normal> font=None size=11.5 bold=True italic=None align=CENTER (1) :: 2026-2027
+[21] <Heading 1> font=None size=16.0 bold=None italic=None align=None :: EAST WEST INSTITUTE OF TECHNOLOGY
+[22] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: (An Autonomous Institute under VTU , Belagavi, Karnataka)
+[23] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Off Magadi Main Road, Bengaluru, Karnataka — 560091
+[24] <Normal> font=None size=14.0 bold=True italic=None align=CENTER (1) :: Department of Computer Science and Engineering 
+(IoT and Cyber Security including Blockchain Technology)
+[26] <Heading 1> font=None size=16.0 bold=None italic=None align=None :: CERTIFICATE
+[27] <Normal> font=None size=None bold=None italic=None align=None :: Certified that the project work entitled “AI Based Multi Attack Detection System” was carried out by Apeksha A Bhat(1EW23IC007), Prathiksha H C(1EW23IC035), VIS
+[32] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Prof. Shubha C
+[33] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Signature of the Guide
+[35] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Dr. Venkatesha G
+[36] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Signature of the HOD
+[38] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Dr. Nagaraj G. Cholli
+[39] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Signature of the Principal
+[44] <Normal> font=None size=None bold=True italic=None align=None :: External Viva
+[45] <Normal> font=None size=None bold=True italic=None align=None :: Sl. No.	Name of the examiners	Signature with date 1
+[46] <Normal> font=None size=None bold=True italic=None align=None :: 2
+[48] <Heading 1> font=None size=None bold=None italic=None align=None :: ACKNOWLEDGEMENT
+[49] <Normal> font=None size=None bold=None italic=None align=None :: With Great pride, we would like to convey our gratitude and appreciation to our alma-mater “East West Institute of Technology” for giving us the required platfo
+[50] <Normal> font=None size=None bold=None italic=None align=None :: We express our sincere thanks to Dr. Nagaraj G. Cholli, Principal of East West Institute of Technology, for providing us with excellent infrastructure to comple
+[51] <Normal> font=None size=None bold=None italic=None align=None :: We express whole-hearted gratitude to Dr. Venkatesha G, HOD of the Department of CSE (IoT & Cyber Security including Blockchain Technology). We wish to acknowle
+[52] <Normal> font=None size=None bold=None italic=None align=None :: It is our pleasure to thank our guide Shubha C, Department of CSE (IoT & Cyber Security including Blockchain Technology) and the project coordinator Sriranjani 
+[53] <Normal> font=None size=None bold=None italic=None align=None :: And last but not the least, we would be very pleased to express our heartful thanks to the teaching and non-teaching staff of the Department of CSE (IoT & Cyber
+[57] <Heading 1> font=None size=16.0 bold=None italic=None align=None :: DECLARATION
+[59] <Normal> font=None size=None bold=None italic=None align=None :: We declare that, this project report titled AI Based Multi Attack Detection System submitted in partial fulfillment of the degree of B. Tech in CSE (IoT & Cyber
+[68] <Heading 1> font=None size=None bold=None italic=None align=None :: ABSTRACT
+[69] <Normal> font=None size=None bold=True italic=None align=None :: AI Based Multi Attack Detection System is a machine learning-based network security system developed to detect, classify, and assess multiple types of malicious
+[70] <Normal> font=None size=None bold=None italic=None align=None :: Traffic gets watched all the time and features such as packet rate, ARP counts, DNS response times, and latency get pulled out with a sliding window method. A R
+[71] <Normal> font=None size=None bold=None italic=None align=None :: This setup gives ongoing monitoring along with classification and alerts when something looks off. It goes beyond just saying an attack happened by also ranking
+[74] <Heading 1> font=None size=None bold=None italic=None align=None :: LIST OF FIGURES
+[80] <Heading 1> font=None size=None bold=None italic=None align=None :: LIST OF TABLES
+[88] <Heading 2> font=None size=18.0 bold=False italic=None align=None :: CONTENTS
+[92] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 1
+[93] <Heading 1> font=None size=None bold=None italic=None align=None :: INTRODUCTION
+[94] <Normal> font=None size=None bold=None italic=None align=None :: The rapid growth of computer networks, Internet-based services, cloud applications, and connected devices has made network communication an essential part of mo
+[95] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 1.1 BACKGROUND
+[96] <Normal> font=None size=None bold=None italic=None align=None :: Network security plays an important role in any computing environment as users on a network can be unauthorized, and may compromise network security. Increased 
+[97] <Normal> font=None size=None bold=None italic=None align=None :: As networks grow and evolve, many security threats have also evolved to target higher layer communications. Man-in-the-Middle (MITM) attacks allow the attacker 
+[98] <Normal> font=None size=None bold=None italic=None align=None :: Traditionally, network security has been implemented using signature-based technologies to identify attacks based on known patterns or signatures. These approac
+[99] <Normal> font=None size=None bold=None italic=None align=None :: Machine learning is well suited to analyze and learn network traffic and hence, identify anomalies and threats in a network. Traditional rule-based systems can 
+[100] <Normal> font=None size=None bold=None italic=None align=None :: This technique analyzes various characteristics and may possibly spot attack patterns. Overall, it appears effective, however I believe there may be data types 
+[101] <Normal> font=None size=None bold=None italic=None align=None :: The system also incorporates hybrid detection by including both, machine learning based classification as well as rule based analysis and behavioral anomaly det
+[102] <Normal> font=None size=None bold=None italic=None align=None :: With the increasing complexity of today’s networks and the threats they face, there is an evident need to develop better network security systems and this proje
+[103] <Normal> font=None size=None bold=None italic=None align=None :: Some users of the system may consider the analysis component the more important feature of the system, while others may believe the same about the monitoring co
+[104] <Heading 2> font=None size=14.0 bold=None italic=None align=LEFT (0) :: 1.2 MOTIVATION
+[105] <Normal> font=None size=None bold=None italic=None align=None :: The primary motivation behind this project is the increasing number of cyber threats targeting computer networks and the limitations of conventional methods in 
+[106] <Normal> font=None size=None bold=None italic=None align=None :: One of the major motivations is to improve the detection of multiple network attacks through a common detection platform. Traditional security mechanisms may re
+[107] <Normal> font=None size=None bold=None italic=None align=None :: Another motivation is to lessen the restrictions of fixed threshold detection methods. Network traffic can change rapidly with the number of connected devices a
+[108] <Normal> font=None size=None bold=None italic=None align=None :: There is also a motivation to evaluate the importance of each security related event in a network environment. Not all behavior that is suspicious requires the 
+[109] <Normal> font=None size=None bold=None italic=None align=None :: The Dynamic Risk Score is calculated by considering factors such as the probability produced by the machine learning classifier, behavioral anomalies, and traff
+[110] <Normal> font=None size=None bold=None italic=None align=None :: Another motivation is to provide a centralized monitoring environment where network activities and detected attacks can be viewed in an organized manner. Securi
+[111] <Normal> font=None size=None bold=None italic=None align=None :: Furthermore, the project aims to combine attack detection with practical security monitoring capabilities. Rather than simply identifying whether traffic is nor
+[112] <Normal> font=None size=None bold=None italic=None align=None :: Overall, the motivation behind the AI-Based Multi-Attack Detection System is to develop an intelligent and structured approach to network threat identification 
+[113] <Heading 2> font=None size=14.0 bold=None italic=None align=LEFT (0) :: 1.3 SCOPE OF THE PROJECT
+[114] <Normal> font=None size=None bold=None italic=None align=None :: The scope of the AI-Based MITM Multi-Attack Detection System is to monitor and analyze network traffic to identify normal and malicious activities using machine
+[115] <Normal> font=None size=None bold=None italic=None align=None :: The system uses network features such as packet rate, ARP count, DNS response time, and latency to analyze network behavior and identify possible security threa
+[116] <Normal> font=None size=None bold=None italic=None align=None :: On top of using the classifier, the system employs rule-based detection and behavioral anomaly detection to identify potentially malicious network activities. B
+[117] <Normal> font=None size=None bold=None italic=None align=None :: The Dynamic Risk Scoring system uses various features including classifier probability and behavioral anomaly to evaluate suspicious activities, in addition to 
+[118] <Normal> font=None size=None bold=None italic=None align=None :: The functional scope of the project includes the following:
+[119] <Normal> font=None size=None bold=True italic=None align=None :: Network Traffic Monitoring: Collecting and analyzing network traffic information to identify normal and suspicious communication patterns.
+[120] <Normal> font=None size=None bold=True italic=None align=None :: Feature Extraction: Extracting relevant network parameters such as packet rate, ARP count, DNS response time, and latency for further analysis.
+[121] <Normal> font=None size=None bold=True italic=None align=None :: Attack Classification: Using the Random Forest algorithm to classify network traffic into Normal, ARP Spoofing, DNS Spoofing, and DoS categories.
+[122] <Normal> font=None size=None bold=True italic=None align=None :: Hybrid Detection: Combining machine learning classification, rule-based detection, and behavioral anomaly analysis to identify suspicious network activities.
+[123] <Normal> font=None size=None bold=True italic=None align=None :: Dynamic Risk Assessment: Calculating a risk score based on model probability, behavioral anomalies, and traffic frequency to determine the severity of detected 
+[124] <Normal> font=None size=None bold=True italic=None align=None :: Risk Categorization: Classifying detected events into Low, Medium, and High-risk levels to support threat prioritization.
+[125] <Normal> font=None size=None bold=True italic=None align=None :: Dashboard Monitoring: Displaying network metrics, attack details, risk scores, and detection results through a centralized interface.
+[126] <Normal> font=None size=None bold=True italic=None align=None :: Event Logging and Alerts: Maintaining records of detected activities and generating email notifications to inform administrators about potential threats.
+[128] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 2
+[129] <Heading 1> font=None size=None bold=None italic=None align=None :: LITERATURE SURVEY
+[130] <Heading 2> font=None size=None bold=None italic=None align=None :: [1] Intelligent Intrusion Detection for Man-in-the-Middle Attacks Using Machine Learning
+[131] <Normal> font=None size=None bold=None italic=None align=None :: This study investigates the use of Machine Learning (ML) techniques for detecting Man-in-the-Middle (MITM) attacks in network communication. The proposed intrus
+[132] <Normal> font=None size=None bold=True italic=None align=None :: Relevance to the proposed system: This work provides the foundation for using Machine Learning for MITM and network attack detection. The proposed project exten
+[133] <Heading 2> font=None size=None bold=None italic=None align=None :: [2] Deep Learning-Based Network Intrusion Detection for Cyber security Applications
+[134] <Normal> font=None size=None bold=None italic=None align=None :: This research explores the application of Deep Learning techniques for network intrusion detection. Neural network models such as Convolutional Neural Networks 
+[135] <Normal> font=None size=None bold=True italic=None align=None :: Relevance to the proposed system: The study demonstrates the effectiveness of AI-based network security. However, the proposed system uses a Random Forest class
+[136] <Heading 2> font=None size=None bold=None italic=None align=None :: [3] Survey of Machine Learning Techniques for Intrusion Detection Systems
+[137] <Normal> font=None size=None bold=None italic=None align=None :: This survey examines different Machine Learning techniques used in Intrusion Detection Systems (IDS). It discusses supervised and unsupervised learning approach
+[138] <Normal> font=None size=None bold=True italic=None align=None :: Relevance to the proposed system: The survey provides theoretical support for applying Machine Learning to network intrusion detection. The proposed system addr
+[139] <Heading 2> font=None size=None bold=None italic=None align=None :: [4] Real-Time Cyberattack Detection Using Artificial Intelligence in Smart Networks
+[140] <Normal> font=None size=None bold=None italic=None align=None :: This research focuses on applying Artificial Intelligence (AI) techniques for real-time detection of cyberattacks in network environments. The approach continuo
+[141] <Normal> font=None size=None bold=True italic=None align=None :: Relevance to the proposed system: This work supports the need for continuous network monitoring and real-time detection. The proposed project follows a similar 
+[142] <Heading 2> font=None size=None bold=None italic=None align=None :: [5] Hybrid Machine Learning Approach for Multi-Attack Detection in Network Security
+[143] <Normal> font=None size=None bold=None italic=None align=None :: This research investigates the use of Machine Learning. The study combines feature-based analysis with classification methods to identify different malicious tr
+[144] <Heading 2> font=None size=None bold=False italic=None align=None :: Drawbacks Of Previous Findings
+[145] <Normal> font=None size=None bold=None italic=None align=None :: The reviewed studies show that Artificial Intelligence and Machine Learning can improve network intrusion detection by identifying complex traffic patterns and 
+[147] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 3
+[148] <Heading 1> font=None size=None bold=None italic=None align=None :: PROBLEM STATEMENT
+[150] <Normal> font=None size=None bold=None italic=None align=None :: Network security is an important requirement for protecting computer systems and sensitive information from cyber threats. The more network communication increa
+[151] <Heading 2> font=None size=None bold=None italic=None align=None :: 3.1 OVERVIEW
+[152] <Normal> font=None size=None bold=None italic=None align=None :: Conventional network security systems rely on pre-defined rules and well known attack signatures to identify malicious activity. Due to the continually evolving
+[153] <Normal> font=None size=None bold=None italic=None align=None :: The purpose of this project is to implement an AI based MITM multi attack detection system to detect threats and attacks against network security. Network traff
+[154] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 3.2 CHALLENGES IN CURRENT SYSYTEM
+[155] <Normal> font=None size=None bold=None italic=None align=None :: Challenges faced by existing network security systems in recognizing different types of network attacks include the following:
+[156] <Normal> font=None size=None bold=True italic=None align=None :: 1. Use of Known Attack Signatures: A lot of detection systems are signature based. Consequently, they may not be able to recognize newly invented attack pattern
+[157] <Normal> font=None size=None bold=True italic=None align=None :: 2. Attack Categories: Certain security solutions may focus on specific attack types, thus resulting in the absence of a unified platform for identifying differe
+[158] <Normal> font=None size=None bold=True italic=None align=None :: 3. Identifying Abnormal Behavior: There are always other legitimate explanations for sudden and unusual changes in network behavior, including changes in normal
+[159] <Normal> font=None size=None bold=True italic=None align=None :: 4. Use of Preset Thresholds: Increased normal network traffic may cause detection systems to alert on attacks.
+[160] <Normal> font=None size=None bold=True italic=None align=None :: 5. Lack of Risk Evaluation: Many detection mechanisms identify abnormal behavior on the network, but may not evaluate the potential threat or impact of that beh
+[161] <Normal> font=None size=None bold=True italic=None align=None :: 6. Unwarranted Alerts: Sometimes, normal network behavior may be erroneously identified as an attack.
+[162] <Normal> font=None size=None bold=True italic=None align=None :: 7. Prioritizing Threats: It may also be difficult to determine which of several threats requires the most immediate response.
+[163] <Normal> font=None size=None bold=True italic=None align=None :: 8. Inadequate Logs and Notifications: This may also make it difficult to analyze attacks and determine the best way to respond to them.
+[164] <Normal> font=None size=None bold=None italic=None align=None :: To overcome the challenges mentioned above, an intelligent network security system should incorporate both machine learning and behavioral analysis with dynamic
+[166] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 4
+[167] <Heading 1> font=None size=None bold=None italic=None align=None :: OBJECTIVES
+[169] <Normal> font=None size=None bold=None italic=None align=None :: The main objective of this project is to develop an AI-based network security system that can monitor network traffic, detect multiple types of attacks, and ide
+[170] <Normal> font=None size=None bold=None italic=None align=None :: The specific objectives are:
+[171] <Normal> font=None size=None bold=None italic=None align=None :: To monitor network traffic: To continuously observe network activities and collect traffic information for identifying normal and suspicious communication patte
+[172] <Normal> font=None size=None bold=None italic=None align=None :: To collect network features: To extract important network parameters such as packet rate, ARP count, DNS response time, and latency for analyzing network behavi
+[173] <Normal> font=None size=None bold=None italic=None align=None :: To implement the Random Forest algorithm: To develop a machine learning-based classification model that analyses network traffic and distinguishes between norma
+[174] <Normal> font=None size=None bold=None italic=None align=None :: To detect multiple network attacks: To identify different types of network activities, including Normal traffic, ARP Spoofing, DNS Spoofing, and Denial of Servi
+[175] <Normal> font=None size=None bold=None italic=None align=None :: To identify unusual network behavior: To use rule-based detection and behavioral anomaly analysis to identify unexpected changes in network traffic that may ind
+[176] <Normal> font=None size=None bold=None italic=None align=None :: To calculate a Dynamic Risk Score: To evaluate detected activities by combining model probability, behavioral anomalies and traffic frequency to determine the o
+[177] <Normal> font=None size=None bold=None italic=None align=None :: To classify activities based on risk levels: To categorize detected events into Low, Medium, and High-risk levels.
+[178] <Normal> font=None size=None bold=None italic=None align=None :: To develop a monitoring dashboard: To display network traffic information, attack detection results, risk scores, and other important security details through a
+[179] <Normal> font=None size=None bold=None italic=None align=None :: To maintain event logs: To record detected attacks and suspicious network activities along with relevant details such as attack type, timestamp, and risk level 
+[180] <Normal> font=None size=None bold=None italic=None align=None :: To generate security alerts: To provide email notifications about detected suspicious activities and high-risk events, helping administrators become aware of th
+[181] <Normal> font=None size=None bold=None italic=None align=None :: To support effective security monitoring: To provide clear information about detected attacks, their severity, and associated risk levels so that administrators
+[182] <Normal> font=None size=None bold=None italic=None align=None :: To improve network threat analysis: To combine machine learning predictions and behavioral analysis to provide a better understanding of network activities and 
+[184] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 5
+[185] <Heading 1> font=None size=None bold=None italic=None align=None :: SYSTEM REQUIREMENTS
+[186] <Normal> font=None size=None bold=None italic=None align=None :: System requirements describe the hardware, software, and functional capabilities required to develop and run the AI-Based MITM Multi-Attack Detection System. Th
+[187] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 5.1 HARDWARE REQUIREMENTS
+[188] <Normal> font=None size=None bold=None italic=None align=None :: The Table 5.1 specify the minimum resources needed to develop, test, and execute the proposed system.
+[190] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Table 5.1 HARDWARE REQUIREMENTS
+[191] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 5.2 SOFTWARE REQUIREMENTS
+[192] <Normal> font=None size=None bold=None italic=None align=None :: The following software components are required for the development and execution of the system. As shown in Table 5.2, the software requirements include exact l
+[194] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Table 5.2 SOFTWARE REQUIREMENTS
+[195] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 5.3 FUNCTIONAL REQUIREMENTS
+[196] <Normal> font=None size=None bold=None italic=None align=None :: Functional requirements describe the operations that the system must perform.
+[197] <Normal> font=None size=None bold=True italic=None align=None :: Network Traffic Monitoring: The system should collect and analyze network traffic from the configured source.
+[198] <Normal> font=None size=None bold=True italic=None align=None :: Feature Extraction: The system should extract relevant features, including packet rate, ARP count, DNS response time, and latency.
+[199] <Normal> font=None size=None bold=True italic=None align=None :: Attack Classification: The Random Forest model should classify traffic into Normal, ARP Spoofing, DNS Spoofing, and DoS.
+[200] <Normal> font=None size=None bold=True italic=None align=None :: Behavioral Anomaly Analysis: The system should examine deviations from expected network behavior to identify suspicious activity.
+[201] <Normal> font=None size=None bold=True italic=None align=None :: Dynamic Risk Assessment: The system should calculate a risk score using model probability, anomaly score, and traffic frequency.
+[202] <Normal> font=None size=None bold=True italic=None align=None :: Risk Classification: The system should categorize detected activities as Low, Medium, or High risk according to the calculated score.
+[203] <Normal> font=None size=None bold=True italic=None align=None :: Alert Generation: The system should generate alerts for suspicious activities according to the configured risk and alerting logic.
+[204] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 5.4 NON-FUNCTIONAL REQUIREMENTS
+[205] <Normal> font=None size=None bold=None italic=None align=None :: Non-functional requirements are quality and operational characteristics of a system.
+[206] <Normal> font=None size=None bold=True italic=None align=None :: 1. Performance: The system should process network traffic and provide detection results in a timely manner.
+[207] <Normal> font=None size=None bold=True italic=None align=None :: 2. Reliability: The system should monitor the network, capture detection events and store them without data loss.
+[208] <Normal> font=None size=None bold=True italic=None align=None :: 3. Usability: Attack categories, risks and alerts should be evident on the dashboard.
+[209] <Normal> font=None size=None bold=True italic=None align=None :: 4. Scalability: The system should enable addition of new attack categories and support large datasets in the future.
+[210] <Normal> font=None size=None bold=True italic=None align=None :: 5. Maintainability: The code should be written in such a way that different developers can work independently on the classifier, feature extraction, risk calcul
+[211] <Normal> font=None size=None bold=True italic=None align=None :: 6. Security: Logs and configuration files relating to alerts should have restricted access.
+[212] <Normal> font=None size=None bold=True italic=None align=None :: 7. Accuracy: The model should be assessed for performance using measures such as accuracy, precision, recall and F1 score.
+[213] <Normal> font=None size=None bold=True italic=None align=None :: 8. Extensibility: The system should allow addition of new machine learning models for network security.
+[214] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 6
+[215] <Heading 1> font=None size=None bold=None italic=None align=None :: SYSTEM DESIGN AND ARCHITECTURE
+[216] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 6.1 DESIGN
+[217] <Normal> font=None size=None bold=None italic=None align=None :: System design describes the overall structure of the AI-Based MITM Multi-Attack Detection System and explain how its different components work together. The pro
+[218] <Normal> font=None size=None bold=None italic=None align=None :: The system consists of several modules, including network traffic collection, feature extraction, Random Forest classification, behavioral anomaly analysis, tra
+[219] <Normal> font=None size=None bold=None italic=None align=None :: The architecture follows a modular approach, where each component performs a specific task. This makes the system easier to understand, test, maintain, and exte
+[220] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 6.2 ARCHITECTURE
+[221] <Normal> font=None size=None bold=None italic=None align=None :: The system architecture represents the flow of information from network traffic collection to attack detection and risk assessment. The system accepts network t
+[222] <Normal> font=None size=None bold=None italic=None align=None :: The final output includes the predicted traffic category, confidence information, risk level, and detection records. The monitoring interface displays available
+[223] <Heading 3> font=None size=None bold=None italic=None align=None :: 6.2.1 Architectural Diagram
+[224] <Normal> font=None size=None bold=None italic=None align=None :: The diagram shows the main processing stages of the system. Traffic is collected and analyzed before classification. The model output and additional behavioral 
+[225] <Normal> font=None size=None bold=None italic=None align=None :: 1. System Architecture
+[226] <Normal> font=None size=None bold=None italic=None align=None :: The Figure 6.1 illustrates the overall working of the AI-Based MITM Multi-Attack Detection System. The process begins with the network interface, which provides
+[227] <Normal> font=None size=None bold=None italic=None align=None :: 2. Real-Time Processing Architecture
+[228] <Normal> font=None size=None bold=None italic=None align=None :: The Figure 6.2 architecture explains how network packets and simulated events are processed within the system. Raw packets or simulated events are first collect
+[229] <Normal> font=None size=None bold=None italic=None align=None :: 3. Hybrid Detection Workflow
+[230] <Normal> font=None size=None bold=None italic=None align=None :: The hybrid detection workflow as shown in Figure 6.3 describes the complete process of identifying network attacks using machine learning and rule-based techniq
+[231] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: Figure 6.1 TRAFFIC ACQUISITION AND MONITORING PATH
+[235] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Figure 6.2 REAL TIME PROCESSING PIPELINE
+[239] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Figure 6.3 HYBRID DETECECTION SYSTEM ARCHITECTURE
+[245] <Normal> font=None size=None bold=None italic=None align=LEFT (0) :: 6.3 MAJOR COMPONENTS OF THE SYSTEM
+[246] <Heading 3> font=None size=None bold=None italic=None align=None :: 6.3.1 Network Traffic Collection
+[247] <Normal> font=None size=None bold=None italic=None align=None :: Network traffic collection is the initial stage of the system. Traffic can be obtained through the configured packet-capture mechanism or generated using the pr
+[248] <Normal> font=None size=None bold=None italic=None align=None :: The project includes simulation modules for normal traffic, ARP spoofing, DNS spoofing, and DoS traffic. These modules help test the detection system under diff
+[249] <Heading 3> font=None size=None bold=None italic=None align=None :: 6.3.2 Sliding Window and Feature Extraction
+[250] <Normal> font=None size=None bold=None italic=None align=None :: After traffic collection, the system analyzes recent network activity using a sliding-window approach. This allows traffic characteristics to be calculated over
+[251] <Normal> font=None size=None bold=None italic=None align=None :: The project uses an 8-second observation window.
+[252] <Normal> font=None size=None bold=None italic=None align=None :: The extracted features include:
+[253] <Normal> font=None size=None bold=True italic=None align=None :: Packet Rate: Indicates the volume of packets observed during a period.
+[254] <Normal> font=None size=None bold=True italic=None align=None :: ARP Count: Represents the total number of ARP packets captured.
+[255] <Normal> font=None size=None bold=True italic=None align=None :: DNS Response Time: Represents the time taken for DNS responses.
+[256] <Normal> font=None size=None bold=True italic=None align=None :: Latency: Indicates the delay associated with network communication.
+[257] <Normal> font=None size=None bold=None italic=None align=None :: These features form the input vector for the Machine Learning model.
+[258] <Normal> font=Cambria Math size=None bold=None italic=None align=CENTER (1) :: 𝑋 = [𝑃𝑟, 𝐴𝑐, 𝐷𝑟, 𝐿]                                           ---Equation 6.1
+[259] <Normal> font=None size=None bold=None italic=None align=None :: where 𝑃𝑟represents packet rate, 𝐴𝑐represents ARP count, 𝐷𝑟represents DNS response time, and 𝐿represents latency.
+[260] <Heading 3> font=None size=None bold=None italic=None align=None :: 6.3.3 Random Forest Classification
+[261] <Normal> font=None size=None bold=None italic=None align=None :: The Random Forest classifier is the main Machine Learning component of the proposed system. It consists of multiple decision trees whose predictions are combine
+[262] <Normal> font=None size=None bold=None italic=None align=None :: The model is configured with 200 decision trees and a random state of 42. It uses the extracted network traffic features to classify traffic into four categorie
+[263] <Normal> font=None size=None bold=None italic=None align=None :: Normal
+[264] <Normal> font=None size=None bold=None italic=None align=None :: ARP Spoofing
+[265] <Normal> font=None size=None bold=None italic=None align=None :: DNS Spoofing
+[266] <Normal> font=None size=None bold=None italic=None align=None :: DoS
+[267] <Normal> font=None size=None bold=None italic=None align=None :: The model also provides prediction probabilities through the predict probability () function. The probability associated with the model's selected class is used
+[268] <Heading 3> font=None size=None bold=None italic=None align=None :: 6.3.4 Behavioral Anomaly Analysis
+[269] <Normal> font=None size=None bold=None italic=None align=None :: Behavioral anomaly analysis examines whether observed network traffic differs from expected traffic behavior. The project uses baseline traffic characteristics 
+[270] <Normal> font=None size=None bold=None italic=None align=None :: For example, a sudden increase in packet rate or an unusually high ARP count may indicate suspicious activity. The anomaly score represents the behavioral devia
+[271] <Heading 3> font=None size=None bold=None italic=None align=None :: 6.3.5 Traffic Frequency Analysis
+[272] <Normal> font=None size=None bold=None italic=None align=None :: Traffic frequency analysis considers how frequently network activities occur. Repeated requests, high packet rates, and repeated connection attempts can provide
+[273] <Heading 3> font=None size=None bold=None italic=None align=None :: 6.3.6 Dynamic Risk Score Calculation
+[274] <Normal> font=None size=None bold=None italic=None align=None :: Dynamic Risk Score calculation is an important component of the proposed system. Its formula is as shown in Equation 6.2. Instead of depending only on the predi
+[275] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑅 = 70𝑃𝑚 + 20𝐴 + 10𝐹         ---Equation 6.2
+[276] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑅= Dynamic Risk Score
+[277] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑃𝑚= Model prediction probability
+[278] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝐴= Behavioral anomaly score
+[279] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝐹= Traffic frequency score
+[280] <Normal> font=None size=None bold=None italic=None align=None :: The model probability contributes 70% of the total score, the anomaly score contributes 20%, and the frequency score contributes 10%. The component scores must 
+[281] <Normal> font=None size=None bold=True italic=None align=None :: 6.3.7 Risk Classification
+[282] <Normal> font=None size=None bold=None italic=None align=None :: After the risk score is calculated as shown in Table 6.1 the system assigns a risk level according to the configured thresholds.
+[285] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Table 6.1: DYNAMIC RISK CLASSIFICATION
+[287] <Normal> font=None size=None bold=None italic=None align=None :: The risk level helps distinguish events that require different levels of attention. High-risk events can receive greater priority, while medium-risk events can 
+[288] <Heading 3> font=None size=None bold=None italic=None align=None :: 6.3.8 Event Logging and Alert Generation
+[289] <Normal> font=None size=None bold=None italic=None align=None :: The logging component records the detection results generated by the system. Depending on the available fields, the records can include the predicted class, mod
+[290] <Normal> font=None size=None bold=None italic=None align=None :: The alerting component generates notifications according to the project's configured alert conditions. The project also includes an email alert module. Alert ge
+[291] <Normal> font=None size=None bold=None italic=None align=None :: These records help review previous detections, observe changes in network behavior, and evaluate the performance of the detection system.
+[292] <Heading 3> font=None size=None bold=None italic=None align=None :: 6.3.9 Monitoring Dashboard
+[293] <Normal> font=None size=None bold=None italic=None align=None :: The dashboard provides a user interface for viewing network security information. It presents the detection results and available monitoring information in an u
+[294] <Normal> font=None size=None bold=None italic=None align=None :: The dashboard can be used to review detected attack categories, risk levels, logged events, and alerts. It provides a convenient way to observe the system's out
+[295] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 6.4 WORKING PROCEDURE OF THE SYSTEM
+[296] <Normal> font=None size=None bold=None italic=None align=None :: The system operates through the following sequence of steps:
+[297] <Normal> font=None size=None bold=True italic=None align=None :: Traffic Input: Network traffic is collected from the configured packet-capture source or an attack simulator.
+[298] <Normal> font=None size=None bold=True italic=None align=None :: Feature Extraction: The system analyzes traffic within the sliding window and extracts packet rate, ARP count, DNS response time, and latency.
+[299] <Normal> font=None size=None bold=True italic=None align=None :: Classification: The features are passed to the trained Random Forest model for classification.
+[300] <Normal> font=None size=None bold=True italic=None align=None :: Prediction Output: The model assigns a traffic category and probability of that prediction.
+[301] <Normal> font=None size=None bold=True italic=None align=None :: Behavioral Analysis: Compares actual traffic behavior to the baseline traffic behavior.
+[302] <Normal> font=None size=None bold=True italic=None align=None :: Frequency Analysis: Looks for traffic activity that occurs frequently or repeatedly.
+[303] <Normal> font=None size=None bold=True italic=None align=None :: Risk Calculation: Uses the Dynamic Risk Score to combine the probability of the model’s prediction, the anomaly score and the frequency score.
+[304] <Normal> font=None size=None bold=True italic=None align=None :: Risk Assignment: The scored risk is assessed to be Low, Medium or High.
+[305] <Normal> font=None size=None bold=True italic=None align=None :: Logging and Alerting: The detection results are recorded, and notifications are generated when the configured conditions are satisfied.
+[306] <Normal> font=None size=None bold=True italic=None align=None :: Result Visualization: The available detection and risk information is presented through the monitoring dashboard.
+[307] <Normal> font=None size=None bold=None italic=None align=None :: This workflow integrates Machine Learning classification with additional risk assessment to provide more informative network security results.
+[308] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 6.5 DESIGN OF THE DYNAMIC RISK ASSESSMENT MODULE
+[309] <Normal> font=None size=None bold=None italic=None align=None :: The Dynamic Risk Assessment module evaluates the severity of detected network activity using three weighted inputs. Model probability represents the classifier'
+[310] <Normal> font=None size=None bold=None italic=None align=None :: For example, consider a hypothetical event with the following normalized values:
+[311] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑃𝑚 = 0.85, 𝐴 = 0.70, 𝐹 = 0.60
+[312] <Normal> font=None size=None bold=None italic=None align=None :: The resulting score is:
+[313] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑅 = (70 × 0.85) + (20 × 0.70) + (10 × 0.60)
+[314] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑅 = 59.5 + 14 + 6 = 79.5
+[315] <Normal> font=None size=None bold=None italic=None align=None :: Since the score is above 70, the event is categorized as HIGH risk.
+[316] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 6.6 DATA FLOW DESIGN
+[317] <Normal> font=None size=None bold=None italic=None align=None :: The data flow describes how information moves between the different modules of the system.
+[318] <Normal> font=None size=None bold=None italic=None align=None :: The input consists of network packets or simulated traffic. The feature extraction module converts the collected traffic into structured numerical features. The
+[319] <Normal> font=None size=None bold=None italic=None align=None :: The risk assessment module receives the relevant prediction and behavioral information and calculates the Dynamic Risk Score. The risk classification component 
+[320] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 6.7 SYSTEM DESIGN CONSIDERATIONS
+[321] <Normal> font=None size=None bold=None italic=None align=None :: The proposed architecture considers the following design requirements:
+[322] <Normal> font=None size=None bold=True italic=None align=None :: •	Modularity: Every major function is assigned to a different module, making it easier to maintain and test.
+[323] <Normal> font=None size=None bold=True italic=None align=None :: •	Performance: Feature extraction and classification must run effectively in order to minimize delays in detection.
+[324] <Normal> font=None size=None bold=True italic=None align=None :: •	Reliability: Every detection event must be logged accurately, and failure of any module must be appropriately addressed.
+[325] <Normal> font=None size=None bold=True italic=None align=None :: •	Extensibility: New attack types and new traffic features can be included in later releases.
+[326] <Normal> font=None size=None bold=True italic=None align=None :: •	Usability: The interface must display the predictions and risk classifications clearly.
+[327] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 7
+[328] <Heading 1> font=None size=None bold=None italic=None align=None :: METHODOLOGY
+[329] <Normal> font=None size=None bold=None italic=None align=None :: The methodology describes the step-by-step procedure followed in developing the AI-Based MITM Multi-Attack Detection System. The system uses machine learning an
+[330] <Normal> font=None size=None bold=None italic=None align=None :: The proposed system uses a Random Forest classifier to classify network traffic into Normal, ARP Spoofing, DNS Spoofing, and Denial-of-Service (DoS) categories.
+[331] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.1 FLOWCHART
+[332] <Normal> font=None size=None bold=None italic=None align=None :: The proposed system uses a Random Forest classifier to classify network traffic into Normal, ARP Spoofing, DNS Spoofing, and Denial-of-Service (DoS) categories.
+[333] <List Paragraph> font=None size=None bold=None italic=None align=None :: Network Traffic Collection
+[334] <List Paragraph> font=None size=None bold=None italic=None align=None :: Preprocessing and Feature Extraction
+[335] <List Paragraph> font=None size=None bold=None italic=None align=None :: Packet Rate, ARP Count, DNS Response Time, Latency
+[336] <List Paragraph> font=None size=None bold=None italic=None align=None :: Sliding-Window Analysis
+[337] <List Paragraph> font=None size=None bold=None italic=None align=None :: 8-second traffic window
+[338] <List Paragraph> font=None size=None bold=None italic=None align=None :: Random Forest Classification
+[339] <List Paragraph> font=None size=None bold=None italic=None align=None :: Anomaly Analysis + Traffic Frequency
+[340] <List Paragraph> font=None size=None bold=None italic=None align=None :: Dynamic Risk Score Calculation
+[341] <List Paragraph> font=None size=None bold=None italic=None align=None :: Risk Classification: Low, Medium, High
+[342] <List Paragraph> font=None size=None bold=None italic=None align=None :: Event Logging, Alerts and Dashboard
+[345] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Figure 7.1 METHODOLOGY FLOWCHART
+[346] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.2 NETWORK TRAFFIC COLLECTION
+[347] <Normal> font=None size=None bold=None italic=None align=None :: The first step is to collect network traffic for analysis. The system can process traffic obtained through packet capture functionality and simulated traffic us
+[348] <Normal> font=None size=None bold=None italic=None align=None :: The collected traffic contains information about network communication, packet activity, and protocol behavior. Both normal and suspicious traffic patterns are 
+[349] <Normal> font=None size=None bold=None italic=None align=None :: The system focuses on four traffic categories:
+[350] <Normal> font=None size=None bold=None italic=None align=None :: Normal traffic: Regular network communication.
+[351] <Normal> font=None size=None bold=None italic=None align=None :: ARP Spoofing: Suspicious Address Resolution Protocol activity.
+[352] <Normal> font=None size=None bold=None italic=None align=None :: DNS Spoofing: Abnormal or suspicious Domain Name System activity.
+[353] <Normal> font=None size=None bold=None italic=None align=None :: DoS attack: Traffic patterns associated with a Denial-of-Service attack.
+[354] <Normal> font=None size=None bold=None italic=None align=None :: The collected information is passed to the feature extraction stage for further processing.
+[355] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.3 DATA PREPROCESSING AND FEATURE EXTRACTION
+[356] <Normal> font=None size=None bold=None italic=None align=None :: Raw network packets cannot be directly used by the machine learning model in their original form. Therefore, relevant information is converted into numerical fe
+[357] <Normal> font=None size=None bold=None italic=None align=None :: The system uses the following features as shown in Table 7.1.
+[360] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Table 7.1 DATA PREPROCESSING AND FEATURE EXTRACTION
+[362] <Normal> font=None size=None bold=None italic=None align=None :: These features help identify differences between normal communication and potentially malicious traffic.
+[363] <Normal> font=None size=None bold=None italic=None align=None :: The extracted features are arranged in the format expected by the trained Random Forest model.
+[364] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.4 SLIDING-WINDOW ANALYSIS
+[365] <Normal> font=None size=None bold=None italic=None align=None :: The system uses a sliding-window approach to analyze network activity over a specified period. In the current implementation, an 8-second window is used to coll
+[366] <Normal> font=None size=None bold=None italic=None align=None :: Instead of analyzing every packet independently, the system evaluates traffic characteristics within the window. This helps identify changes in packet rate, ARP
+[367] <Normal> font=None size=None bold=None italic=None align=None :: The extracted features from each window are passed to the classification and behavioral analysis stages.
+[368] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.5 RANDOM FOREST CLASSIFICATION
+[369] <Normal> font=None size=None bold=None italic=None align=None :: Random Forest is the machine learning algorithm used to classify the extracted network features. It consists of multiple decision trees, and their outputs are c
+[370] <Normal> font=None size=None bold=None italic=None align=None :: The model is configured with 200 decision trees and a random state value of 42. During prediction, the model analyzes the feature values and assigns the traffic
+[371] <Normal> font=None size=None bold=None italic=None align=None :: The classification categories are:
+[372] <Normal> font=None size=None bold=None italic=None align=None :: Normal
+[373] <Normal> font=None size=None bold=None italic=None align=None :: ARP Spoofing
+[374] <Normal> font=None size=None bold=None italic=None align=None :: DNS Spoofing
+[375] <Normal> font=None size=None bold=None italic=None align=None :: DoS
+[376] <Normal> font=None size=None bold=None italic=None align=None :: The model also provides class probability estimates through predict_probablity (). The probability information is used as an input to the Dynamic Risk Score cal
+[377] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.6 BEHAVIORAL ANOMALY DETECTION
+[378] <Normal> font=None size=None bold=None italic=None align=None :: In addition to machine learning classification, the system examines network behavior to identify deviations from expected traffic patterns.
+[379] <Normal> font=None size=None bold=None italic=None align=None :: The behavioral analysis considers changes in features such as packet rate, ARP count, DNS response time, and latency. Unusual variations may indicate suspicious
+[380] <Normal> font=None size=None bold=None italic=None align=None :: The result is represented by an anomaly score, denoted by 𝐴, which contributes to the final risk assessment. A higher anomaly score indicates more unusual behav
+[381] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.7 TRAFFIC FREQUENCY ANALYSIS
+[382] <Normal> font=None size=None bold=None italic=None align=None :: The system also considers the frequency of network activity. Repeated suspicious events or unusually frequent traffic can indicate a possible threat.
+[383] <Normal> font=None size=None bold=None italic=None align=None :: The traffic frequency component is represented by 𝐹. It is combined with the model probability and anomaly score to calculate the overall risk.
+[384] <Normal> font=None size=None bold=None italic=None align=None :: This component helps the system consider the frequency of activity instead of depending only on a single classification result.
+[385] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.8 DYNAMIC RISK SCORE CALCULATION
+[386] <Normal> font=None size=None bold=None italic=None align=None :: After classification and behavioral analysis, the system calculates a Dynamic Risk Score. This score combines three factors: model probability, behavioral anoma
+[387] <Normal> font=Cambria Math size=None bold=None italic=None align=CENTER (1) :: 𝑅 = 70𝑃𝑚 + 20𝐴 + 10𝐹                             ---Equation 7.1
+[388] <Normal> font=None size=None bold=None italic=None align=None :: Where:
+[389] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑅= Dynamic Risk Score.
+[390] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑃𝑚= Model probability or confidence value.
+[391] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝐴= Behavioral anomaly score.
+[392] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝐹= Traffic frequency score.
+[393] <Normal> font=None size=None bold=None italic=None align=None :: The model probability contributes 70% of the score, the anomaly score contributes 20%, and the traffic frequency score contributes 10%.
+[394] <Normal> font=None size=None bold=None italic=None align=None :: The three components must be represented on compatible scales, normally between 0 and 1, for the final score to remain within the intended range of 0 to 100.
+[395] <Normal> font=None size=None bold=None italic=None align=None :: For example, consider a hypothetical event with 𝑃𝑚 = 0.85, 𝐴 = 0.70, and 𝐹 = 0.60.
+[396] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑅 = 70(0.85) + 20(0.70) + 10(0.60)
+[397] <Normal> font=Calibri size=11.0 bold=None italic=None align=None :: = 59.5 + 14 + 6
+[398] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: = 79.5
+[399] <Normal> font=None size=None bold=None italic=None align=None :: The resulting score is 79.5, which falls under the High-risk category. This is an illustrative calculation, not a measured experimental result.
+[400] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.9 RISK-LEVEL CLASSIFICATION
+[401] <Normal> font=None size=None bold=None italic=None align=None :: Based on the calculated Dynamic Risk Score as shown in Table 7.2, the network activity is classified into one of three risk levels.
+[404] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Table 7.2 RISK-LEVEL CLASSIFICATION.
+[406] <Normal> font=None size=None bold=None italic=None align=None :: This classification makes it easier for a user or security administrator to understand the severity of a detected event. High-risk events can be given greater a
+[407] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.10 EVENT LOGGING AND ALERT GENERATION
+[408] <Normal> font=None size=None bold=None italic=None align=None :: After the classification and risk evaluation, the system stores the information about the detected objects into the log file. The stored data could consist of t
+[409] <Normal> font=None size=None bold=None italic=None align=None :: If suspicious behavior is detected, an alarm can be raised using the alarm mechanism set up within the system.
+[410] <Normal> font=None size=None bold=None italic=None align=None :: E-mail alarms could also be generated in case of the availability of proper settings.
+[411] <Normal> font=None size=None bold=None italic=None align=None :: Logging events will help in maintaining a history of the detected events.
+[412] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.11 DASHBOARD AND RESULT VISUALIZATION
+[413] <Normal> font=None size=None bold=None italic=None align=None :: The dashboard presents the detection results in an understandable format. It helps the user view the classified network activity, risk levels, and recorded even
+[414] <Normal> font=None size=None bold=None italic=None align=None :: The visualization stage provides a convenient way to monitor the system's output without manually examining every log entry. It also supports the analysis of re
+[415] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 7.12 TESTING AND EVALUATION
+[416] <Normal> font=None size=None bold=None italic=None align=None :: The system is tested using the available dataset and simulated traffic representing the supported classes.
+[417] <Normal> font=None size=None bold=None italic=None align=None :: Testing ensures whether the extracted features have been correctly processed, whether the classification is generated by the model, and whether the risk score c
+[419] <Normal> font=None size=None bold=None italic=None align=None :: The evaluation may contain the following metrics:
+[420] <Normal> font=None size=None bold=None italic=None align=None :: •	Accuracy: Total accuracy of classification.
+[421] <Normal> font=None size=None bold=None italic=None align=None :: •	Precision: Fraction of predicted samples within a certain class which are correct.
+[422] <Normal> font=None size=None bold=None italic=None align=None :: •	Recall: Fraction of actual samples belonging to a certain class which are recognized correctly.
+[423] <Normal> font=None size=None bold=None italic=None align=None :: •	F1-Score: Compound metric of precision and recall.
+[424] <Normal> font=None size=None bold=None italic=None align=None :: •	Verification of the risk scores: Verifying whether the scores belong to the intended range of risk categories. With such a limited amount of data used for tes
+[427] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Figure 7.2 METHODOLOGY FLOW-CHART
+[429] <Normal> font=None size=None bold=None italic=None align=None :: Figure 7.2 illustrates the overall methodology of the proposed system. The process begins with collecting network traffic, followed by preprocessing and feature
+[432] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 8
+[433] <Heading 1> font=None size=None bold=None italic=None align=None :: IMPLEMENTATION
+[434] <Normal> font=None size=None bold=None italic=None align=None :: The implementation phase involves converting the proposed system design into a working application. The AI-Based MITM Multi-Attack Detection System is implement
+[435] <Normal> font=None size=None bold=None italic=None align=None :: The system combines network traffic collection, feature extraction, Random Forest classification, behavioral anomaly analysis, dynamic risk scoring, event loggi
+[436] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.1 DEVELOPMENT ENVIRONMENT
+[437] <Normal> font=None size=None bold=None italic=None align=None :: The system is developed using Python and machine learning libraries. The development environment includes the tools and technologies as shown in Table 8.1.
+[440] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Table 8.1 DEVELOPMENT ENVIRONMENT
+[441] <Normal> font=None size=None bold=None italic=None align=None :: The exact libraries and tools used depend on the implemented project modules and configuration.
+[442] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.2 IMPLEMENTATION OF NETWORK TRAFFIC COLLECTION
+[443] <Heading 2> font=None size=None bold=False italic=None align=None :: The first module captures the network traffic for analysis. The system can capture packets and simulate the traffic for the purpose of testing the detection pro
+[444] <Heading 2> font=None size=None bold=False italic=None align=None :: The captured traffic is analyzed for network features. The network features are then fed into the next stage where the required numerical features are extracted
+[445] <Heading 2> font=None size=None bold=False italic=None align=None :: The system includes Normal Traffic, ARP Spoofing, DNS Spoofing, and DoS traffic.
+[446] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.3 IMPLEMENTATION OF FEATURE EXTRACTION
+[447] <Normal> font=None size=None bold=None italic=None align=None :: In the current module, the traffic network is represented numerically for the benefit of machine learning model processing.
+[448] <Normal> font=None size=None bold=None italic=None align=None :: The four key features involved include:
+[449] <Normal> font=None size=None bold=None italic=None align=None :: •	Packet Rate: This feature captures the number of packets observed within a certain period.
+[450] <Normal> font=None size=None bold=None italic=None align=None :: •	ARP Count: The number of ARP packets observed in the network.
+[451] <Normal> font=None size=None bold=None italic=None align=None :: •	DNS Response Time: The time taken for DNS responses.
+[452] <Normal> font=None size=None bold=None italic=None align=None :: •	Latency: The time lag within network communication.
+[453] <Normal> font=None size=None bold=None italic=None align=None :: These features capture the distinctions between normal and anomalous network behavior.
+[454] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.4 IMPLEMENTATION OF SLIDING-WINDOW ANALYSIS
+[455] <Normal> font=None size=None bold=None italic=None align=None :: During each window, the system collects traffic information and calculates the required features. The resulting feature values are then passed to the classifica
+[456] <Normal> font=None size=None bold=None italic=None align=None :: This approach helps analyze changes in network activity over time instead of depending on individual packets alone.
+[457] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.5 IMPLEMENTATION OF RANDOM FOREST CLASSIFIER
+[458] <Normal> font=None size=None bold=None italic=None align=None :: Random Forest is used to classify network traffic into the categories learned during training. It combines the outputs of multiple decision trees to produce a p
+[459] <Normal> font=None size=None bold=None italic=None align=None :: The model is configured with 200 decision trees and random state = 42.
+[460] <Normal> font=None size=None bold=None italic=None align=None :: The implementation follows these steps:
+[461] <Normal> font=None size=None bold=None italic=None align=None :: Load the available dataset.
+[462] <Normal> font=None size=None bold=None italic=None align=None :: Separate the input features and target class labels.
+[463] <Normal> font=None size=None bold=None italic=None align=None :: Train the Random Forest classifier.
+[464] <Normal> font=None size=None bold=None italic=None align=None :: Provide extracted traffic features as input.
+[465] <Normal> font=None size=None bold=None italic=None align=None :: Predict the traffic category.
+[466] <Normal> font=None size=None bold=None italic=None align=None :: Obtain class probability estimates using predict_probablity ().
+[467] <Normal> font=None size=None bold=None italic=None align=None :: The model predicts one of the following classes:
+[468] <Normal> font=None size=None bold=None italic=None align=None :: Normal
+[469] <Normal> font=None size=None bold=None italic=None align=None :: ARP Spoofing
+[470] <Normal> font=None size=None bold=None italic=None align=None :: DNS Spoofing
+[471] <Normal> font=None size=None bold=None italic=None align=None :: DoS
+[472] <Normal> font=None size=None bold=None italic=None align=None :: Note: The current trained model does not include a separate MITM class. Therefore, direct MITM detection should only be claimed if a dedicated MITM detection mo
+[473] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.6 IMPLEMENTATION OF BEHAVIORAL ANOMALY DETECTION
+[474] <Normal> font=None size=None bold=None italic=None align=None :: The behavioral analysis module examines traffic features to identify deviations from expected network behavior.
+[475] <Normal> font=None size=None bold=None italic=None align=None :: Changes in packet rate, ARP count, DNS response time, and latency can indicate unusual activity. The system uses this information to calculate a behavioral anom
+[476] <Normal> font=None size=None bold=None italic=None align=None :: This score is combined with the model prediction and traffic frequency information to improve the overall risk assessment.
+[477] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.7 IMPLEMENTATION OF TRAFFIC FREQUENCY ANALYSIS
+[478] <Normal> font=None size=None bold=None italic=None align=None :: The traffic frequency module examines how frequently network activities or suspicious events occur. Repeated activity and unusual traffic frequency can contribu
+[479] <Normal> font=None size=None bold=None italic=None align=None :: This module provides an additional input to the risk calculation, helping the system consider the frequency of observed activity along with the classification r
+[480] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.8 IMPLEMENTATION OF DYNAMIC RISK SCORE
+[481] <Normal> font=None size=None bold=None italic=None align=None :: After classification and behavioral analysis, the system calculates a Dynamic Risk Score using the formula shown in Equation 8.1.
+[482] <Normal> font=Cambria Math size=None bold=None italic=None align=CENTER (1) :: 𝑅 = 70𝑃𝑚 + 20𝐴 + 10𝐹                             ---Equation 8.1
+[483] <Normal> font=None size=None bold=None italic=None align=None :: Where:
+[484] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑅= Dynamic Risk Score.
+[485] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑃𝑚= Model probability.
+[486] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝐴= Behavioral anomaly score.
+[487] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝐹= Traffic frequency score.
+[488] <Normal> font=None size=None bold=None italic=None align=None :: The model probability contributes 70% of the score, the anomaly score contributes 20%, and the frequency score contributes 10%.
+[489] <Normal> font=None size=None bold=None italic=None align=None :: The calculated score is used to determine the risk level of the observed network activity. The input scores should use compatible normalized values between 0 an
+[490] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.9 IMPLEMENTATION OF RISK CLASSIFICATION
+[491] <Normal> font=None size=None bold=None italic=None align=None :: The Dynamic Risk Score is mapped to one of three risk categories.
+[492] <Normal> font=None size=None bold=None italic=None align=None :: This classification helps users identify which events may require immediate investigation. Events with higher risk scores can be prioritized for further analysi
+[493] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.10 IMPLEMENTATION OF EVENT LOGGING AND ALERTS
+[494] <Normal> font=None size=None bold=None italic=None align=None :: The event logging module stores the detection results for future reference. Depending on the implemented log fields, records may include the predicted class, mo
+[495] <Normal> font=None size=None bold=None italic=None align=None :: The stored records also help analyze repeated events and review the system's detection history.
+[496] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.11 IMPLEMENTATION OF DASHBOARD
+[497] <Normal> font=None size=None bold=None italic=None align=None :: The dashboard provides a visual representation of the detection results. It allows users to view the predicted attack category, associated risk level, and recor
+[498] <Normal> font=None size=None bold=None italic=None align=None :: The dashboard makes the output easier to understand and helps users monitor network activity without manually checking every log entry.
+[499] <Normal> font=None size=None bold=None italic=None align=None :: The displayed information depends on the dashboard components implemented in the project.
+[500] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 8.12 TESTING OF THE IMPLEMENTATION
+[501] <Normal> font=None size=None bold=None italic=None align=None :: The system is tested using the available dataset and simulated network traffic for the supported categories.
+[502] <Normal> font=None size=None bold=None italic=None align=None :: The following checks can be performed:
+[503] <Normal> font=None size=None bold=None italic=None align=None :: Verify that traffic features are extracted correctly.
+[504] <Normal> font=None size=None bold=None italic=None align=None :: Check whether the Random Forest model produces predictions.
+[505] <Normal> font=None size=None bold=None italic=None align=None :: Verify that anomaly and frequency scores are calculated.
+[506] <Normal> font=None size=None bold=None italic=None align=None :: Check whether the Dynamic Risk Score follows the specified formula.
+[507] <Normal> font=None size=None bold=None italic=None align=None :: Confirm that the score is assigned to the correct risk category.
+[508] <Normal> font=None size=None bold=None italic=None align=None :: Verify that detection records are stored.
+[509] <Normal> font=None size=None bold=None italic=None align=None :: Check whether configured alerts and dashboard outputs work correctly.
+[510] <Normal> font=None size=None bold=None italic=None align=None :: The testing results should be recorded using actual outputs from the running application. Accuracy, precision, recall, and F1-score can also be used to evaluate
+[514] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 9
+[515] <Heading 1> font=None size=None bold=None italic=None align=None :: TESTING AND RESULTS
+[516] <Normal> font=None size=None bold=None italic=None align=None :: Testing is an important phase in the development of the AI-Based MITM Multi-Attack Detection System. It is performed to verify whether the implemented modules w
+[517] <Normal> font=None size=None bold=None italic=None align=None :: The main objective of testing is to check whether the system can identify the supported network traffic categories and assign appropriate risk levels to suspici
+[518] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 9.1 TESTING ENVIRONMENT
+[519] <Normal> font=None size=None bold=None italic=None align=None :: The system is tested using the available dataset and simulated network traffic. The Random Forest model processes the extracted features and predicts the corres
+[521] <Heading 2> align=CENTER (1) :: 
+[522] <Heading 2> font=None size=10.0 bold=None italic=None align=CENTER (1) :: Table 9.1 TESTING ENVIRONMENT
+[524] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 9.2 TYPES OF TESTING
+[525] <Heading 3> font=None size=None bold=None italic=None align=None :: 9.2.1 Unit Testing
+[526] <Normal> font=None size=None bold=None italic=None align=None :: Unit testing checks whether individual modules perform their intended functions.
+[527] <Normal> font=None size=None bold=None italic=None align=None :: Feature extraction produces the required input values.
+[528] <Normal> font=None size=None bold=None italic=None align=None :: The classifier generates a prediction.
+[529] <Normal> font=None size=None bold=None italic=None align=None :: The risk calculation follows the defined formula.
+[530] <Normal> font=None size=None bold=None italic=None align=None :: The logging module records detection events.
+[531] <Heading 3> font=None size=None bold=None italic=None align=None :: 9.2.2 Integration Testing
+[532] <Normal> font=None size=None bold=None italic=None align=None :: Integration testing verifies whether the different modules work together correctly. The output of feature extraction is passed to the classifier, and the classi
+[533] <Heading 3> font=None size=None bold=None italic=None align=None :: 9.2.3 Functional Testing
+[534] <Normal> font=None size=None bold=None italic=None align=None :: Functional testing checks whether the system's main features operate as expected, including traffic analysis, classification, risk-level assignment, and alert g
+[535] <Heading 3> font=None size=None bold=None italic=None align=None :: 9.2.4 Performance Testing
+[536] <Normal> font=None size=None bold=None italic=None align=None :: Performance testing examines how the system behaves while processing network traffic. Response time, processing load, and the ability to handle continuous traff
+[537] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 9.3 TEST CASES
+[538] <Normal> font=None size=None bold=None italic=None align=None :: Table 9.2 has the test cases that can be used to verify the main functions of the system.
+[541] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Table 9.2 TEST CASES
+[542] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 9.4 RESULTS OF ATTACK CLASSIFICATION
+[543] <Normal> font=None size=None bold=None italic=None align=None :: The Random Forest classifier is designed to identify four network traffic categories. The expected classification behavior is as in Table 9.3.
+[546] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Table 9.3 RESULTS OF ATTACK CLASSIFICATION
+[547] <Normal> font=None size=None bold=None italic=None align=None :: The model uses packet rate, ARP count, DNS response time, and latency to perform classification. Actual accuracy and class-wise performance should be calculated
+[548] <Normal> font=None size=None bold=None italic=None align=None :: Important limitation: The current trained model has no separate MITM class. Therefore, the results demonstrate classification of the four supported categories a
+[549] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 9.5 DYNAMIC RISK SCORE RESULTS
+[550] <Normal> font=None size=None bold=None italic=None align=None :: The Dynamic Risk Score combines model probability, behavioral anomaly score, and traffic frequency score as shown in Equation 9.1
+[551] <Normal> font=Cambria Math size=None bold=None italic=None align=CENTER (1) :: 𝑅 = 70𝑃𝑚 + 20𝐴 + 10𝐹                                        -- Equation 9.1
+[553] <Normal> font=None size=None bold=None italic=None align=None :: For example, consider a hypothetical test case with 𝑃𝑚 = 0.85, 𝐴 = 0.70, and 𝐹 = 0.60. 𝑅 = 70(0.85) + 20(0.70) + 10(0.60)
+[554] <Normal> font=Cambria Math size=None bold=None italic=None align=None :: 𝑅 = 59.5 + 14 + 6 = 79.5
+[555] <Normal> font=None size=None bold=None italic=None align=None :: The resulting score is 79.5, which falls in the High-risk category. This example verifies the calculation method; it is not a measured result from a real attack
+[556] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 9.6 EVENT LOGGING AND ALERT RESULTS
+[557] <Normal> font=None size=None bold=None italic=None align=None :: Event logging is used to store information about detected network activity. These logs allow reviewing the predicted classes, risks, levels of confidence, and r
+[558] <Normal> font=None size=None bold=None italic=None align=None :: The mechanism of the alert is meant to inform the user in case the configured parameters recognize any suspicious actions taken.
+[559] <Normal> font=None size=None bold=None italic=None align=None :: It is important to validate that the incident was registered and that the configured alert is sent successfully.
+[560] <Normal> font=None size=None bold=None italic=None align=None :: The following validation points may be considered:
+[561] <Normal> font=None size=None bold=None italic=None align=None :: •	Whether the detection events are logged properly.
+[562] <Normal> font=None size=None bold=None italic=None align=None :: •	Whether the prediction and risk level are obtained.
+[563] <Normal> font=None size=None bold=None italic=None align=None :: •	Whether the alert occurs based on the configured parameters.
+[564] <Normal> font=None size=None bold=None italic=None align=None :: •	Whether the dashboards display the received data.
+[565] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 9.7 EVALUATION METRICS
+[566] <Normal> font=None size=None bold=None italic=None align=None :: The metrics shown in Table 9.4 can be used to evaluate the performance of the Random Forest classifier.
+[569] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Table 9.4 EVALUATION METRICS
+[571] <Normal> font=None size=None bold=None italic=None align=None :: The formulas are:
+[572] <Normal> font=None size=None bold=None italic=None align=None :: Accuracy
+[574] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: --- Equation 9.3
+[575] <Normal> font=None size=None bold=None italic=None align=None :: Precision
+[577] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: --- Equation 9.4
+[578] <Normal> font=None size=None bold=None italic=None align=None :: Recall
+[581] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: --- Equation 9.5
+[582] <Normal> font=None size=None bold=None italic=None align=None :: F1-score
+[584] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: --- Equation 9.6
+[585] <Normal> font=None size=None bold=None italic=None align=CENTER (1) :: In Equation 9.3, 9.4, 9.5, 9.6; 𝑇𝑃, 𝑇𝑁, 𝐹𝑃, and 𝐹𝑁 represent true positives, true negatives, false positives, and false negatives, respectively. For multi-class
+[586] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 9.8 DISCUSSION OF RESULTS
+[587] <Heading 2> font=None size=None bold=False italic=None align=None :: This system utilizes machine learning classification, behavioral analysis, and risk assessment in combination. The information about the traffic category being 
+[588] <Heading 2> font=None size=None bold=False italic=None align=None :: Dynamic Risk Score helps in prioritizing because it incorporates several indicators rather than focusing only on the predicted class. Log events and dashboard v
+[589] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 9.9 LIMITATIONS
+[590] <Normal> font=None size=None bold=None italic=None align=None :: However, some limitations that must be taken into account while reading this report are the following:
+[591] <Normal> font=None size=None bold=None italic=None align=None :: 1.	Our dataset consists of a relatively small number of samples.
+[592] <Normal> font=None size=None bold=None italic=None align=None :: 2.	Ours model distinguishes four types of threats: normal, ARP spoofing, DNS spoofing, DoS attacks.
+[593] <Normal> font=None size=None bold=None italic=None align=None :: 3.	MITM attack detection cannot be guaranteed by our model classes.
+[594] <Normal> font=None size=None bold=None italic=None align=None :: 4.	Estimates of the threat risk depend on model probability, anomaly score and frequency score normalization.
+[595] <Normal> font=None size=None bold=None italic=None align=None :: 5.	Application of the model in reality must be confirmed through further experiments.
+[597] <Heading 1> font=None size=None bold=None italic=None align=LEFT (0) :: CHAPTER 10
+[598] <Heading 1> font=None size=None bold=None italic=None align=None :: CONCLUSION AND FUTURE SCOPE
+[599] <Normal> font=None size=None bold=None italic=None align=None :: The AI-Based MITM Multi-Attack Detection System was developed to identify and analyze suspicious network activities using machine learning and behavioral analys
+[600] <Normal> font=None size=None bold=None italic=None align=None :: The Random Forest classifier uses important network features such as packet rate, ARP count, DNS response time, and latency to classify traffic into Normal, ARP
+[601] <Heading 2> font=None size=14.0 bold=None italic=None align=None :: 10.1 FUTURE SCOPE
+[602] <Normal> font=None size=None bold=None italic=None align=None :: There are various ways that this system can be improved in the future.
+[603] <Normal> font=None size=None bold=None italic=None align=None :: The proposed AI-Based Multi-Attack Detection System can be improved further for better network security, improved detection accuracy, and efficient monitoring o
+[604] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.1. Direct MITM Detection
+[605] <Normal> font=None size=None bold=None italic=None align=None :: The existing system detects ARP Spoofing and DNS Spoofing, which are commonly associated with Man-in-the-Middle (MITM) attacks. However, it does not currently i
+[608] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.2. Larger Dataset
+[609] <Normal> font=None size=None bold=None italic=None align=None :: The current system uses a small dataset containing 18 records with network traffic features such as packet rate, ARP count, DNS response time, latency, and atta
+[610] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.3. Additional Attack Categories
+[611] <Normal> font=None size=None bold=None italic=None align=None :: The current system focuses on detecting ARP Spoofing, DNS Spoofing, and DoS attacks. However, several other network threats can affect the security and availabi
+[612] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.4. Advanced Machine Learning Algorithms
+[613] <Normal> font=None size=None bold=None italic=None align=None :: The current approach implements the Random Forest algorithm to classify network traffic into normal and malicious types. In the future, other machine learning a
+[614] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.5. Real-Time Monitoring
+[615] <Normal> font=None size=None bold=None italic=None align=None :: The current system includes a traffic monitoring pipeline that collects network events, extracts important features, and analyses them within a sliding time win
+[616] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.6. Automated Mitigation
+[617] <Normal> font=None size=None bold=None italic=None align=None :: The current system focuses mainly on detecting suspicious activities, calculating risk scores, generating alerts, and providing recommendations. It also include
+[618] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.7. Improved Dashboard
+[619] <Normal> font=None size=None bold=None italic=None align=None :: The existing system provides a dashboard for displaying network traffic information, detected attacks, risk scores, event logs, and alert details. In the future
+[620] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.8. Enhanced Alert System
+[621] <Normal> font=None size=None bold=None italic=None align=None :: The current system includes an email notification mechanism that provides information about detected network attacks, including attack type, source IP address, 
+[622] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.9. Cloud and IoT Integration
+[623] <Normal> font=None size=None bold=None italic=None align=None :: The current system mainly focuses on monitoring network traffic within a local network environment. In the future, it can be extended to support cloud networks 
+[624] <Normal> font=None size=None bold=True italic=None align=None :: 10.1.10. Model Evaluation and Updating
+[625] <Normal> font=None size=None bold=None italic=None align=None :: Currently, the system utilizes a trained Random Forest model to classify the network traffic and detect any suspicious behavior. Machine learning models must be
+[626] <Heading 1> font=None size=None bold=None italic=None align=None :: BIBLIOGRAPHY
+[629] <Normal> font=None size=None bold=None italic=None align=None :: [1] J. Zhang and M. Zulkernine, “A Hybrid Network Intrusion Detection Technique Using Random Forests,” Proc. First International Conference on Availability, Rel
+[631] <Normal> font=None size=None bold=None italic=None align=None :: [2] “Network Intrusion Detection Based on Random Forest and Support Vector Machine,” 2017 IEEE International Conference on Computational Science and Engineering
+[633] <Normal> font=None size=None bold=None italic=None align=None :: [3] M. Usmani, M. Anwar, K. Farooq, G. Ahmed, and S. Siddiqui, “Predicting ARP Spoofing with Machine Learning,” 2022 International Conference on Emerging Trends
+[635] <Normal> font=None size=None bold=None italic=None align=None :: [4] L. Patrice, R. S. Sinde, and J. Leo, “A Novel   Mechanism for Detection of Address Resolution Protocol   Spoofing Attacks in Large-Scale Software-Defined Ne
+[636] <Normal> font=None size=16.0 bold=True italic=None align=LEFT (0) :: APPENDIX A
+[637] <Heading 1> font=None size=None bold=None italic=None align=None :: SNAPSHOTS
+[639] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Figure A.1. AI BASED MULTI ATTACK DETECTION SYSTEM DASHBOARD
+[640] <Normal> font=None size=None bold=None italic=None align=None :: Figure A.1 displays system status, traffic condition, uptime, predictions, detected attack, confidence level, and risk score.
+[642] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Figure A.2. RANDOM FOREST RISK ANALYTICS
+[643] <Normal> font=None size=None bold=None italic=None align=None :: Figure A.2 shows Random Forest analytics, strongest attack signal, dominant protocol, and graphical risk analysis.
+[647] <Normal> font=None size=10.0 bold=True italic=None align=CENTER (1) :: Figure A.3. RISK SCORE AND LIVE TRAFFIC ANALYSIS
+[648] <Normal> font=None size=None bold=None italic=None align=None :: Compares the risk scores of DoS, DNS Spoofing, and ARP Spoofing attacks and packet rate and latency variations over time is shown as in Figure A.3.
+[649] <Normal> font=Calibri size=None bold=True italic=None align=CENTER (1) :: Figure A.4. NETWORK TRAFFIC METRICES
+[650] <Normal> font=None size=None bold=None italic=None align=None :: Figure A.4 displays network traffic metrics such as packet rate, latency, ARP count, DNS response time, and sliding-window details, along with attack detection 
+[651] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Figure A.5. NETWORK ATTACK LOGS TABLE
+[652] <Normal> font=None size=None bold=None italic=None align=None :: Figure A.5 displays the attack detection log, including timestamps, source IP addresses, attack types, confidence levels, risk scores, and recommended security 
+[653] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Figure A.6. REAL TIME ATTACK ALLERT
+[654] <Normal> font=None size=None bold=None italic=None align=None :: Figure A.6 displays high-risk attack alerts with source IP addresses, timestamps, and recommended security actions.
+[655] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Figure A.7. SERVICE HEALTH MONITOR
+[656] <Normal> font=None size=None bold=None italic=None align=None :: Figure A.7 monitors the target web application during simulated attacks by displaying attack type, delay, risk, and incoming requests.
+[657] <Normal> font=None size=None bold=True italic=None align=CENTER (1) :: Figure A.8. NETWORK GUARDIAN SERVICE HEALTH MONITOR
+[658] <Normal> font=None size=None bold=None italic=None align=None :: Figure A.8 shows the target application's response and risk level during simulated DoS attack activity.

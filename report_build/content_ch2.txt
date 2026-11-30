@@ -1,0 +1,62 @@
+@CHAPTER 2|LITERATURE SURVEY
+p: This chapter reviews the work that shaped the design. The material falls into five groups: how building operators use energy information, how consumption is forecast, how anomalies are detected, what data quality means in practice, and which open data sets and libraries the implementation depends on. Each entry ends with the part of EcoMind AI it influenced.
+## [1] Building energy information systems: User case studies
+p: Granderson, Piette and Ghatikar studied how building operators actually use energy information systems and reported case studies from several commercial buildings. Their findings were consistent across sites: users valued context and confidence at least as much as model accuracy, and information they could not verify was not used to make decisions.
+p: Relevance to the proposed system: the interface is treated as part of the method. No alert is displayed without its baseline, expected value, excess energy, cost and baseline version, because an operator who cannot check a figure will not act on it.
+## [2] A review on the prediction of building energy consumption
+p: Zhao and Magoulès reviewed prediction methods for building energy consumption, covering engineering, statistical and machine-learning approaches. Their central observation is that the appropriate method depends on the building type, the available data and the prediction target, and that no single family dominates every setting.
+p: Relevance to the proposed system: the platform does not commit to one algorithm. It runs a race between six candidates on identical data and records the winner together with the criterion it won on.
+## [3] A review of data-driven building energy consumption prediction studies
+p: Amasyali and El-Gohary reviewed data-driven prediction studies and compared their data sets, features, methods and reported accuracy. They found that performance depends strongly on data granularity, forecast horizon and the availability of exogenous variables such as weather and occupancy.
+p: Relevance to the proposed system: the modelling matrix combines calendar, weather and lag features, and the report states the horizon with every forecast, including the separate treatment of the 12-month view.
+## [4] A review on time series forecasting techniques for building energy consumption
+p: Deb et al. reviewed forecasting techniques for building energy, from classical time-series models to machine learning, and compared how each is evaluated. The review stresses that reported accuracy is only meaningful when the evaluation protocol, the split and the error measure are stated.
+p: Relevance to the proposed system: every model is scored on one chronological split with the same error measures, and the evaluation protocol is described in Section 7.6 rather than left implicit in a table.
+## [5] A survey of outlier detection methodologies
+p: Hodge and Austin surveyed outlier detection across statistics, machine learning and specialised domains. Their survey makes a distinction the platform relies on: a statistical outlier is not necessarily an error, and an error is not necessarily an outlier.
+p: Relevance to the proposed system: data quality and consumption anomalies are separated into two stages. The quality stage checks structure and never deletes a high reading; the anomaly stage treats a high reading as a signal.
+## [6] Alternatives to the median absolute deviation
+p: Rousseeuw and Croux examined robust alternatives to the median absolute deviation and showed how a robust scale estimate behaves when a small fraction of the data is contaminated. Their comparison explains why a mean and a standard deviation are the wrong tools for a series that contains spikes.
+p: Relevance to the proposed system: the detector uses medians for the baseline and the median absolute deviation for the scale, so a past spike can neither raise the baseline nor inflate the scale and hide the next anomaly.
+## [7] Isolation forest
+p: Liu, Ting and Zhou proposed the isolation forest, which isolates observations by random partitioning rather than by modelling normal behaviour. It is effective for point anomalies in high-dimensional data and needs no labelled examples.
+p: Relevance to the proposed system: the approach was considered and not adopted as the primary detector, because its scores are not expressed in the units an operator uses. A statistical baseline allows every alert to be stated as expected kWh, actual kWh, excess kWh and a ratio to baseline.
+## [8] Anomaly detection in quasi-periodic energy consumption data series: A comparison of algorithms
+p: Zangrando et al. compared anomaly-detection algorithms on quasi-periodic energy series and examined how daily and weekly cycles affect detection quality. Their comparison shows that methods which ignore the periodicity of consumption produce both false alarms and missed events.
+p: Relevance to the proposed system: the baseline is indexed by hour of week and blended with an hour-of-day profile, so the periodic structure of consumption is modelled explicitly rather than averaged away.
+## [9] A review on forecasting models and anomaly detection for household energy consumption
+p: Koduru, Machina and Madichetty reviewed forecasting and anomaly detection for household consumption and noted that point-level flags are difficult for a consumer or an operator to act on.
+p: Relevance to the proposed system: consecutive flagged readings are merged into a single episode with a reason code, so one fault produces one item in the review queue.
+## [10] Forecasting: Principles and Practice
+p: Hyndman and Athanasopoulos set out forecasting practice, including the treatment of trend and seasonality, the evaluation of forecast accuracy and the construction of prediction intervals. They warn that a random split of time-series data lets a model learn from the future and overstates its accuracy.
+p: Relevance to the proposed system: the platform uses a single chronological split with the last 30% held out, and derives the uncertainty band from those held-out residuals.
+## [11] Forecasting at scale
+p: Taylor and Letham described how a production forecasting system keeps uncertainty, seasonality and operational constraints visible to the people who use it, rather than reducing a forecast to a single line.
+p: Relevance to the proposed system: every forecast is displayed with a band and with the model that produced it, and the short and long horizons are handled by different methods instead of one recursive extension.
+## [12] Beyond accuracy: What data quality means to data consumers
+p: Wang and Strong asked what data quality means to the people who consume data and derived a framework that includes completeness, consistency, timeliness and believability as well as accuracy.
+p: Relevance to the proposed system: the quality stage scores five dimensions with equal weight, reports each dimension separately and applies explicit pass thresholds, so a reader can see which dimension failed.
+## [13] ElectricityLoadDiagrams20112014
+p: Trindade published the UCI Electricity Load Diagrams 2011–2014 collection, an hourly record of electricity consumption for hundreds of clients over three years, available under an open licence. It is widely used as a benchmark for load analysis and forecasting.
+p: Relevance to the proposed system: the reference evaluation uses an export of 236,757 hourly rows from nine of its whole-building meters, projected onto the fourteen-column platform schema.
+## [14] The Building Data Genome Project 2
+p: Miller et al. published the Building Data Genome Project 2, an open collection of hourly meter data from more than 1,600 buildings, released for the ASHRAE Great Energy Predictor III competition.
+p: Relevance to the proposed system: it is the natural next data set for a multi-site evaluation, and Section 10.1 lists it as planned work rather than as evidence in this report.
+## [15] EcoMind-AI project repository and measurement records
+p: The project repository holds the source code, the database schema, the test suite, the sampled modelling matrix, the candidate models, the anomaly run and the recommendation run, together with the continuous-integration configuration.
+p: Relevance to the proposed system: every number in Chapter 9 can be re-derived from the stored artefacts, which is the practical form of the traceability claim.
+## [16] Data structures for statistical computing in Python
+p: McKinney described pandas, the data structures and tooling that made tabular analysis in Python practical at the scale of millions of rows.
+p: Relevance to the proposed system: pandas performs the tabular preparation, the per-meter grouping and the feature derivation behind the quality, anomaly and transformation stages.
+## [17] Scikit-learn: Machine learning in Python
+p: Pedregosa et al. described scikit-learn, a library that provides a consistent interface to regression, scaling and model-evaluation tools.
+p: Relevance to the proposed system: five of the six candidates in the model race, together with the scaling and error measures, are implemented with scikit-learn; XGBoost is added as a sixth candidate.
+### 2.1 DRAWBACKS OF PREVIOUS FINDINGS
+p: The reviewed work shows that statistical and machine-learning methods can improve building energy analysis. It also leaves six gaps that a deployed system has to close.
+n: Model-centred evaluation. Most studies optimise the accuracy of a detector or a forecaster and stop before the operational decision.
+n: Point-level alerts. Flags on individual readings generate repeated alerts for one underlying event and are difficult to action.
+n: Quality and anomaly mixed together. Data defects and genuine faults are often scored in the same pass, so a defect can be reported as a fault.
+n: Inconsistent economics. Cost, carbon and savings are rarely computed from one set of assumptions across detection, forecasting and recommendation.
+n: Weak traceability. Results are seldom linked to the data, baseline and settings behind them, which makes them hard to audit.
+n: Optimistic reporting. Accuracy is often quoted as a single favourable score rather than a conservative measurement with its limits stated.
+p: These gaps define the project. EcoMind AI does not try to beat the state of the art on any single metric; it tries to connect a modest set of explainable components so that the connections themselves can be inspected.

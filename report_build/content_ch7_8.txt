@@ -1,0 +1,83 @@
+@CHAPTER 7|METHODOLOGY
+p: This chapter sets out the procedure behind each stage, in the order the platform runs them. Where a choice could have gone several ways, the reason for this one is given, because a method that cannot be explained is difficult to defend in a review.
+### 7.1 FLOW-CHART
+p: Figure 7.1 follows a single reading through the detector. The pass runs once per meter, so a site-wide baseline cannot hide a meter that is abnormal relative to its own history. Only positive residuals are flagged, consecutive flags are merged, and a reason code and cost are attached only after the episode exists.
+[FIG:anomaly|Figure 7.1|Anomaly-detection pipeline from reading to priced episode]
+### 7.2 DATA COLLECTION
+p: The evaluation data are adapted from the UCI Electricity Load Diagrams 2011–2014 collection, obtained through the UCI repository [13]. The export contains 236,757 hourly rows from nine whole-building meters over roughly three years, projected onto the fourteen-column platform schema. The columns cover a timestamp, meter identifier, energy, voltage, power factor, temperature, humidity and occupancy. Of the imported rows, 235,574 carry both a usable timestamp and an energy value and are scanned by the anomaly stage.
+p: Provenance is recorded with the dataset rather than with the report: the DOI, the CC BY 4.0 licence, the source URL and the collection method are stored on the dataset record, and the report reads them from there. A reader who wants to repeat the run can start from the same public file.
+### 7.3 SCHEMA DISCOVERY
+p: Import preserves the source row count and records the date range, meter count and building count. Schema discovery then assigns a role to every column and stores the evidence behind the assignment: the share of values that parse as timestamps, the number of distinct identifiers, the fraction of numeric values and a few samples. Roles are stored as data, not as code, so a different export can be handled without a code change.
+### 7.4 DATA QUALITY ASSESSMENT
+p: The quality stage evaluates five dimensions. Completeness counts missing cells. Validity checks semantic bounds and blank identifiers. Consistency checks duplicate rows and per-meter timestamp monotonicity. Timeliness checks the median sampling interval and the number of missed intervals. Accuracy checks a constant voltage signal when a voltage column is present.
+p: The dimensions are equally weighted, critical rules require zero violations, and pass thresholds are 80 for informational and warning rules and 70 for critical rules. Outliers are excluded by design: a high reading is a signal for the anomaly stage, not a defect [5], [12]. Table 7.1 gives the evidence for the reference set.
+[TABLE:quality|Table 7.1|Data-quality evidence for the reference data set]
+p: The score is high because the source is a clean public data set. That is worth stating plainly: a utility export with blank identifiers and mixed units would score far lower, and the stage exists precisely to make that difference visible before modelling starts.
+### 7.5 TRANSFORMATION AND FEATURE PREPARATION
+p: Transformation records five steps: normalisation of column names and types, encoding of categorical fields, scaling of numeric features, aggregation to the modelling grain, and derivation of calendar and lag features. The transformation is fitted only on the training portion of the chronological split, so no information from the held-out period reaches the model.
+p: The resulting matrix has eight features: occupancy count, weekend flag, month, temperature, hour of day, day of week, a one-hour lag and humidity. After the 60,000-row cap, the most recent 59,414 rows are used, and the last 30% is held out, which leaves 41,589 training rows. The same matrix contract is used by the model race and by the forecast stage.
+### 7.6 MODEL SELECTION
+p: Six regression candidates are trained on that matrix and split: linear regression, ridge regression, gradient boosting, extra trees, XGBoost and random forest. A random split would let a model learn from the future, so the last 30% of the rows is held out in time order. Numeric features are min-max scaled within the training portion. Each candidate records the coefficient of determination, root-mean-square error, mean absolute error, training time and feature contributions.
+p: Candidates are ranked by the composite score of Equation 7.1. Each term is min-max normalised across the candidates, with the coefficient of determination and speed oriented so that larger is better and the error term oriented so that smaller is better.
+[EQ:composite|(7.1)]
+p: A margin of 0.02 or less between the top two candidates is reported as a near-tie rather than a win. The winning criterion and the criteria the winner lost are stored with the model, so a reader can see whether the winner was more accurate or simply faster. Figure 7.2 shows the race as it runs.
+[FIG:modelrace|Figure 7.2|Model race, from six candidates to one recorded winner]
+### 7.7 BASELINE CONSTRUCTION
+p: The detector is statistical by choice. A learned anomaly model needs labelled faults and the reference data set has none, so the platform asks a narrower question instead: is this reading unusually high for this meter at this hour? For meter m and hour-of-week h with hour-of-day d, the baseline blends a fine weekly profile with a coarse daily profile.
+[EQ:baseline|(7.2)]
+p: Both profiles are medians, and n is the number of samples in the hour-of-week bin, capped at eight. A bin backed by many samples is trusted more; a sparse bin falls back toward the daily profile, which cannot be a rumour. Medians rather than means matter here: a past spike would drag a mean upward and make the next spike look normal.
+### 7.8 ROBUST SCALE ESTIMATION
+p: The scale of normal variation is the median absolute deviation of the residuals multiplied by 0.6745, which puts it on the same footing as a standard deviation for normal data. A floor of 0.05 keeps a near-constant meter from turning rounding noise into a large score.
+[EQ:scale|(7.3)]
+p: The residuals are taken against the blended profile rather than against the raw readings. A device that genuinely swings at 08:00 every day should not generate a hundred and sixty-eight false alarms simply because its raw variance is large.
+### 7.9 FLAGGING AND EPISODE SCORING
+p: Only positive residuals count as waste. A reading is flagged when its robust z-score exceeds six, which is the configured threshold of 0.60 multiplied by the saturation constant of ten. The episode score adds a persistence term, so a sustained run is treated as more certain than a single spike.
+[EQ:score|(7.4)]
+p: Here z̄ is the mean robust z-score in the episode and k is the number of readings. Consecutive flagged readings are merged into one episode, and a gap longer than one sampling interval ends it. A chiller that runs high for a day therefore appears once, not twenty-four times.
+### 7.10 REASON-CODE ASSIGNMENT
+p: Each episode receives exactly one reason code, chosen from an ordered set of rules so that the most specific explanation wins. Table 7.2 lists the codes and the condition that triggers each one.
+[TABLE:reasons|Table 7.2|Reason codes for anomaly episodes]
+p: A separate check reports a meter that reads below 2% of its typical value for six or more hours as an equipment failure, with zero excess energy. The load is unmonitored rather than wasted, and reporting a saving there would be misleading.
+### 7.11 FORECASTING
+p: The forecast stage loads the selected model and its recorded feature list. When the stored model is missing or its schema has changed, it refits on the same matrix and marks the run as retrained, so a reader knows the forecast was not produced by the recorded model. Horizons of 24 hours, 7 days and 30 days are generated recursively.
+p: The 12-month view is different in kind. It applies a damped trend to monthly totals instead of extending the hourly recursion for a year, because a year of recursive hours compounds error beyond what the data can support. The uncertainty band comes from the held-out residuals, and a calibration factor is stored with each run so that bands can be compared across horizons.
+### 7.12 COST AND CARBON ESTIMATION
+p: Cost and carbon use one shared model, summarised in Table 7.3. The same functions price anomaly excess, forecast energy and recommended savings, which is why the three views reconcile. The tariff is a configurable assumption, and the values here are scaled for demonstration.
+[TABLE:tariff|Table 7.3|Shared tariff and carbon model]
+### 7.13 RECOMMENDATION AND PAYBACK
+p: Savings are deliberately not the full excess. Each class of episode has a recovery fraction: 0.70 for sustained overuse, 0.55 for night usage, 0.40 for weekend anomalies, 0.10 for extreme spikes, and 0.00 for equipment failure, meter drift and wrong-room mapping. The fractions separate a standing condition that a schedule change can remove from a transient event or a measurement error that it cannot. Overlapping episodes are grouped before savings are calculated.
+p: Payback is installed cost divided by the monthly recoverable saving. A payback beyond 12 months is marked marginal, and beyond 36 months it is reported as not viable rather than as a precise number of months. Priority is assigned by rank within the current estate rather than by a fixed rupee threshold, and a P1 action also fires when the absolute monthly saving exceeds Rs. 4,000.
+### 7.14 TESTING AND EVALUATION
+p: Evaluation uses the quality score, the model-race metrics, the anomaly counts and energy, the forecast backtest, the recommendation outputs and the stage runtimes. Engineering evidence comes from the backend test suite, the TypeScript check, the production frontend build and the continuous-integration run. The results are reported in Chapter 9 with the limits that the data impose.
+@CHAPTER 8|IMPLEMENTATION
+p: This chapter describes how the design became a working application. EcoMind AI is a Python backend with a React frontend, and the implementation keeps the stage boundaries visible in the code as well as in the interface.
+### 8.1 DEVELOPMENT ENVIRONMENT
+p: Table 8.1 lists the tools used. Versions are pinned in the repository, so a fresh clone installs the same stack that produced the results in Chapter 9.
+[TABLE:devenv|Table 8.1|Development environment]
+### 8.2 IMPLEMENTATION OF THE BACKEND SERVICES
+p: The backend exposes one API that authenticates the request, checks the upload limits, enforces stage order and forwards the call to the stage runner. Long-running stages stream progress over server-sent events using a short-lived stream token. Because the dependency between preparation and decision stages is enforced in the API, a decision stage cannot be started by calling the endpoint directly.
+p: Each stage writes a trace row when it starts and when it finishes, with its input snapshot, output snapshot, duration and any error. The trace is what the activity terminal on screen renders, and it is also what makes a failed stage diagnosable after the fact.
+### 8.3 IMPLEMENTATION OF STORAGE AND SNAPSHOTS
+p: SQLite in write-ahead-log mode stores the platform's records: datasets, schema columns, quality results, models, baselines, anomalies, forecasts, recommendations, reports, stage traces and audit events. A new import creates a new dataset version, and a rerun creates new stage snapshots instead of overwriting the previous result. Nothing that was reported once is silently replaced.
+### 8.4 IMPLEMENTATION OF IMPORT AND SCHEMA DISCOVERY
+p: The import module reads CSV or XLSX files within the configured limits and preserves the source row count. The schema module assigns each column a role, records evidence such as the share of parseable timestamps and the number of distinct identifiers, and exposes low-confidence assignments on the schema page so that a user can correct them before the quality stage runs.
+### 8.5 IMPLEMENTATION OF DATA QUALITY
+p: The quality module evaluates the five dimensions with structural rules. Critical rules require zero violations, and the pass thresholds are 80 for informational and warning rules and 70 for critical rules. On the reference data set the overall score is 99.8, and the failing rule is reported beside the score rather than folded into it.
+### 8.6 IMPLEMENTATION OF TRANSFORMATION AND MODEL SELECTION
+p: The transformation module normalises names and types, encodes categorical fields, scales numeric features, aggregates to the modelling grain and derives calendar and lag features, fitting only on the training portion. The model-selection module trains the six candidates, records their metrics and feature contributions, computes the composite score of Equation 7.1 and stores the winning criterion together with any near-tie.
+### 8.7 IMPLEMENTATION OF ANOMALY DETECTION
+p: The anomaly module runs once per meter. It builds the hour-of-week and hour-of-day medians, blends them with the weight of Equation 7.2, computes residuals, estimates the scale of Equation 7.3, flags positive robust z-scores above six, merges consecutive flags into episodes, computes the episode score of Equation 7.4, and assigns a severity band and a reason code. Listing 8.1 shows the blend and the scale as they are written in the service.
+[CODE:baseline|Listing 8.1|Baseline blend and robust scale, backend/app/domain/anomaly_service.py]
+p: Two details in that listing matter more than they look. The weight is capped at eight samples, so one unusually busy week cannot dominate the profile. And the scale is computed from the residuals rather than from the raw values, which is why a meter with a large but regular daily swing does not flood the queue. The stopped-meter check is a separate rule, and the scan processes about 4,100 readings per second on the test machine.
+### 8.8 IMPLEMENTATION OF FORECASTING
+p: The forecast module loads the stored model and its feature list. If the model is missing or its schema no longer matches, it refits on the recorded matrix and marks the run as retrained. Horizons of 24 hours, 7 days and 30 days are generated recursively, and the 12-month view uses a damped trend on monthly totals. The uncertainty band is derived from held-out residuals and stored with the forecast.
+### 8.9 IMPLEMENTATION OF COST AND CARBON
+p: One module implements the tariff bands and the carbon factor and is called by the anomaly, forecast and action stages. Routing all three through the same functions is what guarantees that the three views cannot disagree; a change to the tariff is made once and appears everywhere.
+### 8.10 IMPLEMENTATION OF ACTION PLANNING
+p: The action module groups overlapping episodes, applies the recovery fractions, computes the monthly recoverable saving and the payback, assigns a confidence and ranks the actions into priorities. A P1 action also fires when the absolute monthly saving exceeds Rs. 4,000, which keeps a large but short-payback item from being buried by rank alone.
+### 8.11 IMPLEMENTATION OF THE DASHBOARD AND REPORTS
+p: The frontend is a React 19 and TypeScript single-page application. A mission-control page summarises the estate, the current run and the next permitted action, and each stage has its own page with inputs and evidence. The browser never computes a reported result; it renders stored snapshots returned by the API. The report module assembles twelve fixed sections with a written interpretation for every chart and exports the stored report as PDF, CSV, JSON, Word, Excel or PowerPoint.
+### 8.12 IMPLEMENTATION OF SECURITY AND LIMITS
+p: Authentication uses JSON Web Tokens with HS256, and passwords are hashed with bcrypt at cost 12. Uploads are bounded by file size and row count, and the modelling matrix is capped at 60,000 rows. The caps protect the single machine the platform runs on, and they are enforced on the server so that a modified client cannot bypass them.
+### 8.13 TESTING OF THE IMPLEMENTATION
+p: The implementation is verified by a backend suite of 247 passing tests covering the anomaly scorer, the model race, the tariff, the action planner and the report, by the TypeScript check and the production frontend build, and by the continuous-integration workflow. Chapter 9 reports the results those checks produced.

@@ -1,0 +1,105 @@
+@CHAPTER 9|TESTING AND RESULTS
+p: Testing had two jobs: to show that each module behaves as specified, and to measure what the platform produces on a real export. The reference run completes all ten stages on 236,757 imported rows and 235,574 scanned readings. The numbers below are the recorded outputs of that run, not a projection.
+p: The screenshots in this chapter and in Appendix A come from the bundled campus workspace, which is a smaller thirty-day data set shipped with the platform. They are included to show the interface and the flow of evidence, not to illustrate the UCI figures. The evaluation numbers quoted in the text and tables are from the 236,757-row run.
+### 9.1 TESTING ENVIRONMENT
+p: Table 9.1 records the environment. The platform was evaluated on a single machine through the self-hosted launcher, with no public deployment involved in the measurements.
+[TABLE:testenv|Table 9.1|Testing environment]
+### 9.2 TYPES OF TESTING
+#### 9.2.1 Unit testing
+p: Unit tests check individual modules against boundary conditions rather than happy paths. The anomaly scorer is tested for positive-only flagging, for a flat meter that must not divide by zero, and for episode merging across a sampling gap. The model race is tested for correct ranking and for near-tie disclosure. The tariff functions are tested at each band boundary, and the report module is tested against stored snapshots rather than live data.
+#### 9.2.2 Integration testing
+p: Integration tests check the order of the stages. A decision stage is refused until the six preparation stages have completed; snapshots written by one stage are read correctly by the next; and the anomaly, forecast and action stages are checked to apply the same tariff to the same energy figure.
+#### 9.2.3 System testing
+p: System testing runs the complete workflow from import to report on the reference data set and records the output and duration of every stage. The run reported here is one such execution, and its traces are stored with the repository.
+#### 9.2.4 Build and release testing
+p: The TypeScript check and the production frontend build are run before each release, and the continuous-integration workflow runs the backend suite and both frontend checks. A container image of the platform is also deployed on a hosted instance, and its health endpoint was checked there; the measurements in this chapter nevertheless come from the single-machine run described in Table 9.1.
+### 9.3 TEST CASES
+p: Table 9.2 lists the principal test cases and the behaviour each one expects. The cases are chosen around the failure modes that matter: a decision stage started too early, a model loaded with a stale schema, and three stages pricing the same energy differently.
+[TABLE:testcases|Table 9.2|Test cases]
+### 9.4 RESULTS OF DATA QUALITY AND MODEL SELECTION
+p: The overall quality score is 99.8. The only missing values are in energy, where 1,183 of 3,314,598 cells are empty (0.04%). There are 27 duplicate rows and 27 non-monotonic timestamp rows across nine meter series, both at a rate near 0.0001. No hourly interval is missing at the 3,600-second median cadence, and all 1,177,870 values checked against semantic bounds pass. These results describe a clean public data set, not a promise that every customer export will score as highly.
+[SHOT:05-quality|Figure 9.1|Data-quality page with the recorded score and the failing rule]
+p: Table 9.3 gives the model race. Linear regression wins with a composite of 1.000, but the honest description is a tie with ridge: the margin is 0.0016 and the two models have the same coefficient of determination and almost identical errors. Linear is selected because it trains in 0.059 seconds, not because it predicts better.
+[TABLE:modelrace|Table 9.3|Results of the model race (RMSE and MAE in kWh)]
+p: Gradient boosting and the tree ensembles return a negative coefficient of determination on the held-out period, which means they do worse than predicting the mean. With eight features and a highly variable target, the flexible models fit the training period and do not carry forward.
+p: Feature contributions, normalised to 100% across the four leading terms, put occupancy count at 45.8%, the weekend flag at 30.7%, month at 17.3% and temperature at 6.3%. The remaining calendar and lag terms are below 2% each. A coefficient of determination of 0.0779 is consistent with a data set in which whole-building consumption is driven by equipment, weather and occupancy that the eight features only partly observe.
+### 9.5 ANOMALY DETECTION RESULTS
+p: The detector found 5,541 episodes, or 2.35% of the 235,574 scanned readings. Together they represent 15.15 GWh of excess energy, Rs. 2.82 million and 7,577 t of carbon dioxide. The scan took 57.4 seconds, about 4,100 readings per second.
+p: Figure 9.2 separates episode counts from excess energy. Extreme spikes are far fewer than sustained-overuse episodes but account for 10.86 GWh, while 3,655 sustained episodes account for 3.74 GWh. Weekend and night episodes are small in energy and are the most directly actionable, because they usually mean something was left running.
+[FIG:episodes|Figure 9.2|Anomaly episodes by cause, with excess energy]
+p: Severity is concentrated in the high band. There are 3,051 high episodes representing 12.15 GWh, 220 critical episodes for 1.73 GWh, 522 moderate episodes for 0.42 GWh and 1,748 low episodes for 0.86 GWh. The detector also found two stopped-meter episodes for BLDG-003-MTR: twenty-three consecutive hours at 0.000 kWh against a usual 205 kWh per hour. That case is reported as an equipment failure with zero excess, because the operational risk is an unmonitored load rather than a saving.
+p: The building distribution is uneven. BLDG-008 has the largest excess at 2.05 GWh but only 229 episodes, while BLDG-009 has 1.94 GWh spread across 1,911 episodes. BLDG-001, BLDG-005 and BLDG-004 follow at 1.83, 1.77 and 1.71 GWh.
+[FIG:bymeter|Figure 9.3|Extra energy by building meter]
+p: The contrast has an operational meaning. A few large episodes suggest a major equipment or scheduling event; many small episodes suggest a persistent control or setpoint problem. A single ranked list that mixed the two would hide that difference, which is why Figure 9.3 is ordered by energy and Table 9.5 is ordered by recoverable saving.
+[SHOT:08-anomalies|Figure 9.4|Anomaly page with the recorded episodes and their evidence]
+### 9.6 FORECASTING RESULTS
+p: The backtest is a chronological holdout, not a random sample. The selected linear model reports a coefficient of determination of 0.0779 and a mean absolute percentage error of 49.23%. Both numbers follow from a noisy target with many near-zero hours, where a small absolute error becomes a large percentage error. They are reported as measured.
+[TABLE:forecast|Table 9.4|Forecast outputs for the reference run]
+p: The 30-day figure is the sum of nine building-level forecasts and is therefore an estate total rather than a single meter projection. The 12-month figure is a planning estimate with a wider band, and the cost field is empty for that horizon because the platform will not apply a fixed tariff to a year in which prices may change.
+[SHOT:09-prediction|Figure 9.5|Prediction page with the bounded forecast and its model]
+### 9.7 RECOMMENDATION RESULTS
+p: The reference run produced 34 actions with a combined estimated saving of 3.95 GWh and Rs. 790,782 at an installed cost of Rs. 90,000. The top four appear in Table 9.5. BLDG-009-MTR is the largest single opportunity at 968,917 kWh and Rs. 193,783 over the assessment window, with a payback of 0.8 months and a confidence of 0.82. BLDG-001 and BLDG-004 follow at 481,226 kWh and 371,980 kWh. These are scheduling and setpoint actions rather than capital replacements, which is why the paybacks are short.
+[TABLE:actions|Table 9.5|Top actions in the reference run (34 actions in total)]
+[SHOT:10-recommendations|Figure 9.6|Action plan with savings, payback and confidence]
+### 9.8 RUNTIME PERFORMANCE
+p: Runtime is dominated by model selection and anomaly detection, not by forecasting. Figure 9.7 shows the ten stage durations. Model selection takes 82.4 seconds because six candidates are trained and scored; anomaly detection takes 72.4 seconds because every meter receives its own baseline; transformation takes 31.6 seconds and forecasting 17.1 seconds; import and schema discovery take about five seconds each. The total is about 220 seconds.
+[FIG:stages|Figure 9.7|Stage duration for the reference run]
+p: The anomaly figure of 57.4 seconds is the detector's own pass over 235,574 readings. The stage duration of 72.4 seconds is larger because it includes loading the processed data and persisting the episodes and their evidence.
+### 9.9 TRACEABILITY IN PRACTICE
+p: The traceability claim is easier to accept with one worked example. Take the largest BLDG-009-MTR episode. The baseline stage records the hour-of-week and hour-of-day medians for that meter and stores a baseline version. The anomaly stage reports a 25-reading sustained-overuse episode from 06:00 on 1 May 2014 to 06:00 on 2 May 2014, with an expected 2,493.3 kWh against an actual 33,524.6 kWh, an excess of 31,031.2 kWh, 13.45 times baseline, and critical severity.
+p: Spreading the excess evenly across the twenty-five readings, the shared tariff prices it at Rs. 6,057.3 (thirteen peak readings, two shoulder and ten off-peak) and the carbon estimate is 15.5 t. The action stage groups the episode with other BLDG-009 events and produces a scheduling action with an estimated 968,917 kWh and Rs. 193,783 of saving.
+[TABLE:traceability|Table 9.6|Traceability chain for the largest BLDG-009 episode]
+p: Figure 9.8 draws the same chain. Each step names the stage that owns the value, which means a challenge to any number has somewhere to go. If the baseline looks wrong, the baseline snapshot can be opened. If the tariff is disputed, the stored configuration is visible. If the action is too optimistic, the recovery fraction and the installed cost are recorded beside it.
+[FIG:traceability|Figure 9.8|The same episode traced from baseline to report]
+### 9.10 EVALUATION METRICS
+p: Table 9.7 defines the metrics used for the regression models and for the platform as a whole.
+[TABLE:metrics|Table 9.7|Evaluation metrics]
+[EQ:r2|(9.1)]
+[EQ:rmse|(9.2)]
+[EQ:mae|(9.3)]
+[EQ:mape|(9.4)]
+p: In Equations 9.1 to 9.4, yi is the actual value, ŷi is the predicted value, ȳ is the mean of the actual values and N is the number of held-out readings. Because the data set carries no labelled faults, precision and recall of the detector cannot be computed, and no attempt is made to estimate them.
+### 9.11 DISCUSSION OF RESULTS
+p: The reference run completes all ten stages on 236,757 imported rows and 235,574 scanned readings, with a quality score of 99.8. The detector reports 5,541 episodes (2.35%) and 15.15 GWh of excess, priced at Rs. 2.82 million and 7,577 t of carbon dioxide. The action stage turns the episodes into 34 recommendations worth 3.95 GWh and Rs. 790,782, and the whole run takes about 220 seconds.
+p: The forecast deserves emphasis because it is weak. A coefficient of determination of 0.0779 means the model explains less than 8% of the variance in the held-out period, and a 49.23% mean absolute percentage error is not an accuracy suitable for automatic control. The platform still selects this model because it is the best of the candidates on the chosen split and because the tree models do worse than predicting the mean. What the stage provides is a dated, bounded estimate with a recorded model and a visible error, which is more useful to a planner than a chart with no stated uncertainty.
+p: The release evidence supports the engineering claims rather than the modelling ones. The backend suite contains 247 passing tests, the TypeScript check passes, the production frontend build passes, and the continuous-integration run 42895838662 succeeded. The largest JavaScript chunk is 742,497 bytes. The repository holds the source, the sampled matrix, the candidate models, the anomaly run and the recommendation run, so the reported numbers can be re-derived [15].
+[SHOT:11-reports|Figure 9.9|Report page assembled from the stored snapshots]
+### 9.12 LIMITATIONS
+p: Internal validity is limited by the absence of labelled anomalies. Precision and recall cannot be computed, so the 5,541 episodes are a count of flagged events under a stated rule, not a validated fault inventory. The severity bands and the six-sigma threshold are design choices rather than tuned parameters.
+p: External validity is limited by the data. Nine whole-building meters over three years from one public source do not represent every building type, climate or metering arrangement. The quality score of 99.8 describes this clean export, not a typical utility feed. The tariff and carbon factors are configurable assumptions, and the payback figures inherit them.
+p: Construct validity is limited by the definition of excess. The baseline is a robust estimate of normal operation, not a measured counterfactual. A sustained change in occupancy or weather can make ordinary consumption look anomalous, and a slow drift can stay inside the baseline. The 15.15 GWh is an estimate against a baseline, not a verified saving.
+p: Conclusion validity is limited by the forecast accuracy, the single chronological split and the absence of repeated runs across seeds. Linear and ridge regression are effectively tied, and a different split could reverse a margin that small. The hosted deployment was checked for health but was not part of the measured run.
+@CHAPTER 10|CONCLUSION AND FUTURE SCOPE
+p: EcoMind AI turns hourly meter data into checked results, explained anomaly episodes, bounded forecasts, cost and carbon figures and prioritised actions. What distinguishes it is not a new model but a recorded chain from data quality to decision. Ten stages separate six preparation steps from four decision steps, and each stage stores a versioned snapshot, so every displayed figure can be traced to the data and settings behind it.
+p: On the reference set of 235,574 readings from nine buildings, the platform reported a quality score of 99.8, 5,541 anomaly episodes representing 15.15 GWh of excess, Rs. 2.82 million and 7,577 t of carbon dioxide, and 34 actions worth 3.95 GWh and Rs. 790,782. The anomaly scan took 57.4 seconds and the full run about 220 seconds. The selected linear model reached a coefficient of determination of 0.0779 and a backtest mean absolute percentage error of 49.23%, and that modest accuracy is reported as a finding rather than hidden. The platform passed 247 backend tests and a production frontend build.
+p: The project shows that a small set of robust, explainable components can be joined into a workflow in which data checks, model choice, anomaly episodes, costs, carbon and actions stay consistent and auditable end to end. It also shows where the limits are: without labelled faults the detector can be described but not scored, and without better features the forecast can be bounded but not trusted for control.
+### 10.1 FUTURE SCOPE
+#### 10.1.1 Labelled anomaly data
+p: The detector is statistical because the reference data set has no labels. Maintenance logs and fault tickets could supply them, which would turn the current episode counts into precision, recall and calibration figures.
+#### 10.1.2 Richer forecasting features
+p: The eight-feature matrix limits the forecast. Equipment schedules, weather forecasts and sub-meter data could improve it without sacrificing explainability, and the model race can be repeated to see whether the ranking survives a richer matrix.
+#### 10.1.3 Below-normal and drift detection
+p: The score flags only above-baseline consumption. A sustained drop can indicate a failing device, and a slow drift can stay inside the baseline for months. Both need their own detectors rather than a wider threshold on this one.
+#### 10.1.4 Multi-site and multi-climate evaluation
+p: The evaluation covers one public source. Repeating it on several data sets, including the Building Data Genome Project 2 [14], across sites and climates would show whether the quality and anomaly results generalise.
+#### 10.1.5 Repeated runs and seeds
+p: A single chronological split cannot tell us whether the near-tie between linear and ridge regression is stable. Repeating the race across seeds and splits would settle that question and strengthen the conclusion.
+#### 10.1.6 Deployment and packaging
+p: A container image of the platform is deployed on a hosted instance. Extending that into a multi-user installation with backups, migrations and monitored restarts is engineering work that a production site would need.
+#### 10.1.7 Live meter integration
+p: The platform works on exported files. Reading directly from metering systems and building management systems would let quality checks and anomaly detection run on a schedule instead of on demand.
+#### 10.1.8 Alerts and notifications
+p: High-severity episodes could be delivered by email or messaging with the baseline, excess, cost and recommended action included, so an operator can respond without opening the dashboard.
+#### 10.1.9 Tariff customisation
+p: The tariff and carbon model uses demonstration values. Importing an actual utility tariff and a regional carbon factor would make the cost and payback figures specific to a site.
+#### 10.1.10 Closed-loop control
+p: With better validation and a more accurate forecast, approved scheduling actions could be passed to a building control system. That step needs the forecast accuracy this study does not yet have, and it should follow the labelled-data work rather than precede it.
+@BIBLIOGRAPHY|
+@APPENDIX A|SNAPSHOTS
+p: The screenshots below were captured from the running platform on the bundled thirty-day campus workspace, in the order a user meets the stages. They show the interface, the recorded evidence and the navigation between stages; the evaluation figures in Chapter 9 come from the 236,757-row export described in Section 7.2.
+[SHOT:02-dataset-library|Figure A.1|Dataset library]
+[SHOT:03-import|Figure A.2|Import page with the file dropzone and limits]
+[SHOT:04-schema|Figure A.3|Schema discovery with the evidence for each column role]
+[SHOT:06-transformation|Figure A.4|Transformation steps and the prepared modelling matrix]
+[SHOT:07-model-competition|Figure A.5|Model competition on the campus workspace]
+[SHOT:12-run-history|Figure A.6|Run history with the recorded stage outcomes]

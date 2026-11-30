@@ -1,0 +1,2155 @@
+
+===== PAGE 1 =====
+VISVESVARAYA TECHNOLOGICAL UNIVERSITY 
+Jnana Sangama, Belgaum -590014, Karnataka State, India 
+ 
+A 
+PROJECT REPORT ON 
+“ECOMIND AI: A TRACEABLE ENERGY ANALYTICS PLATFORM 
+FOR DATA QUALITY, ANOMALY DETECTION, FORECASTING AND 
+DECISION SUPPORT” 
+BACHELOR OF ENGINEERING 
+IN 
+CSE (IoT & Cyber Security including Blockchain Technology) 
+Submitted by: - 
+SHASHANK GOWDA N C 
+1EW23IC041 
+MOHITH GOWDA H 
+1EW23IC027 
+KUSHAL GOWDA G 
+1EW23IC020 
+BINDUSHREE B M 
+1EW23IC011 
+ 
+UNDER THE GUIDANCE OF 
+BHARATH KRISHNA 
+Assistant Professor 
+Dept of CSE (IoT & CyS including BCT) 
+ 
+EAST WEST INSTITUTE OF TECHNOLOGY 
+Off Magadi Main Road, Bengaluru, Karnataka — 560091 
+2026-2027 
+ 
+
+===== PAGE 2 =====
+DECLARATION 
+We declare that this project report titled EcoMind AI: A Traceable Energy Analytics 
+Platform for Data Quality, Anomaly Detection, Forecasting and Decision Support 
+submitted in partial fulfillment of the degree of B.E. in CSE (IoT & Cyber Security including 
+Blockchain Technology) is a record of original work carried out by us under the supervision 
+of BHARATH KRISHNA, CSE (IoT & Cyber Security including Blockchain 
+Technology) and has not formed the basis for the award of any other degree, in this or any 
+other Institution or University. In keeping with the ethical practice in reporting scientific 
+information, due acknowledgements have been made wherever the findings of others have been 
+cited. 
+ 
+Signature of the student(s) 
+Name                           USN 
+Signature 
+1.SHASHANK GOWDA N C 
+1EW23IC041 
+2.MOHITH GOWDA H 
+1EW23IC027 
+3.KUSHAL GOWDA G 
+1EW23IC020 
+4.BINDUSHREE B M 
+1EW23IC011 
+ 
+
+===== PAGE 3 =====
+ 
+EAST WEST INSTITUTE OF TECHNOLOGY 
+Off Magadi Main Road, Bengaluru, Karnataka — 560091 
+Department of Computer Science and Engineering 
+(IoT and Cyber Security including Blockchain Technology) 
+CERTIFICATE 
+Certified that the project work entitled “EcoMind AI: A Traceable Energy Analytics 
+Platform for Data Quality, Anomaly Detection, Forecasting and Decision Support” was 
+carried out by Shashank Gowda N C (1EW23IC041), Mohith Gowda H (1EW23IC027), 
+Kushal Gowda G (1EW23IC020), Bindushree B M (1EW23IC011) a Bonafide students of 
+East West Institute of Technology in partial fulfillment for the award of Bachelor of 
+Engineering in Computer Science and Engineering (IoT and Cyber Security including 
+Blockchain Technology) of the Visvesvaraya Technological University, Belgaum during the 
+year 2026-2027. It is certified that all corrections/suggestions indicated for the Internal 
+Assessment have been incorporated in the Report deposited in the departmental library. The 
+project report has been approved as it satisfies the academic requirements in respect of Project 
+work prescribed for the said Degree. 
+ 
+Prof. Bharath Krishna 
+Dr. Venkatesha G 
+Dr. Nagaraj G. Cholli 
+Signature of the Guide 
+Signature of the HOD 
+Signature of the Principal 
+ 
+External Viva 
+Sl. No. 
+Name of the examiners 
+Signature with date 
+1 
+ 
+ 
+2 
+ 
+ 
+
+===== PAGE 4 =====
+ 
+i 
+ABSTRACT 
+EcoMind AI is a self-hosted analytics platform that converts hourly building meter exports 
+into a traceable sequence of quality checks, anomaly episodes, forecasts, costs and maintenance 
+actions. Building energy analysis often stops at a dashboard: a meter spike is visible, but its 
+cause, cost, confidence and appropriate response are not. Ten recorded stages separate six 
+preparation steps from four decision steps, and every stage stores a versioned snapshot so that 
+each displayed figure can be traced to the data and settings that produced it. 
+Anomalies are scored against a per-meter hour-of-week baseline built from robust medians and 
+median absolute deviation; only positive deviations are flagged, and consecutive readings are 
+merged into episodes with explicit reason codes. Forecast models compete on one 
+chronological split and are ranked by a weighted blend of the coefficient of determination, root-
+mean-square error and training time, with near-ties disclosed rather than hidden. A single tariff 
+and carbon model is shared by the anomaly, forecast and recommendation stages. 
+On a public three-year data set of 235,574 readings from nine buildings, the quality score was 
+99.8, the detector found 5,541 episodes (2.35% of readings) representing 15.15 GWh, Rs. 2.82 
+million and 7,577 t of carbon dioxide, and the anomaly scan took 57.4 s. The selected linear 
+model reached a coefficient of determination of 0.0779 and a backtest mean absolute 
+percentage error of 49.23%; this modest accuracy is reported as a finding rather than hidden. 
+The platform passed 247 backend tests and a production frontend build. The contribution is an 
+integrated, auditable workflow that connects data quality, explanations, money and action in 
+one system. 
+
+===== PAGE 5 =====
+ 
+ii 
+ACKNOWLEDGEMENT 
+With great pride we would like to convey our gratitude and appreciation to our alma-mater 
+“East West Institute of Technology” for giving us the required platform for the fulfillment 
+of the project on “EcoMind AI: A Traceable Energy Analytics Platform” as per the V.T.U 
+requirements, for the major project. 
+We express our sincere thanks to Dr. Nagaraj G. Cholli, Principal of East West Institute of 
+Technology, for providing us with excellent infrastructure to complete the project. 
+We express whole-hearted gratitude to Dr. Venkatesha G, the respectable HOD of the 
+Department of CSE (IoT & Cyber Security including Blockchain Technology). We wish 
+to acknowledge his help in making our task easy by providing us with his valuable help and 
+encouragement. 
+It is our pleasure to thank our guide BHARATH KRISHNA, Department of CSE (IoT & 
+Cyber Security including Blockchain Technology) and the project coordinator 
+SRIRANJINI S, Department of CSE (IoT & Cyber Security including Blockchain 
+Technology), EWIT for their guidance, encouragement and valuable suggestions from the 
+beginning of the project till the completion, without which this work would not have been 
+accomplished. We are greatly indebted to them. 
+And last but not the least, we would be very pleased to express our heartful thanks to the 
+teaching and non-teaching staff of the Department of CSE (IoT & Cyber Security including 
+Blockchain Technology), EWIT for their motivation and support. We also thank all those who 
+extended their support and co-operation while bringing out this project. 
+ 
+SHASHANK GOWDA N C 
+1EW23IC041 
+ 
+MOHITH GOWDA H 
+1EW23IC027 
+ 
+KUSHAL GOWDA G 
+1EW23IC020 
+ 
+BINDUSHREE B M 
+1EW23IC011 
+
+===== PAGE 6 =====
+ 
+iii 
+LIST OF FIGURES 
+FIGURE NO 
+NAME 
+PAGE NO 
+6.1 
+TEN-STAGE WORKFLOW 
+17 
+6.2 
+RUNTIME ARCHITECTURE 
+17 
+7.1 
+ANOMALY-DETECTION PIPELINE 
+22 
+9.1 
+ANOMALY EPISODES BY CAUSE 
+36 
+9.2 
+EXTRA ENERGY BY BUILDING METER 
+36 
+9.3 
+STAGE DURATION FOR THE REFERENCE RUN 
+38 
+A.1 
+ECOMIND AI MISSION-CONTROL DASHBOARD 
+47 
+A.2 
+ANOMALY EPISODES PAGE 
+47 
+A.3 
+FORECAST AND COST PAGE 
+48 
+A.4 
+ACTION PLAN AND REPORT PAGE 
+48 
+
+===== PAGE 7 =====
+ 
+iv 
+LIST OF TABLES 
+TABLE NO 
+NAME 
+PAGE NO 
+5.1 
+HARDWARE REQUIREMENTS 
+13 
+5.2 
+SOFTWARE REQUIREMENTS 
+14 
+6.1 
+ANOMALY SEVERITY BANDS 
+19 
+7.1 
+DATA QUALITY EVIDENCE FOR THE 
+REFERENCE DATA SET 
+23 
+7.2 
+REASON CODES FOR ANOMALY EPISODES 
+25 
+7.3 
+SHARED TARIFF AND CARBON MODEL 
+26 
+8.1 
+DEVELOPMENT ENVIRONMENT 
+28 
+9.1 
+TESTING ENVIRONMENT 
+32 
+9.2 
+TEST CASES 
+34 
+9.3 
+RESULTS OF THE MODEL RACE (RMSE AND 
+MAE IN kWh) 
+35 
+9.4 
+FORECAST OUTPUTS FOR THE REFERENCE 
+RUN 
+37 
+9.5 
+TOP ACTIONS IN THE REFERENCE RUN (34 
+ACTIONS TOTAL) 
+38 
+9.6 
+TRACEABILITY CHAIN FOR THE LARGEST 
+BLDG-009 EPISODE 
+39 
+9.7 
+EVALUATION METRICS 
+40 
+
+===== PAGE 8 =====
+ 
+v 
+CONTENTS 
+CHAPTER NO. 
+CHAPTER NAME 
+PAGE 
+NO. 
+ 
+ABSTRACT 
+i 
+ 
+ACKNOWLEDGEMENT 
+ii 
+ 
+LIST OF FIGURES 
+iii 
+ 
+LIST OF TABLES 
+iv 
+CHAPTER 1 
+INTRODUCTION 
+ 
+ 
+1.1 BACKGROUND 
+1 
+ 
+1.2 MOTIVATION 
+2 
+ 
+1.3 SCOPE OF THE PROJECT 
+3 
+CHAPTER 2 
+LITERATURE SURVEY 
+5 
+CHAPTER 3 
+PROBLEM STATEMENT 
+ 
+ 
+3.1 PROBLEM STATEMENTS OVERVIEW 
+9 
+ 
+3.2 CHALLENGES IN CURRENT SYSTEMS 
+9 
+CHAPTER 4 
+OBJECTIVES 
+11 
+CHAPTER 5 
+SYSTEM REQUIREMENTS 
+ 
+ 
+5.1 HARDWARE REQUIREMENTS 
+13 
+ 
+5.2 SOFTWARE REQUIREMENTS 
+13 
+ 
+5.3 FUNCTIONAL REQUIREMENTS 
+14 
+ 
+5.4 NON-FUNCTIONAL REQUIREMENTS 
+15 
+CHAPTER 6 
+SYSTEM DESIGN AND ARCHITECTURE 
+ 
+ 
+6.1 DESIGN 
+16 
+ 
+6.2 ARCHITECTURE 
+16 
+ 
+6.3 MAJOR COMPONENTS OF THE SYSTEM 
+18 
+ 
+6.4 WORKING PROCEDURE OF THE SYSTEM 
+20 
+ 
+6.5 DESIGN OF THE COST AND CARBON 
+MODULE 
+20 
+ 
+6.6 DATA FLOW DESIGN 
+21 
+ 
+6.7 SYSTEM DESIGN CONSIDERATIONS 
+21 
+CHAPTER 7 
+METHODOLOGY 
+ 
+ 
+7.1 FLOW-CHART 
+22 
+
+===== PAGE 9 =====
+ 
+vi 
+ 
+7.2 DATA COLLECTION 
+22 
+ 
+7.3 SCHEMA DISCOVERY 
+23 
+ 
+7.4 DATA QUALITY ASSESSMENT 
+23 
+ 
+7.5 TRANSFORMATION AND FEATURE 
+PREPARATION 
+23 
+ 
+7.6 MODEL SELECTION 
+24 
+ 
+7.7 BASELINE CONSTRUCTION 
+24 
+ 
+7.8 ROBUST SCALE ESTIMATION 
+25 
+ 
+7.9 FLAGGING AND EPISODE SCORING 
+25 
+ 
+7.10 REASON-CODE ASSIGNMENT 
+25 
+ 
+7.11 FORECASTING 
+26 
+ 
+7.12 COST AND CARBON ESTIMATION 
+26 
+ 
+7.13 RECOMMENDATION AND PAYBACK 
+26 
+ 
+7.14 TESTING AND EVALUATION 
+27 
+CHAPTER 8 
+IMPLEMENTATION 
+ 
+ 
+8.1 DEVELOPMENT ENVIRONMENT 
+28 
+ 
+8.2 IMPLEMENTATION OF THE BACKEND 
+SERVICES 
+28 
+ 
+8.3 IMPLEMENTATION OF STORAGE AND 
+SNAPSHOTS 
+29 
+ 
+8.4 IMPLEMENTATION OF IMPORT AND 
+SCHEMA DISCOVERY 
+29 
+ 
+8.5 IMPLEMENTATION OF DATA QUALITY 
+29 
+ 
+8.6 IMPLEMENTATION OF TRANSFORMATION 
+AND MODEL SELECTION 
+29 
+ 
+8.7 IMPLEMENTATION OF ANOMALY 
+DETECTION 
+29 
+ 
+8.8 IMPLEMENTATION OF FORECASTING 
+30 
+ 
+8.9 IMPLEMENTATION OF COST AND CARBON 
+30 
+ 
+8.10 IMPLEMENTATION OF ACTION PLANNING 
+30 
+ 
+8.11 IMPLEMENTATION OF THE DASHBOARD 
+AND REPORTS 
+30 
+ 
+8.12 IMPLEMENTATION OF SECURITY AND 
+LIMITS 
+30 
+ 
+8.13 TESTING OF THE IMPLEMENTATION 
+31 
+
+===== PAGE 10 =====
+ 
+vii 
+CHAPTER 9 
+TESTING AND RESULTS 
+ 
+ 
+9.1 TESTING ENVIRONMENT 
+32 
+ 
+9.2 TYPES OF TESTING 
+32 
+ 
+9.3 TEST CASES 
+33 
+ 
+9.4 RESULTS OF DATA QUALITY AND MODEL 
+SELECTION 
+34 
+ 
+9.5 ANOMALY DETECTION RESULTS 
+35 
+ 
+9.6 FORECASTING RESULTS 
+37 
+ 
+9.7 RECOMMENDATION RESULTS 
+37 
+ 
+9.8 RUNTIME PERFORMANCE 
+38 
+ 
+9.9 TRACEABILITY IN PRACTICE 
+38 
+ 
+9.10 EVALUATION METRICS 
+39 
+ 
+9.11 DISCUSSION OF RESULTS 
+40 
+ 
+9.12 LIMITATIONS 
+41 
+CHAPTER 10 
+CONCLUSION AND FUTURE SCOPE 
+ 
+ 
+10.1 FUTURE SCOPE 
+42 
+ 
+BIBLIOGRAPHY 
+45 
+ 
+APPENDIX A 
+47 
+
+===== PAGE 11 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 1 
+CHAPTER 1 
+INTRODUCTION 
+Buildings account for a large share of electricity demand, and most modern facilities already 
+record hourly consumption at the meter, floor or device level. The data are abundant but rarely 
+decision-ready. Timestamps repeat, readings disappear, a single spike can be a fault or a sensor 
+error, and a monthly total does not tell an operator which schedule to change. A dashboard may 
+show that a meter spiked, but it rarely explains the cause, the cost, the confidence in the finding 
+or the appropriate response. 
+EcoMind AI is a self-hosted analytics platform built around this gap. It accepts a CSV or XLSX 
+export of hourly meter readings and converts it into a traceable sequence of results: data-quality 
+checks, explained anomaly episodes, demand forecasts, cost and carbon estimates, and 
+prioritized maintenance actions. Every stage stores a versioned snapshot, so each figure 
+displayed to the user can be traced back to the data and settings that produced it. 
+The platform does not claim a new learning algorithm. Its contribution is the integration and 
+auditability of the complete workflow: quality, explanation, money and action are connected 
+in one system that reports what it measured, including weak forecast accuracy, instead of 
+presenting a single optimistic score. 
+1.1 BACKGROUND 
+Electricity is the largest operating energy cost for many commercial, institutional and campus 
+buildings. Smart meters and building management systems now record consumption at hourly 
+or finer intervals, producing millions of readings over a few years. In principle this data allows 
+operators to find wasted energy, plan demand and justify efficiency investments. In practice, 
+the step from raw readings to an operational decision is difficult. 
+Raw meter exports contain defects that must be handled before any analysis. Timestamps may 
+be duplicated or out of order, readings may be missing, identifiers may be blank and units may 
+be inconsistent. A reading that is unusually high may be a genuine equipment fault, a change 
+in occupancy or simply a measurement error. Unless data quality is evaluated separately from 
+consumption anomalies, a data defect can be mistaken for a fault and a real fault can be hidden 
+inside a noisy series. 
+
+===== PAGE 12 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 2 
+Earlier studies of building energy information systems show that users need information they 
+can understand, verify and trust, not only accurate models [1]. Forecasting and anomaly-
+detection research has produced many algorithms for this setting [2]–[9], but the gap between 
+a model output and an operational decision remains wide. A model that outputs a score without 
+a baseline, an expected value, a cost or a recommended action is difficult for a facility manager 
+to act on. 
+Anomaly detection in energy data also suffers from a granularity problem. A chiller that 
+remains faulty for a day produces many anomalous readings but is one operational event. 
+Presenting twenty-four separate alerts for one fault overwhelms the operator. For this reason 
+the platform scores individual readings against a meter-specific baseline and then merges 
+consecutive flagged readings into a single episode with an explicit reason code. 
+Forecasting is similarly sensitive to the data. Model performance depends strongly on data 
+granularity, forecast horizon and the availability of exogenous variables. A flexible model can 
+fit the training period very well and still fail on the held-out future. For this reason the platform 
+ranks several candidate models on one chronological split, discloses near-ties and reports the 
+measured accuracy even when it is modest. 
+Thus, the background of this project is the need for an analytics workflow in which data checks, 
+model choice, anomaly episodes, costs, carbon and actions remain consistent and auditable 
+from end to end, so that an alert, a forecast and a recommended action can never disagree with 
+each other. 
+1.2 MOTIVATION 
+The primary motivation of this project is that energy data is abundant but rarely decision-ready. 
+Operators need to know not only that consumption was unusual, but why it was unusual, how 
+much it cost, how confident the system is and what should be done about it. Most analysis tools 
+stop at visualization and leave these questions to the operator. 
+A second motivation is trust. A building operator who cannot verify where a number came 
+from will not act on it. The project is therefore motivated by traceability: every displayed result 
+should be reproducible from a saved processing step, and a user should be able to open an 
+anomaly and see the baseline version, the meter history, the expected value, the excess energy, 
+the tariff applied and the action generated from it. 
+A third motivation is conservative reporting. Research prototypes often present a single 
+favourable accuracy score. In the reference run of this project the selected forecasting model 
+
+===== PAGE 13 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 3 
+reached a coefficient of determination of only 0.0779 and a backtest mean absolute percentage 
+error of 49.23%. The project is motivated by the principle that such a result should be reported 
+as a finding rather than hidden, so that decision makers understand exactly how much weight 
+a forecast can bear. 
+A fourth motivation is consistency of economics. Anomaly cost, forecast cost and action 
+savings are often computed with different assumptions in different tools, so the numbers do not 
+reconcile. The project uses one shared tariff and carbon model across the anomaly, forecast 
+and recommendation stages so that energy, money and carbon figures are always calculated 
+from the same assumptions. 
+Finally, the project is motivated by the need for operational output. A useful analytics system 
+should end with an action that has an owner, a reason and a payback estimate. The 
+recommendation stage converts anomaly episodes into maintenance actions through a 
+playbook, using defensible recovery fractions rather than claiming the full excess energy as 
+savings. 
+Overall, the motivation behind EcoMind AI is to develop an integrated, auditable and honest 
+workflow that connects data quality, explanations, money and action in one system and that 
+can be demonstrated on a single machine without a cloud deployment. 
+1.3 SCOPE OF THE PROJECT 
+The scope of EcoMind AI is to take hourly electricity meter exports and produce a linked, 
+traceable set of results that support building energy decisions. The system is designed as a ten-
+stage platform in which six preparation stages must complete before four decision stages can 
+run, with a versioned snapshot stored at every stage. 
+The platform analyses hourly readings from whole-building meters. It evaluates data quality, 
+assigns column roles through schema discovery, transforms the data into a modelling matrix, 
+selects a forecasting model through a model race, detects anomaly episodes against a per-meter 
+baseline, forecasts demand, prices energy and carbon with a shared tariff model, and generates 
+prioritized maintenance actions and a report. 
+The reference evaluation uses a public three-year data set adapted from the UCI Electricity 
+Load Diagrams 2011–2014 data set, comprising 236,757 hourly rows from nine whole-
+building meters. The current scope is limited to the meters, features and consumption patterns 
+represented in that data set and to the configured tariff and carbon assumptions. 
+
+===== PAGE 14 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 4 
+The functional scope of the project includes the following: 
+1. Dataset Import: Accepting CSV or XLSX exports of hourly meter readings within 
+configured file-size and row limits. 
+2. Schema Discovery: Assigning a role to every column, with visible evidence and the 
+possibility of correction. 
+3. Data Quality Assessment: Scoring completeness, validity, consistency, timeliness and 
+accuracy using structural rules. 
+4. Transformation: Preparing a modelling matrix with calendar and lag features, fitted only 
+on the training portion. 
+5. Model Selection: Training six regression candidates on one chronological split and 
+ranking them by a composite score. 
+6. Anomaly Detection: Scoring readings against a robust per-meter baseline and merging 
+flags into explained episodes. 
+7. Energy Forecasting: Producing 24-hour, 7-day, 30-day and 12-month demand estimates 
+with uncertainty bands. 
+8. Cost and Carbon Estimation: Pricing anomalies, forecasts and savings with one shared 
+tariff and carbon model. 
+9. Action Planning: Converting episodes into prioritized maintenance actions with savings 
+and payback estimates. 
+10. Reporting: Assembling a twelve-section report that can be exported in six formats. 
+The current scope of the system does not include labelled fault data, below-normal or gradual-
+drift detection, multi-site or multi-climate evaluation, or public cloud deployment. The 
+platform does not propose a new detector or forecaster; it studies whether a small set of robust, 
+explainable components can be joined into an auditable workflow. 
+In the future, the system can be extended with labelled anomaly data to measure precision and 
+recall, richer features such as equipment schedules, weather forecasts and sub-meter data, 
+methods for below-normal and drift detection, and evaluation across several sites and climates. 
+
+===== PAGE 15 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 5 
+CHAPTER 2 
+LITERATURE SURVEY 
+This chapter reviews the research that informs the design of EcoMind AI. The reviewed work 
+spans building energy information systems, data-driven energy forecasting, anomaly and 
+outlier detection, data quality and open energy data sets. For each study, its relevance to the 
+proposed system is stated. 
+[1] Building Energy Information Systems: User Case Studies 
+Granderson, Piette and Ghatikar studied how building operators use energy information 
+systems. They found that operators need context, clear presentation and confidence in the 
+underlying data before they act on efficiency information. Information that cannot be verified 
+is not used, however accurate the model behind it may be. 
+Relevance to the proposed system: This finding shaped the present design. The platform 
+never shows an alert without its baseline, evidence, cost and baseline version, so the interface 
+is part of the method and not a cosmetic layer added after modelling. 
+[2] A Review on the Prediction of Building Energy Consumption 
+Zhao and Magoulès reviewed methods for predicting building energy consumption, including 
+engineering, statistical and artificial-intelligence approaches. The review highlights that the 
+choice of method depends on the building type, the available data and the prediction target. 
+Relevance to the proposed system: The review motivates comparing several model families 
+on the same data rather than committing to a single method, which is the basis of the model 
+race in EcoMind AI. 
+[3] A Review of Data-Driven Building Energy Consumption Prediction Studies 
+Amasyali and El-Gohary reviewed data-driven prediction studies and compared the model 
+families, feature choices and evaluation practices they use. A repeated conclusion is that model 
+performance depends strongly on data granularity, forecast horizon and the availability of 
+exogenous variables. 
+Relevance to the proposed system: The platform records the feature list with every selected 
+model and treats short and long horizons separately, because accuracy at one horizon cannot 
+be assumed at another. 
+
+===== PAGE 16 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 6 
+[4] A Review on Time Series Forecasting Techniques for Building Energy Consumption 
+Deb et al. reviewed time-series forecasting techniques for building energy consumption, 
+covering classical statistical models and machine-learning models. The review stresses the 
+importance of appropriate evaluation and of understanding the limitations of each technique. 
+Relevance to the proposed system: The review supports the use of a chronological holdout 
+and the honest reporting of forecast error in the forecasting and testing chapters of this report. 
+[5] A Survey of Outlier Detection Methodologies 
+Hodge and Austin surveyed outlier detection methods from statistics and machine learning. 
+They note that a statistical outlier is not necessarily an error and may be a genuine fault or event 
+of interest. 
+Relevance to the proposed system: The platform keeps structural data-quality checks and 
+consumption anomalies in separate stages. A high reading is a signal for the anomaly stage, not 
+a data defect. 
+[6] Alternatives to the Median Absolute Deviation 
+Rousseeuw and Croux examined robust alternatives to the median absolute deviation (MAD) 
+as a measure of the scale of data. Robust scale estimates are not distorted by a small number of 
+extreme values. 
+Relevance to the proposed system: The anomaly detector uses the MAD of each meter’s 
+residuals as the scale of normal variation, so that past spikes do not inflate the scale and hide 
+later anomalies. 
+[7] Isolation Forest 
+Liu, Ting and Zhou proposed the isolation forest, which isolates anomalies by random 
+partitioning rather than by modelling normal behaviour. The method is effective for point 
+anomalies. 
+Relevance to the proposed system: Isolation forest is a strong point-anomaly method, but its 
+scores are not expressed in the units an operator uses. EcoMind AI instead uses a statistical 
+baseline so that every alert can be explained as expected kWh, actual kWh, excess kWh and 
+ratio to baseline. 
+
+===== PAGE 17 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 7 
+[8] Anomaly Detection in Quasi-Periodic Energy Consumption Data Series 
+Zangrando et al. compared anomaly-detection algorithms for quasi-periodic energy 
+consumption series. Energy consumption repeats with daily and weekly cycles, so a good 
+detector must account for these cycles. 
+Relevance to the proposed system: The hour-of-week baseline used by the platform directly 
+models the daily and weekly cycles of building consumption. 
+[9] A Review on Forecasting Models and Anomaly Detection for Household Energy 
+Consumption 
+Koduru, Machina and Madichetty reviewed forecasting models and anomaly-detection 
+techniques for household energy consumption. A recurring issue in this literature is that point-
+level flags are difficult to act on. 
+Relevance to the proposed system: The platform therefore merges consecutive flags into 
+episodes and attaches reason codes for spikes, sustained overuse, weekend operation, night use, 
+equipment failure and mapping errors. 
+[10] Forecasting: Principles and Practice 
+Hyndman and Athanasopoulos stress chronological backtesting, residual diagnostics and the 
+use of simple benchmark methods for forecasting. A random split of time-series data lets a 
+model learn from the future and overstates its accuracy. 
+Relevance to the proposed system: The model race uses one chronological split with the last 
+30% of the data held out, and the uncertainty band is derived from the held-out residuals. 
+[11] Forecasting at Scale 
+Taylor and Letham describe how large-scale forecasting systems make uncertainty and 
+operational constraints explicit and keep the analyst in the loop. 
+Relevance to the proposed system: These ideas inform the separate treatment of short and 
+long forecast horizons and the display of uncertainty together with every forecast. 
+[12] Beyond Accuracy: What Data Quality Means to Data Consumers 
+Wang and Strong show that data quality includes completeness, consistency, timeliness and 
+believability, not only accuracy. 
+Relevance to the proposed system: The Data Quality stage evaluates five dimensions — 
+completeness, validity, consistency, timeliness and accuracy — with equal weights and explicit 
+pass thresholds. 
+
+===== PAGE 18 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 8 
+[13]–[17] Data Sets and Software 
+The UCI ElectricityLoadDiagrams data set [13] supplies the evaluation data for this project. 
+The Building Data Genome Project 2 [14] is a related open resource, discussed but not used in 
+the reported run. The implementation relies on the scientific Python ecosystem, namely pandas 
+[16] and scikit-learn [17]; the project repository [15] records the implementation and 
+measurement records. 
+Drawbacks of Previous Findings 
+The reviewed studies show that machine learning and statistical methods can improve building 
+energy analysis by identifying complex consumption patterns and reducing dependence on 
+fixed rules. However, several drawbacks remain. 
+1. Model-centred focus: Most studies concentrate on the accuracy of a detector or forecaster 
+and give little attention to how the result becomes an operational decision. 
+2. Point-level alerts: Flags on single readings are difficult to act on and produce repeated 
+alerts for one underlying event. 
+3. Separation of quality and anomaly analysis: Data defects and genuine faults are often 
+mixed, so a defect can be reported as a fault. 
+4. Inconsistent economics: Cost, carbon and savings are rarely computed from one shared 
+set of assumptions across detection, forecasting and recommendation. 
+5. Limited traceability: Results are seldom linked to the data, baseline and settings that 
+produced them, which makes them hard to audit. 
+6. Optimistic reporting: Accuracy is often reported as a single favourable score instead of a 
+conservative, disclosed measurement. 
+These gaps motivate EcoMind AI, which combines robust explainable components into one 
+traceable workflow rather than proposing a new algorithm. 
+
+===== PAGE 19 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 9 
+CHAPTER 3 
+PROBLEM STATEMENT 
+Hourly electricity meter data is widely available but rarely decision-ready. Data defects, 
+ambiguous spikes, weak forecasts and disconnected cost estimates prevent building operators 
+from converting data into reliable action. 
+3.1 PROBLEM STATEMENTS OVERVIEW 
+Existing energy dashboards display consumption but do not explain a spike, estimate its cost, 
+state their confidence or recommend an action. Existing research tools provide detectors and 
+forecasters but do not link data quality, anomaly explanation, cost, carbon and maintenance 
+actions in one auditable workflow. 
+Therefore, this project focuses on developing EcoMind AI, a self-hosted analytics platform 
+that converts hourly meter exports into a traceable sequence of quality checks, anomaly 
+episodes, forecasts, costs and maintenance actions. Ten recorded stages separate six 
+preparation steps from four decision steps, and every stage stores a versioned snapshot so that 
+each displayed figure can be traced to the data and settings that produced it. 
+The problem can be stated as: to design and evaluate an integrated, auditable and conservative 
+analytics workflow that connects data quality, explained anomaly episodes, forecasts, cost and 
+carbon estimates, and prioritized actions for building electricity data. 
+3.2 CHALLENGES IN CURRENT SYSTEMS 
+Existing building energy analysis tools face several challenges in converting meter data into 
+decisions. Some of the major challenges are: 
+1. Unreliable Raw Data: Meter exports contain duplicate timestamps, missing readings and 
+blank identifiers that must be assessed before analysis. 
+2. Confusing Data Defects with Faults: A high reading may be a genuine fault or a data 
+error, and a statistical outlier is not necessarily a defect. 
+3. Point-Level Alerts: A fault that lasts a day produces many anomalous readings, which 
+appear as many alerts instead of one operational event. 
+4. Fixed Thresholds: Fixed limits ignore that normal consumption differs between meters, 
+hours of the day and days of the week. 
+
+===== PAGE 20 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 10 
+5. Weak Forecast Accuracy: Whole-building consumption is driven by unobserved 
+equipment, weather and occupancy, so flexible models can overfit and fail on future data. 
+6. Inconsistent Economics: Anomaly cost, forecast cost and savings are computed with 
+different assumptions, so reports contradict each other. 
+7. Lack of Traceability: Users cannot verify which data, baseline or setting produced a 
+displayed number, which reduces trust. 
+8. Non-Operational Output: Many tools stop at charts and do not provide an action with an 
+owner, a reason and a payback estimate. 
+These challenges highlight the need for an integrated platform that combines quality checks, 
+robust 
+anomaly 
+detection, 
+honest 
+forecasting, 
+shared 
+economics 
+and 
+traceable 
+recommendations. 
+
+===== PAGE 21 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 11 
+CHAPTER 4 
+OBJECTIVES 
+The main objective of this project is to develop a self-hosted analytics platform that converts 
+hourly building meter exports into a traceable chain of quality checks, explained anomaly 
+episodes, forecasts, costs and maintenance actions, and that reports its measured performance 
+conservatively. 
+The specific objectives are: 
+1. To import and profile meter data: To accept CSV or XLSX hourly exports within 
+configured limits and record the date range, meter count and building count. 
+2. To discover the schema: To assign a role to every column with visible evidence and allow 
+low-confidence assignments to be corrected. 
+3. To assess data quality: To score completeness, validity, consistency, timeliness and 
+accuracy, keeping data defects separate from consumption anomalies. 
+4. To prepare a leakage-free modelling matrix: To transform the data with calendar and 
+lag features, fitting the transformation only on the training portion of a chronological split. 
+5. To select a forecasting model transparently: To train six regression candidates on one 
+chronological split, rank them by a composite score and disclose near-ties. 
+6. To detect anomaly episodes: To score readings against a robust per-meter hour-of-week 
+baseline and merge consecutive flags into episodes with explicit reason codes. 
+7. To forecast energy demand: To produce 24-hour, 7-day, 30-day and 12-month estimates 
+with uncertainty derived from held-out residuals. 
+8. To unify cost and carbon: To price anomalies, forecasts and savings with one shared 
+tariff and carbon model so that all views reconcile. 
+9. To recommend actions: To convert episodes into prioritized maintenance actions with 
+defensible recovery fractions, payback estimates and confidence. 
+10. To guarantee traceability: To store a versioned snapshot at every stage so that each 
+reported figure can be reproduced from the data and settings that produced it. 
+11. To report and export results: To assemble a twelve-section report and export it as PDF, 
+CSV, JSON, Word, Excel or PowerPoint. 
+
+===== PAGE 22 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 12 
+12. To evaluate honestly: To measure the platform on a public three-year data set and to report 
+weak results, such as low forecast accuracy, as findings. 
+
+===== PAGE 23 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 13 
+CHAPTER 5 
+SYSTEM REQUIREMENTS 
+System requirements describe the hardware, software and functional capabilities required to 
+develop and run EcoMind AI. The platform is self-hosted: the launcher installs dependencies, 
+prepares the database, starts the service and opens the browser, so the system can be 
+demonstrated on one machine without a cloud deployment. 
+5.1 HARDWARE REQUIREMENTS 
+The Table 5.1 specifies the minimum resources recommended to develop, test and execute the 
+proposed system. The machine-learning matrix is capped at 60,000 rows, so a large export 
+cannot exhaust memory. 
+Component 
+Minimum Requirement 
+Processor 
+Intel Core i5 or equivalent 
+RAM 
+8 GB 
+Storage 
+10 GB of available space 
+Display 
+Standard monitor 
+Input Devices 
+Keyboard and mouse 
+Network 
+Local access; internet for installing 
+dependencies 
+ 
+Table 5.1 HARDWARE REQUIREMENTS 
+5.2 SOFTWARE REQUIREMENTS 
+The following software components are required for the development and execution of the 
+system, as shown in Table 5.2. Exact library versions depend on the project configuration. 
+
+===== PAGE 24 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 14 
+Software Component 
+Requirement 
+Operating System 
+Windows or Linux 
+Backend Language 
+Python 3.11 
+Backend Framework 
+FastAPI with SQLAlchemy 
+Database 
+SQLite in write-ahead-log (WAL) mode 
+Data Processing 
+Pandas 
+Machine Learning Library 
+scikit-learn and XGBoost 
+Frontend 
+React 19 and TypeScript (Vite) 
+Charts and State 
+Recharts and TanStack Query 
+Authentication 
+JSON Web Tokens (HS256) and bcrypt 
+Streaming 
+Server-sent events (SSE) 
+Dataset 
+Hourly meter export (CSV or XLSX) 
+Web Browser 
+Any modern browser 
+ 
+Table 5.2 SOFTWARE REQUIREMENTS 
+5.3 FUNCTIONAL REQUIREMENTS 
+Functional requirements describe the operations that the system must perform. 
+1. Dataset Import: The system should accept CSV or XLSX meter exports and bound them 
+by file size and row count. 
+2. Schema Discovery: The system should assign a role to each column and show the 
+evidence for the assignment. 
+3. Data Quality: The system should evaluate completeness, validity, consistency, timeliness 
+and accuracy and produce an overall score. 
+4. Transformation: The system should prepare the modelling matrix and fit it only on the 
+training portion. 
+5. Model Selection: The system should train the candidate models on one chronological split 
+and rank them. 
+6. Anomaly Detection: The system should flag positive deviations from a per-meter baseline 
+and merge them into episodes with reason codes. 
+
+===== PAGE 25 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 15 
+7. Forecasting: The system should forecast demand for 24 hours, 7 days, 30 days and 12 
+months with an uncertainty band. 
+8. Cost and Carbon: The system should price energy and estimate carbon with one shared 
+model. 
+9. Action Plan: The system should generate prioritized actions with savings, payback and 
+confidence. 
+10. Reporting and Export: The system should assemble a twelve-section report and export it 
+in six formats. 
+11. Traceability: The system should store a versioned snapshot at each stage and enforce the 
+stage order. 
+5.4 NON-FUNCTIONAL REQUIREMENTS 
+Non-functional requirements describe the expected quality and operational characteristics of 
+the system. 
+1. Traceability: Every displayed figure must be reproducible from stored snapshots. 
+2. Reliability: The backend must enforce the dependency between preparation and decision 
+stages and must refuse a decision stage until all six preparation stages have completed. 
+3. Security: Access must be authenticated using JSON Web Tokens, and passwords must be 
+stored using bcrypt at cost 12. 
+4. Performance: Long-running stages should stream progress to the browser, and the 
+reference run should complete within a few minutes. 
+5. Resource Safety: Uploads must be bounded by file size and row count, and the machine-
+learning matrix must be capped at 60,000 rows. 
+6. Usability: The interface must mirror the stage order and show inputs and evidence for each 
+stage. 
+7. Portability: The platform must run on one machine through a single launcher without a 
+cloud deployment. 
+8. Honest Reporting: The system must report measured accuracy as it is and must not 
+replace it with a training score or a different split. 
+
+===== PAGE 26 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 16 
+CHAPTER 6 
+SYSTEM DESIGN AND ARCHITECTURE 
+6.1 DESIGN 
+System design describes the overall structure of EcoMind AI and explains how its components 
+work together. The platform is designed to import hourly meter data, check its quality, prepare 
+it for modelling, detect anomaly episodes, forecast demand, price energy and carbon, and 
+recommend actions, while storing a snapshot at every stage. 
+The design follows four principles. First, every result must be traceable to a saved processing 
+step. Second, claims must be conservative: the platform reports what it measured, including 
+weak forecast accuracy, instead of presenting a single optimistic score. Third, energy, money 
+and carbon must be calculated from one shared set of assumptions so that an alert, a forecast 
+and an action cannot disagree. Fourth, the output must be operational, with an owner, a reason 
+and a payback estimate for each recommended action. 
+6.2 ARCHITECTURE 
+The backend is written in Python 3.11 with FastAPI, SQLAlchemy and SQLite in write-ahead-
+log mode. The frontend is a React 19 and TypeScript single-page application built with Vite; 
+TanStack Query handles server state and Recharts draws the charts. Pandas supports tabular 
+preparation and scikit-learn supplies the regression models [16], [17]. Authentication uses 
+JSON Web Tokens (JWT) with HS256 and bcrypt at cost 12. Long-running stages stream 
+progress to the browser through server-sent events (SSE) with a short-lived stream token. 
+1. Ten-Stage Workflow 
+Processing follows ten stages. The first six prepare the data: Dataset Library, Import Dataset, 
+Schema Discovery, Data Quality, Transformation and Model Selection. The last four produce 
+decisions: Anomaly Detection, Energy Forecasting, Action Plan and Report. A decision stage 
+cannot start until all six preparation stages have completed, and the dependency is enforced by 
+the backend rather than by the interface alone. Figure 6.1 shows the sequence and the phase 
+boundary. 
+
+===== PAGE 27 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 17 
+ 
+Figure 6.1 TEN-STAGE WORKFLOW 
+2. Runtime Architecture 
+Figure 6.2 separates the browser, application programming interface (API), analytics services 
+and storage layers. The browser never computes a reported result; it calls the API, receives 
+stage progress over a server-sent stream, and renders the stored snapshots returned by the 
+services. The API enforces authentication, upload limits and stage order. The analytics services 
+read and write the same snapshot records, and the shared contracts at the bottom keep the 
+schema, tariff, carbon factor and baseline version consistent across the anomaly, forecast and 
+action stages. 
+ 
+Figure 6.2 RUNTIME ARCHITECTURE 
+3. Snapshot and Traceability Model 
+Each stage writes a snapshot containing its inputs, outputs, settings and status. The raw 
+uploaded file is not modified after import. A processed copy, schema decisions, quality results, 
+transformation record, model metadata, baseline version, forecast model and report are stored 
+as separate artifacts. The database contains 23 tables, including explicit tables for datasets, 
+schema columns, quality results, models, anomalies, forecasts, recommendations, reports, 
+stage traces and audit events. 
+
+===== PAGE 28 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 18 
+The traceability model also constrains recomputation. A new import creates a new dataset 
+version; a rerun creates new stage snapshots rather than silently overwriting the previous result. 
+The selected model is stored with its feature list and training metadata, so a forecast cannot be 
+served from a model whose feature schema no longer matches. If a stored model is missing, 
+the forecast stage refits on the recorded matrix and marks the result as retrained. 
+6.3 MAJOR COMPONENTS OF THE SYSTEM 
+6.3.1 Dataset Library and Import 
+The Dataset Library lists the datasets available to the user. The Import stage accepts a CSV or 
+XLSX export, preserves the source row count and records the date range, meter count and 
+building count. Uploads are bounded by file size and row count, and the raw file is never 
+modified after import. 
+6.3.2 Schema Discovery 
+Schema Discovery assigns a role to each column: timestamp, meter identifier, target, 
+exogenous numeric, categorical or metadata. Each assignment carries evidence such as the 
+share of parseable timestamps, the number of distinct identifiers and sample values. The 
+platform does not guess silently; a low-confidence assignment is visible on the schema page 
+and can be corrected before quality checks run. 
+6.3.3 Data Quality Engine 
+The Data Quality stage evaluates five dimensions: completeness, validity, consistency, 
+timeliness and accuracy. The rules are structural, the dimensions are equally weighted, and 
+statistical outliers are deliberately excluded because a high reading is a signal for the anomaly 
+stage and not a data defect. 
+6.3.4 Transformation and Model Selection 
+Transformation prepares a modelling matrix of eight features and is fitted only on the training 
+portion of a chronological split. Model Selection trains six regression candidates on the same 
+matrix and split and ranks them by a composite score that rewards accuracy, error and speed. 
+6.3.5 Anomaly Detection Engine 
+The anomaly engine builds an hour-of-week baseline for each meter, scores each reading with 
+a robust z-score, flags only positive deviations, merges consecutive flags into episodes and 
+assigns each episode a severity band and a reason code. Every alert is explained in the units an 
+
+===== PAGE 29 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 19 
+operator uses: expected kWh, actual kWh, excess kWh, the ratio to baseline and the number of 
+consecutive readings. 
+6.3.6 Forecasting Engine 
+The forecasting engine loads the selected model and its recorded feature list and produces 24-
+hour, 7-day and 30-day forecasts recursively. A 12-month view uses a damped trend on 
+monthly totals. The uncertainty band is derived from held-out residuals. 
+6.3.7 Cost and Carbon Model 
+A single tariff and carbon model is shared by the anomaly, forecast and recommendation 
+stages. Peak energy between 09:00 and 22:00 is priced at Rs. 0.28/kWh, shoulder energy 
+between 22:00 and 24:00 at Rs. 0.17/kWh, and off-peak energy at Rs. 0.09/kWh. Carbon is 0.5 
+kg CO2/kWh. The tariff is a configurable assumption used for demonstration, not a claim about 
+a particular utility. 
+6.3.8 Anomaly Severity Classification 
+After the episode score is calculated, the system assigns a severity band according to the 
+configured thresholds shown in Table 6.1. 
+Episode Score 
+Severity 
+Interpretation 
+≥ 0.90 
+CRITICAL 
+Highest assessed severity 
+0.75 – 0.89 
+HIGH 
+High assessed severity 
+0.60 – 0.74 
+MODERATE 
+Moderate assessed severity 
+< 0.60 
+LOW 
+Lower assessed severity 
+ 
+Table 6.1: ANOMALY SEVERITY BANDS 
+The severity band helps distinguish events that need different levels of attention. Critical and 
+high episodes can receive priority, while moderate and low episodes can be monitored for 
+repeated behaviour. 
+6.3.9 Recommendation Engine 
+The action stage converts episodes into maintenance actions through a playbook. Each class of 
+episode has a recovery fraction that discounts the full excess energy, and each action carries a 
+saving, an installed cost, a payback and a confidence value. 
+
+===== PAGE 30 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 20 
+6.3.10 Reporting and Dashboard 
+A mission-control page summarizes the estate, the current run and the next permitted action. 
+Each stage has a dedicated page with its inputs and evidence. The report stage assembles twelve 
+fixed sections and the stored report can be exported as PDF, CSV, JSON, Word, Excel or 
+PowerPoint. 
+6.4 WORKING PROCEDURE OF THE SYSTEM 
+The system operates through the following sequence of steps: 
+1. Import: The user uploads a CSV or XLSX export, which is stored unmodified and 
+registered as a dataset version. 
+2. Schema Discovery: The system assigns column roles and shows the supporting evidence. 
+3. Data Quality: The system scores the five quality dimensions and reports an overall score. 
+4. Transformation: The system builds the eight-feature modelling matrix on a chronological 
+split. 
+5. Model Selection: The system trains six candidates and records the winner and the winning 
+criterion. 
+6. Anomaly Detection: The system builds per-meter baselines, flags positive deviations and 
+merges them into episodes. 
+7. Forecasting: The system produces horizon forecasts with uncertainty bands. 
+8. Action Plan: The system groups episodes and generates prioritized actions with savings 
+and payback. 
+9. Report: The system assembles the twelve-section report from the stored snapshots and 
+exports it. 
+6.5 DESIGN OF THE COST AND CARBON MODULE 
+The cost and carbon module is designed as a single set of functions that price anomaly excess, 
+forecast energy and recommended savings. Because the same functions are used by all three 
+stages, the three views reconcile. The tariff and carbon factor are stored with the run so that a 
+reader can see which assumptions were applied. The module deliberately leaves the cost field 
+empty for the 12-month horizon, because prices may change over such a horizon and the 
+platform does not invent a tariff for it. 
+
+===== PAGE 31 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 21 
+6.6 DATA FLOW DESIGN 
+The data flow describes how information moves between the modules. The input is an hourly 
+meter export. The import and schema modules convert it into a processed copy with assigned 
+column roles. The quality module produces dimension scores. The transformation module 
+produces the modelling matrix, which is consumed by the model race and later by the 
+forecasting stage. The anomaly module reads the processed readings and writes episodes. The 
+economics functions price the episodes and forecasts. The action stage groups episodes and 
+writes recommendations, and the report stage reads all stored snapshots to assemble the report. 
+At every step the output is written as a versioned snapshot, and the next stage reads the stored 
+snapshot rather than recomputing the previous result. This is what allows a reader to move 
+from a sentence in the report back to the anomaly, baseline and tariff that produced it. 
+6.7 SYSTEM DESIGN CONSIDERATIONS 
+1. Backend-enforced stage order: Decision stages cannot run until all six preparation stages 
+have completed. 
+2. Statistical, explainable detector: A learned anomaly model would need labelled faults, 
+and the reference data set has none, so a statistical baseline is used. 
+3. Robust statistics: Medians and the median absolute deviation are used so that past spikes 
+do not raise the baseline or the scale. 
+4. Chronological evaluation: Random splits would let the model learn from the future, so 
+the last 30% of the data is held out. 
+5. Conservative claims: Measured accuracy is reported as it is, and near-ties are disclosed. 
+6. Bounded resources: Uploads and the machine-learning matrix are capped to protect 
+memory. 
+7. Single-machine deployment: A launcher installs dependencies, prepares the database, 
+starts the service and opens the browser. 
+
+===== PAGE 32 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 22 
+CHAPTER 7 
+METHODOLOGY 
+The methodology describes the step-by-step procedure followed in developing EcoMind AI. It 
+covers data collection, schema discovery, data quality assessment, transformation, model 
+selection, anomaly detection, forecasting, cost and carbon estimation, recommendation and 
+reporting. The ten-stage workflow of Figure 6.1 is realized by the methods described in this 
+chapter. 
+7.1 FLOW-CHART 
+Figure 7.1 shows the complete path from a single reading to an actionable episode. The same 
+pass runs per meter, so a site-wide baseline cannot hide a meter that is abnormal relative to its 
+own history. Only positive residuals are flagged, and consecutive flags are merged before a 
+reason code and cost are assigned. 
+ 
+Figure 7.1 ANOMALY-DETECTION PIPELINE 
+7.2 DATA COLLECTION 
+The evaluation uses data adapted from the UCI Electricity Load Diagrams 2011–2014 data set, 
+obtained through the UCI repository [13], with selected meters used for the analysis. The export 
+contains 236,757 hourly rows from nine whole-building meters over roughly three years, 
+projected onto a 14-column platform schema. The schema includes a timestamp, meter 
+identifier, energy, voltage, power factor, temperature, humidity and occupancy. Of the 236,757 
+rows, 235,574 contain a usable timestamp and energy value and are scanned by the anomaly 
+stage. The provenance record stores the DOI, license (CC BY 4.0), source URL and collection 
+method. 
+
+===== PAGE 33 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 23 
+7.3 SCHEMA DISCOVERY 
+Import preserves the source row count and records the date range, meter count and building 
+count. Schema Discovery then assigns a role to each column: timestamp, meter identifier, 
+target, exogenous numeric, categorical or metadata. Each assignment carries evidence such as 
+the share of parseable timestamps, the number of distinct identifiers and sample values. 
+7.4 DATA QUALITY ASSESSMENT 
+Data Quality evaluates five dimensions: completeness, validity, consistency, timeliness and 
+accuracy. Completeness measures missing cells; validity checks semantic bounds and identifier 
+blanks; consistency checks duplicate rows and per-meter timestamp monotonicity; timeliness 
+checks the median sampling interval and missed intervals; accuracy checks a constant voltage 
+signal when a voltage column exists. 
+The dimensions are equally weighted, critical rules require zero violations, and the pass 
+thresholds are 80 for informational and warning rules and 70 for critical rules. Statistical 
+outliers are deliberately excluded: a high reading is a signal for the anomaly stage, not a data 
+defect [5], [12]. Table 7.1 summarizes the evidence for the reference data set. 
+Dimension 
+Rule 
+Result on reference set 
+Completeness 
+Missing values 
+99.96% (1,183 of 3,314,598 cells) 
+Validity 
+Semantic bounds 
+100% (1,177,870 values checked) 
+Validity 
+Identifiers 
+100% (0 blank; 9 assets) 
+Consistency 
+Duplicates 
+99.99% (27 duplicate rows) 
+Consistency 
+Timestamp order 
+99.99% (27 rows; 9 series) 
+Timeliness 
+Hourly gaps 
+100% (0 missed; 3,600 s median) 
+Accuracy 
+Sensor health 
+Not triggered (no voltage column) 
+ 
+Table 7.1 DATA QUALITY EVIDENCE FOR THE REFERENCE DATA SET 
+7.5 TRANSFORMATION AND FEATURE PREPARATION 
+Transformation records five steps: normalization of column names and types, encoding of 
+categorical fields, scaling of numeric features, aggregation to the modelling grain, and 
+derivation of calendar and lag features. The transformation is fitted only on the training portion 
+of the chronological split to avoid leakage. 
+
+===== PAGE 34 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 24 
+The resulting matrix has eight features: occupancy count, weekend flag, month, temperature, 
+hour of day, day of week, one-hour lag and humidity. After the 60,000-row cap, the most recent 
+59,414 rows are used, and the last 30% is held out, leaving 41,589 training rows. The same 
+matrix contract is used by the model race and by the forecast stage. 
+7.6 MODEL SELECTION 
+Six regression candidates are trained on the same matrix and split: linear regression, ridge 
+regression, gradient boosting, extra trees, XGBoost and random forest. The split is 
+chronological, with the last 30% held out, because a random split would let the model learn 
+from the future. Numeric features are min-max scaled within the training portion. Each 
+candidate records the coefficient of determination (R2), root-mean-square error (RMSE), mean 
+absolute error (MAE), training time and feature contributions. 
+Candidates are ranked by a composite score that rewards accuracy, error and speed, as shown 
+in Equation 7.1. 
+ 
+S = 0.50 R2n + 0.35 RMSEn + 0.15 Speedn 
+---Equation 7.1 
+Each term is min-max normalized across the candidates, with R2 and Speed oriented so that 
+larger is better and RMSE oriented so that smaller is better. A margin of 0.02 or less between 
+the top two is reported as a near-tie. The winning criterion and the lost criteria are stored with 
+the model, so a reader can see whether the winner was more accurate or merely faster. 
+7.7 BASELINE CONSTRUCTION 
+The detector is deliberately statistical. A learned anomaly model would need labelled faults, 
+and the reference data set has none. The platform instead builds a baseline from each meter’s 
+own history and asks whether a reading is unusually high for that meter at that hour. 
+For meter m, hour-of-week h and hour-of-day d, the baseline blends a fine weekly profile with 
+a coarse daily profile, as shown in Equation 7.2. 
+ 
+b(m,h) = w · bhow(m,h) + (1 − w) · bhod(m,d),   w = n/(n+4) 
+---Equation 7.2 
+Here bhow and bhod are medians, and n is the number of samples in the hour-of-week bin, capped 
+at eight. A bin with many samples is trusted more; a sparse bin falls back toward the daily 
+profile. Medians are used instead of means so that a past spike does not raise the baseline and 
+hide the next one. 
+
+===== PAGE 35 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 25 
+7.8 ROBUST SCALE ESTIMATION 
+The scale of normal variation is the median absolute deviation (MAD) of the residuals 
+multiplied by the constant 0.6745, as implemented in the experiment, with a floor of 0.05 that 
+prevents a near-constant meter from turning rounding noise into a large score. This is given in 
+Equation 7.3. 
+ 
+s(m) = max(0.6745 × MAD(rm), 0.05) 
+---Equation 7.3 
+7.9 FLAGGING AND EPISODE SCORING 
+Only positive residuals are treated as waste. A reading is flagged when its robust z-score 
+exceeds six, which is the configured threshold of 0.60 multiplied by the saturation constant of 
+ten. The episode score adds a persistence term, so a consistently high run is more certain than 
+a single spike, as shown in Equation 7.4. 
+ 
+score = clip[ (z̄/10) · (0.75 + 0.25 · min(1, (k−1)/24)), 0, 1 ] 
+---Equation 7.4 
+where z̄ is the mean robust z-score in the episode and k is the number of readings. Scores of 
+0.90, 0.75 and 0.60 mark critical, high and moderate severity; lower scores are low. 
+Consecutive flagged readings are merged into one episode, and a gap longer than one sampling 
+interval ends the episode. This prevents a day-long fault from appearing as twenty-four separate 
+alerts. 
+7.10 REASON-CODE ASSIGNMENT 
+Episodes receive one reason code from an ordered set of rules, summarized in Table 7.2. 
+Reason Code 
+Rule 
+Extreme spike 
+Short, extreme event 
+Sustained overuse 
+Run of at least 3 readings above 5 × baseline 
+Weekend anomaly 
+Run entirely on a weekend 
+Night usage 
+Run entirely between 22:00 and 05:00 
+Equipment failure 
+Run of at least 24 readings below baseline 
+Meter drift 
+Steady run at 1.00–1.25 × baseline 
+Wrong-room map 
+Exact mirror of a peer meter 
+ 
+Table 7.2 REASON CODES FOR ANOMALY EPISODES 
+
+===== PAGE 36 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 26 
+A separate check reports a meter that reads below 2% of its typical value for six or more hours 
+as an equipment failure, with zero excess energy because the load is unmonitored rather than 
+wasted. 
+7.11 FORECASTING 
+The forecast stage loads the selected model and its recorded feature list. If the stored model is 
+unavailable or its schema has changed, it refits on the same matrix and marks the run as 
+retrained. Short horizons of 24 hours, 7 days and 30 days are produced recursively from the 
+selected model. The 12-month view uses a damped trend on monthly totals rather than recursive 
+hourly extrapolation, because a year-long hourly recursion would compound error beyond what 
+the data can support. The uncertainty band is derived from the held-out residuals, and a 
+calibration factor is stored with each run so that the band can be compared across horizons. 
+7.12 COST AND CARBON ESTIMATION 
+Cost and carbon use one shared model. Peak energy between 09:00 and 22:00 is priced at Rs. 
+0.28/kWh, shoulder energy between 22:00 and 24:00 at Rs. 0.17/kWh, and off-peak energy at 
+Rs. 0.09/kWh. Carbon is 0.5 kg CO2/kWh. The same functions price anomaly excess, forecast 
+energy and recommended savings, which is why the three views reconcile. The tariff is a 
+configurable assumption; the values are scaled assumptions used for demonstration purposes. 
+Energy Band 
+Time Window 
+Rate 
+Peak 
+09:00 – 22:00 
+Rs. 0.28/kWh 
+Shoulder 
+22:00 – 24:00 
+Rs. 0.17/kWh 
+Off-peak 
+Remaining hours 
+Rs. 0.09/kWh 
+Carbon factor 
+All hours 
+0.5 kg CO2/kWh 
+ 
+Table 7.3 SHARED TARIFF AND CARBON MODEL 
+7.13 RECOMMENDATION AND PAYBACK 
+Savings are not the full excess. Each class has a defensible recovery fraction: 0.70 for sustained 
+overuse, 0.55 for night usage, 0.40 for weekend anomalies, 0.10 for extreme spikes, and 0.00 
+for equipment failure, meter drift and wrong-room mapping. The fractions encode the 
+difference between a standing condition that a schedule change can remove and a transient 
+
+===== PAGE 37 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 27 
+event or measurement error that it cannot. Overlapping episodes are grouped before savings 
+are calculated, so the same excess is not counted twice. 
+Payback is installed cost divided by the monthly recoverable saving. A payback beyond 12 
+months is marked marginal; beyond 36 months it is reported as not viable rather than as a 
+precise number of months. Priority is assigned by rank within the current estate, not by a fixed 
+rupee threshold, and a P1 action also fires when the absolute monthly saving exceeds Rs. 4,000. 
+7.14 TESTING AND EVALUATION 
+The platform is evaluated on the public three-year data set using the data quality score, the 
+model-race metrics, the anomaly counts and energy, the forecast backtest, the recommendation 
+outputs and the stage runtimes. Engineering evidence is provided by the backend test suite, the 
+TypeScript check, the production frontend build and the continuous-integration run. 
+
+===== PAGE 38 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 28 
+CHAPTER 8 
+IMPLEMENTATION 
+The implementation phase involves converting the system design into a working application. 
+EcoMind AI is implemented as a Python backend with a React frontend. The implementation 
+combines dataset import, schema discovery, data quality assessment, model selection, anomaly 
+detection, forecasting, cost and carbon estimation, action planning and reporting in one self-
+hosted platform. 
+8.1 DEVELOPMENT ENVIRONMENT 
+The tools and technologies used to implement the system are summarized in Table 8.1. 
+Component 
+Technology 
+Backend Language 
+Python 3.11 
+Web Framework 
+FastAPI 
+ORM and Database 
+SQLAlchemy and SQLite (WAL mode) 
+Data Processing 
+Pandas 
+Machine Learning 
+scikit-learn regression models and XGBoost 
+Frontend 
+React 19 and TypeScript (Vite) 
+Server State and Charts 
+TanStack Query and Recharts 
+Authentication 
+JWT (HS256) and bcrypt (cost 12) 
+Progress Streaming 
+Server-sent events (SSE) 
+Continuous Integration 
+GitHub workflow 
+ 
+Table 8.1 DEVELOPMENT ENVIRONMENT 
+8.2 IMPLEMENTATION OF THE BACKEND SERVICES 
+The backend exposes an API that enforces authentication, upload limits and stage order. Long-
+running stages stream progress to the browser through server-sent events using a short-lived 
+stream token. The dependency between the six preparation stages and the four decision stages 
+is enforced in the backend, so a decision stage cannot be started through the API even if the 
+interface is bypassed. 
+
+===== PAGE 39 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 29 
+8.3 IMPLEMENTATION OF STORAGE AND SNAPSHOTS 
+SQLite in write-ahead-log mode stores 23 tables, including datasets, schema columns, quality 
+results, models, anomalies, forecasts, recommendations, reports, stage traces and audit events. 
+Each stage writes a snapshot containing its inputs, outputs, settings and status. A new import 
+creates a new dataset version, and a rerun creates new stage snapshots instead of overwriting 
+the previous result. 
+8.4 IMPLEMENTATION OF IMPORT AND SCHEMA DISCOVERY 
+The import module reads CSV or XLSX files within the configured file-size and row-count 
+limits and preserves the source row count. The schema module assigns each column a role, 
+records evidence such as the share of parseable timestamps and the number of distinct 
+identifiers, and exposes low-confidence assignments on the schema page so that they can be 
+corrected. 
+8.5 IMPLEMENTATION OF DATA QUALITY 
+The data quality module evaluates completeness, validity, consistency, timeliness and accuracy 
+using structural rules. Critical rules require zero violations and the pass thresholds are 80 for 
+informational and warning rules and 70 for critical rules. The overall score for the reference 
+data set is 99.8. 
+8.6 IMPLEMENTATION OF TRANSFORMATION AND MODEL 
+SELECTION 
+The transformation module normalizes names and types, encodes categorical fields, scales 
+numeric features, aggregates to the modelling grain and derives calendar and lag features, 
+fitting only on the training portion. The model-selection module trains linear, ridge, gradient 
+boosting, extra trees, XGBoost and random forest regressors, records R2, RMSE, MAE, 
+training time and feature contributions, computes the composite score of Equation 7.1 and 
+stores the winning criterion and any near-tie. 
+8.7 IMPLEMENTATION OF ANOMALY DETECTION 
+The anomaly module is implemented as a per-meter pass. It builds the hour-of-week and hour-
+of-day medians, blends them using the weight of Equation 7.2, computes residuals, estimates 
+the scale of Equation 7.3, flags positive robust z-scores above six, merges consecutive flags 
+into episodes, computes the episode score of Equation 7.4 and assigns a severity band and 
+
+===== PAGE 40 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 30 
+reason code. The stopped-meter check is implemented as a separate rule. On the reference set 
+the scan processes about 4,100 readings per second. 
+8.8 IMPLEMENTATION OF FORECASTING 
+The forecast module loads the stored model and its feature list. If the model is missing or its 
+schema no longer matches, it refits on the recorded matrix and marks the run as retrained. 
+Horizons of 24 hours, 7 days and 30 days are generated recursively, and the 12-month view 
+uses a damped trend on monthly totals. The uncertainty band is derived from held-out residuals. 
+8.9 IMPLEMENTATION OF COST AND CARBON 
+A single module implements the tariff bands and the carbon factor and is called by the anomaly, 
+forecast and action stages. Using the same functions guarantees that the three stages cannot 
+disagree. 
+8.10 IMPLEMENTATION OF ACTION PLANNING 
+The action module groups overlapping episodes, applies the recovery fractions, computes the 
+monthly recoverable saving and payback, assigns confidence and ranks actions into priorities. 
+A P1 action also fires when the absolute monthly saving exceeds Rs. 4,000. 
+8.11 IMPLEMENTATION OF THE DASHBOARD AND REPORTS 
+The frontend is a React 19 and TypeScript single-page application. A mission-control page 
+summarizes the estate, the current run and the next permitted action, and each stage has its own 
+page with inputs and evidence. The browser never computes a reported result; it renders stored 
+snapshots. The report module assembles twelve fixed sections, with a written interpretation for 
+every chart, and exports the stored report as PDF, CSV, JSON, Word, Excel or PowerPoint. 
+8.12 IMPLEMENTATION OF SECURITY AND LIMITS 
+Authentication uses JSON Web Tokens with HS256 and passwords are hashed with bcrypt at 
+cost 12. Uploads are bounded by file size and row count, and the machine-learning matrix is 
+capped at 60,000 rows so that a large export cannot exhaust memory. 
+8.13 TESTING OF THE IMPLEMENTATION 
+The implementation is verified with a backend test suite of 247 passing tests that cover 
+boundary conditions in the anomaly scorer, the model race, the tariff and the report. The 
+
+===== PAGE 41 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 31 
+TypeScript check and the production frontend build also pass, and the continuous-integration 
+workflow succeeds. 
+
+===== PAGE 42 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 32 
+CHAPTER 9 
+TESTING AND RESULTS 
+Testing is an important phase in the development of EcoMind AI. It is performed to verify that 
+the implemented modules work correctly and produce the expected outputs. The system is 
+tested for data import, schema discovery, data quality, model selection, anomaly detection, 
+forecasting, cost and carbon estimation, action planning and reporting. The reference run 
+completes all ten stages on 236,757 imported rows and 235,574 scanned readings. 
+9.1 TESTING ENVIRONMENT 
+The testing environment is summarized in Table 9.1. The platform was evaluated on a single 
+machine using the self-hosted launcher; no public deployment was used. 
+Item 
+Details 
+Backend 
+Python 3.11, FastAPI, SQLAlchemy, SQLite (WAL) 
+Frontend 
+React 19, TypeScript, Vite 
+Reference data 
+UCI Electricity Load Diagrams 2011–2014 (adapted), 9 
+meters 
+Rows imported 
+236,757 hourly rows (235,574 scanned) 
+Backend tests 
+247 tests 
+Continuous integration 
+Workflow run 42895838662 
+Deployment 
+Single machine, local launcher 
+ 
+Table 9.1 TESTING ENVIRONMENT 
+9.2 TYPES OF TESTING 
+9.2.1 Unit Testing 
+Unit testing checks whether individual modules perform their intended functions. 
+• 
+The anomaly scorer flags only positive residuals and handles boundary conditions. 
+• 
+The model race ranks candidates and reports near-ties correctly. 
+• 
+The tariff functions price peak, shoulder and off-peak energy correctly. 
+• 
+The report module reads stored snapshots. 
+
+===== PAGE 43 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 33 
+9.2.2 Integration Testing 
+Integration testing verifies that the stages work together in the required order: preparation 
+stages complete before decision stages, snapshots are written and read correctly, and the same 
+tariff is applied by the anomaly, forecast and action stages. 
+9.2.3 System Testing 
+System testing runs the complete workflow on the reference data set, from import to report, 
+and records the outputs and the runtime of every stage. 
+9.2.4 Build and Release Testing 
+The TypeScript check and the production frontend build are run to verify the frontend, and the 
+continuous-integration workflow is run to verify the repository. Deployment to a public host 
+was not verified, and the Docker image was not built or run. 
+9.3 TEST CASES 
+The principal test cases and their expected behaviour are listed in Table 9.2. 
+
+===== PAGE 44 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 34 
+Test ID 
+Test Case 
+Expected Result 
+TC01 
+Import a CSV or XLSX hourly 
+export 
+Dataset registered with source row 
+count preserved 
+TC02 
+Start a decision stage before 
+preparation completes 
+Request refused by the backend 
+TC03 
+Run schema discovery 
+Each column assigned a role with 
+evidence 
+TC04 
+Run data quality on data with 
+duplicates 
+Duplicate and non-monotonic rows 
+reported 
+TC05 
+Transform the data 
+Fitted on the training portion only 
+TC06 
+Run the model race 
+Six candidates ranked; near-tie 
+flagged if margin ≤ 0.02 
+TC07 
+Run anomaly detection 
+Only positive residuals flagged; 
+flags merged into episodes 
+TC08 
+Assign reason codes 
+One reason code per episode by 
+ordered rules 
+TC09 
+Meter reads below 2% for six hours 
+Equipment failure with zero excess 
+TC10 
+Forecast with a missing stored model Model refitted; run marked as 
+retrained 
+TC11 
+Price anomaly, forecast and action 
+Same tariff and carbon model 
+applied 
+TC12 
+Generate actions 
+Recovery fractions applied; payback 
+classified 
+TC13 
+Export a stored report 
+File produced in the chosen format 
+ 
+Table 9.2 TEST CASES 
+9.4 RESULTS OF DATA QUALITY AND MODEL SELECTION 
+The overall quality score is 99.8. The only missing values are in energy, where 1,183 of 
+3,314,598 cells are empty (0.04%); the affected meter-column is 99.5% complete. There are 
+27 duplicate rows and 27 non-monotonic timestamp rows across nine meter series, both at a 
+rate of about 0.0001. No hourly interval is missing at the median 3,600 s cadence, and all 
+1,177,870 values checked against semantic bounds pass. These results describe a clean public 
+data set; they are not a claim that every customer export will score as highly. 
+
+===== PAGE 45 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 35 
+The model race results are reported in Table 9.3. 
+Model 
+R² 
+RMSE 
+MAE 
+Time (s) 
+Score 
+Linear 
+0.0779 
+1015.27 
+364.91 
+0.059 
+1.000 
+Ridge 
+0.0779 
+1015.27 
+364.91 
+0.401 
+0.998 
+Gradient boosting 
+−0.1034 
+1110.57 
+398.04 
+22.917 
+0.558 
+Extra trees 
+−0.3399 
+1223.81 
+401.03 
+13.489 
+0.176 
+XGBoost 
+−0.3824 
+1243.10 
+504.94 
+5.230 
+0.138 
+Random forest 
+−0.3891 
+1246.08 
+485.32 
+33.088 
+0.000 
+ 
+Table 9.3 RESULTS OF THE MODEL RACE (RMSE AND MAE IN kWh) 
+Linear regression wins with a composite of 1.000, but the result is better described as a tie with 
+ridge: the margin is 0.0016 and the two models have the same R2 and nearly identical RMSE 
+and MAE. Linear is selected because it trains in 0.059 s, not because it is more accurate. 
+Gradient boosting and the tree ensembles produce negative R2 on the held-out period, which 
+means they do worse than predicting the mean. With eight features and a highly variable target, 
+flexible models overfit the training period and do not generalize forward. 
+Normalized to 100% across the four leading features from the model coefficient contributions, 
+occupancy count contributes 45.8% of the importance, the weekend flag 30.7%, month 17.3% 
+and temperature 6.3%; the remaining calendar and lag terms, each below 2% before 
+normalization, are not shown. The low R2 of 0.0779 is consistent with a data set in which 
+whole-building consumption is driven by unobserved equipment, weather and occupancy 
+behaviour. 
+9.5 ANOMALY DETECTION RESULTS 
+On the reference set the detector found 5,541 episodes, or 2.35% of the 235,574 scanned 
+readings. The episodes represent 15.15 GWh of excess energy, Rs. 2.82 million and 7,577 t 
+CO2. The anomaly scan took 57.4 s, about 4,100 readings per second. Figure 9.1 separates 
+episode counts from extra energy: extreme spikes are fewer than sustained overuse but account 
+for 10.86 GWh, while 3,655 sustained episodes account for 3.74 GWh. Weekend and night 
+episodes are smaller in energy but are the most directly actionable because they usually indicate 
+a schedule that was left on. 
+
+===== PAGE 46 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 36 
+ 
+Figure 9.1 ANOMALY EPISODES BY CAUSE 
+Severity is concentrated in the high band: 3,051 high episodes account for 12.15 GWh, 220 
+critical episodes for 1.73 GWh, 522 moderate episodes for 0.42 GWh and 1,748 low episodes 
+for 0.86 GWh. The detector also found two stopped-meter episodes for BLDG-003-MTR: 23 
+consecutive hours at 0.000 kWh against a usual 205 kWh per hour. That case is reported as an 
+equipment failure with zero excess, because the operational risk is an unmonitored load, not a 
+saving. 
+The building distribution is uneven. BLDG-008 has the largest extra energy at 2.05 GWh but 
+only 229 episodes, while BLDG-009 has 1.91 GWh spread over 1,911 episodes. BLDG-001, 
+BLDG-005 and BLDG-004 follow at 1.83, 1.77 and 1.71 GWh. Figure 9.2 orders the nine 
+meters by extra energy. The contrast matters operationally: a few large episodes and many 
+small ones require different responses. The former suggests a major equipment or scheduling 
+event; the latter suggests a persistent control or setpoint problem. 
+ 
+Figure 9.2 EXTRA ENERGY BY BUILDING METER 
+
+===== PAGE 47 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 37 
+9.6 FORECASTING RESULTS 
+The backtest is a chronological holdout, not a random sample. On the reference run the selected 
+linear model reports R2 0.0779 and 49.23% mean absolute percentage error (MAPE). The low 
+R2 and the high percentage error are both consequences of a noisy target with many near-zero 
+hours, where small absolute errors become large percentage errors. They are reported as 
+measured. Table 9.4 lists the forecast outputs for the reference run. 
+Horizon 
+Energy 
+Cost (Rs.) 
+CO₂ (t) 
+Basis 
+24 hours 
+117.1 MWh 
+23,402 
+58.6 
+Recursive 
+7 days 
+802.3 MWh 
+153,649 
+401.2 
+Recursive 
+30 days 
+3.45 GWh 
+661,700 
+1,723.1 
+Recursive 
+12 months 
+42.77 GWh 
+— 
+21,386.9 
+Damped trend 
+ 
+Table 9.4 FORECAST OUTPUTS FOR THE REFERENCE RUN 
+The 30-day result is the sum of nine building-level forecasts and is therefore an estate total, not 
+a single meter projection. The 12-month result is a planning estimate with wider uncertainty 
+and no cost total in this run; the platform leaves the cost field empty rather than inventing a 
+tariff for a horizon over which prices may change. 
+9.7 RECOMMENDATION RESULTS 
+The reference run produced 34 actions with a combined estimated saving of 3.95 GWh and Rs. 
+790,782 at an installed cost of Rs. 90,000. The top four are shown in Table 9.5. BLDG-009-
+MTR is the largest single opportunity: 968,917 kWh and Rs. 193,783 over the assessment 
+window, with a payback of 0.8 months and confidence 0.82. BLDG-001 and BLDG-004 follow 
+at 481,226 kWh and 371,980 kWh. These are scheduling and setpoint actions, not capital 
+replacements, which is why the paybacks are short. 
+
+===== PAGE 48 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 38 
+Meter 
+Saving (kWh) 
+Saving (Rs.) 
+Payback 
+Conf. 
+BLDG-009-MTR 
+968,917 
+193,783 
+0.8 mo 
+0.82 
+BLDG-001-MTR 
+481,226 
+96,245 
+1.7 mo 
+0.82 
+BLDG-004-MTR 
+371,980 
+74,396 
+2.2 mo 
+0.82 
+BLDG-008-MTR 
+265,461 
+53,092 
+3.1 mo 
+0.82 
+ 
+Table 9.5 TOP ACTIONS IN THE REFERENCE RUN (34 ACTIONS TOTAL) 
+9.8 RUNTIME PERFORMANCE 
+Runtime is dominated by model selection and anomaly detection, not by forecasting. Figure 
+9.3 shows the ten stage durations for the reference run. Model selection takes 82.4 s because 
+six candidates are trained and scored; anomaly detection takes 72.4 s because each meter 
+receives its own baseline; transformation takes 31.6 s; forecasting takes 17.1 s; import and 
+schema discovery take about 5 s each. The total is about 220 s. The anomaly scan figure of 
+57.4 s measures the detector’s own pass over 235,574 readings, while the stage duration 
+includes data loading and persistence. 
+ 
+Figure 9.3 STAGE DURATION FOR THE REFERENCE RUN 
+9.9 TRACEABILITY IN PRACTICE 
+To make the traceability claim concrete, consider the largest BLDG-009-MTR episode. The 
+baseline stage records the hour-of-week and hour-of-day medians for that meter and stores a 
+baseline version. The anomaly stage reports a 25-reading sustained-overuse episode from 06:00 
+
+===== PAGE 49 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 39 
+on May 1, 2014 to 06:00 on May 2, 2014: expected 2,493.3 kWh, actual 33,524.6 kWh, excess 
+31,031.2 kWh, 13.45 times baseline and critical severity. With the excess spread evenly across 
+the 25 hourly readings, the shared tariff prices it at Rs. 6,057.3 (13 peak readings at Rs. 
+0.28/kWh, 2 shoulder readings at Rs. 0.17/kWh and 10 off-peak readings at Rs. 0.09/kWh), 
+and the carbon estimate is 15.5 t CO2. The action stage groups the episode with other BLDG-
+009 events and produces a scheduling action with an estimated 968,917 kWh and Rs. 193,783 
+saving. 
+Table 9.6 lists the chain. Each row names the stage that owns the value, which is why a 
+challenge to any number has a place to go. If the baseline looks wrong, the baseline snapshot 
+can be inspected; if the tariff is disputed, the tariff configuration is visible; if the action is too 
+optimistic, the recovery fraction and installed cost are recorded. 
+Stage 
+Recorded Evidence 
+Value 
+Baseline 
+Per-meter hour-of-week and hour-of-day 
+medians, versioned 
+Expected 2,493.3 kWh 
+Observation 
+25 consecutive readings, May 1–2, 2014 
+Actual 33,524.6 kWh 
+Anomaly 
+Sustained overuse; 13.45× baseline; 
+critical 
+Excess 31,031.2 kWh 
+Economics 
+Shared tariff and carbon model 
+Rs. 6,057.3; 15.5 t CO₂ 
+Action 
+Scheduling and setpoint review, grouped 
+episode 
+968,917 kWh; Rs. 
+193,783 
+Report 
+Stored snapshot, exportable in six 
+formats 
+Same values, no retyping 
+ 
+Table 9.6 TRACEABILITY CHAIN FOR THE LARGEST BLDG-009 EPISODE 
+9.10 EVALUATION METRICS 
+The metrics shown in Table 9.7 are used to evaluate the regression models and the platform. 
+
+===== PAGE 50 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 40 
+Metric 
+Description 
+R² 
+Share of the variance in the held-out period explained by the 
+model 
+RMSE 
+Root of the mean squared error, in kWh 
+MAE 
+Mean of the absolute errors, in kWh 
+MAPE 
+Mean absolute error as a percentage of the actual value 
+Episodes 
+Count of merged anomaly episodes 
+Runtime 
+Duration of each stage in seconds 
+ 
+Table 9.7 EVALUATION METRICS 
+ 
+R2 = 1 − Σ(yi − ŷi)2 / Σ(yi − ȳ)2 
+---Equation 9.1 
+ 
+RMSE = √( (1/N) Σ(yi − ŷi)2 ) 
+---Equation 9.2 
+ 
+MAE = (1/N) Σ |yi − ŷi| 
+---Equation 9.3 
+ 
+MAPE = (100%/N) Σ |(yi − ŷi) / yi| 
+---Equation 9.4 
+In Equations 9.1 to 9.4, yi is the actual value, ŷi is the predicted value, ȳ is the mean of the 
+actual values and N is the number of held-out readings. Because there is no labelled fault data, 
+precision and recall of the detector cannot be computed. 
+9.11 DISCUSSION OF RESULTS 
+The reference run completes all ten stages on 236,757 imported rows and 235,574 scanned 
+readings. The quality score is 99.8. The detector reports 5,541 episodes (2.35%) and 15.15 
+GWh of excess, priced at Rs. 2.82 million and 7,577 t CO2. The action stage turns the episodes 
+into 34 recommendations worth 3.95 GWh and Rs. 790,782, and the complete run takes about 
+220 s on the test machine. 
+The forecast result deserves emphasis because it is weak. An R2 of 0.0779 means the model 
+explains less than 8% of the variance in the held-out period, and a 49.23% MAPE is not an 
+accuracy claim suitable for automatic control. The platform nevertheless selects this model 
+because it is the best of the candidates on the chosen split and because the alternative tree 
+models do worse than the mean. The value of the forecast stage in this study is not predictive 
+superiority; it is the ability to produce a dated, bounded estimate with a recorded model and a 
+visible error. 
+
+===== PAGE 51 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 41 
+The release evidence supports the engineering claims. The backend test suite contains 247 
+passing tests, the TypeScript check passes, the production frontend build passes, and the 
+continuous-integration (CI) workflow run 42895838662 succeeded. The largest JavaScript 
+chunk is 742,497 bytes. The repository records the source file, the sampled matrix, the model 
+candidates, the anomaly run and the recommendation run, so that the reported numbers can be 
+re-derived [15]. 
+9.12 LIMITATIONS 
+Internal validity is limited by the absence of labelled anomalies. Precision and recall cannot 
+be computed, so the detector’s 5,541 episodes are a count of flagged events under a stated rule, 
+not a validated fault inventory. The severity bands and the six-sigma flag threshold are design 
+choices. 
+External validity is limited by the data set. Nine whole-building meters over three years from 
+one public source do not represent all building types, climates or metering configurations. The 
+quality score of 99.8 describes this clean reference export, not a typical utility feed. The tariff 
+and carbon factors are configurable assumptions, and the payback figures depend on them. 
+Construct validity is limited by the definition of excess. The baseline is a robust estimate of 
+normal operation, not a measured counterfactual. A sustained change in occupancy or weather 
+can make normal consumption look anomalous, and a gradual drift can stay inside the baseline. 
+The 15.15 GWh is an estimate of excess against a baseline, not a verified saving. 
+Conclusion validity is limited by the forecast accuracy, the single chronological split and the 
+lack of repeated runs across seeds. The linear and ridge models are effectively tied, and a 
+different split could reverse a small margin. Deployment to a public host and a Docker build 
+were not verified. 
+
+===== PAGE 52 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 42 
+CHAPTER 10 
+CONCLUSION AND FUTURE SCOPE 
+EcoMind AI turns hourly meter data into checked results, explained anomaly episodes, 
+bounded forecasts, cost and carbon figures, and prioritized actions. Its distinguishing property 
+is not a new model but a recorded chain from data quality to decision. Ten recorded stages 
+separate six preparation steps from four decision steps, and each stage stores a versioned 
+snapshot so that every displayed figure can be traced to the data and settings that produced it. 
+On the reference set of 235,574 readings from nine buildings, the platform reported a quality 
+score of 99.8, 5,541 anomaly episodes representing 15.15 GWh of excess, Rs. 2.82 million and 
+7,577 t of carbon dioxide, and 34 actions worth 3.95 GWh and Rs. 790,782. The anomaly scan 
+took 57.4 s. The selected linear model reached a coefficient of determination of 0.0779 and a 
+backtest MAPE of 49.23%; this modest accuracy is reported as a finding rather than hidden. 
+The platform passed 247 backend tests and a production frontend build. 
+The project demonstrates that a small set of robust, explainable components can be joined into 
+a workflow in which data checks, model choice, anomaly episodes, costs, carbon and actions 
+remain consistent and auditable from end to end. 
+10.1 FUTURE SCOPE 
+10.1.1 Labelled Anomaly Data 
+The current detector is rule-based and statistical because the reference data set has no labelled 
+faults. In the future, labelled anomaly data can be collected so that precision, recall and 
+calibration can be measured, turning the current rule-based counts into a validated detector. 
+Fault logs from maintenance records can serve as a source of labels. 
+10.1.2 Richer Forecasting Features 
+The eight-feature matrix limits the forecast. Richer features such as equipment schedules, 
+weather forecasts and sub-meter data could improve the forecast without sacrificing 
+explainability. The model race can then be repeated to check whether the ranking of the 
+candidates changes with a richer matrix. 
+
+===== PAGE 53 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 43 
+10.1.3 Below-Normal and Drift Detection 
+The current score flags only above-baseline consumption. Methods for detecting below-normal 
+consumption and gradual drift are needed, since a gradual drift can remain inside the baseline 
+and a sustained loss can indicate a failing device. 
+10.1.4 Multi-Site and Multi-Climate Evaluation 
+The platform has been evaluated on nine whole-building meters from one public source. 
+Evaluation on several data sets, including the Building Data Genome Project 2 [14], across 
+multiple sites and climates would test whether the quality and anomaly results generalize. 
+10.1.5 Repeated Runs and Seeds 
+The evaluation uses a single chronological split. Repeating the evaluation across seeds and 
+splits would show whether the near-tie between linear and ridge regression is stable and would 
+strengthen the conclusion validity of the results. 
+10.1.6 Deployment and Packaging 
+Deployment to a public host and a verified Docker image are engineering tasks that were not 
+completed for this report. A containerized, hosted deployment would allow several users and 
+sites to share one installation. 
+10.1.7 Live Meter Integration 
+The platform currently works on exported files. In the future it can be extended to read data 
+directly from metering systems and building management systems so that quality checks and 
+anomaly detection can run on a schedule. 
+10.1.8 Alerts and Notifications 
+Anomaly episodes with high severity can be delivered as notifications through email or 
+messaging channels, with the baseline, excess energy, cost and recommended action included 
+so that operators can respond without opening the dashboard. 
+10.1.9 Tariff Customization 
+The shared tariff and carbon model uses configurable demonstration values. Future versions 
+can import actual utility tariffs and regional carbon factors, so that cost, carbon and payback 
+figures reflect a specific site. 
+
+===== PAGE 54 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 44 
+10.1.10 Closed-Loop Control 
+The platform currently recommends scheduling and setpoint actions. With sufficient validation 
+and a more accurate forecast, the recommendations could be linked to building control systems 
+so that approved actions are applied automatically. 
+
+===== PAGE 55 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 45 
+BIBLIOGRAPHY 
+[1] J. Granderson, M. A. Piette, and G. Ghatikar, “Building energy information systems: User 
+case studies,” Energy Effic., vol. 4, pp. 17–30, 2011. 
+[2] H. X. Zhao and F. Magoulès, “A review on the prediction of building energy consumption,” 
+Renew. Sustain. Energy Rev., vol. 16, no. 6, pp. 3586–3592, 2012. 
+[3] K. Amasyali and N. M. El-Gohary, “A review of data-driven building energy consumption 
+prediction studies,” Renew. Sustain. Energy Rev., vol. 81, pp. 1192–1205, 2018. 
+[4] C. Deb, F. Zhang, J. Yang, S. E. Lee, and K. W. Shah, “A review on time series forecasting 
+techniques for building energy consumption,” Renew. Sustain. Energy Rev., vol. 74, pp. 902–
+924, 2017. 
+[5] V. J. Hodge and J. Austin, “A survey of outlier detection methodologies,” Artif. Intell. Rev., 
+vol. 22, pp. 85–126, 2004. 
+[6] P. J. Rousseeuw and C. Croux, “Alternatives to the median absolute deviation,” J. Amer. 
+Statist. Assoc., vol. 88, no. 424, pp. 1273–1283, 1993. 
+[7] F. T. Liu, K. M. Ting, and Z. H. Zhou, “Isolation forest,” Proc. 8th IEEE Int. Conf. Data 
+Mining, 2008, pp. 413–422. 
+[8] N. Zangrando, P. Fraternali, M. Petri, N. O. Pinciroli Vago, and S. L. Herrera González, 
+“Anomaly detection in quasi-periodic energy consumption data series: A comparison of 
+algorithms,” Energy Inform., vol. 5, no. S4, Art. no. 62, 2022. 
+[9] S. S. Koduru, V. S. P. Machina, and S. Madichetty, “A review on forecasting models and 
+anomaly detection for household energy consumption,” IEEE SMARTGENCON, 2022, pp. 1–
+6. 
+[10] R. J. Hyndman and G. Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. 
+Melbourne: OTexts, 2021. 
+[11] S. Taylor and B. Letham, “Forecasting at scale,” PeerJ Comput. Sci., vol. 4, Art. no. e150, 
+2018. 
+[12] R. Y. Wang and D. M. Strong, “Beyond accuracy: What data quality means to data 
+consumers,” J. Manage. Inf. Syst., vol. 12, no. 4, pp. 5–33, 1996. 
+
+===== PAGE 56 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 46 
+[13] A. Trindade, ElectricityLoadDiagrams20112014. UCI Machine Learning Repository, 
+2015, doi: 10.24432/C58C86. 
+[14] C. Miller et al., “The Building Data Genome Project 2, energy meter data from the 
+ASHRAE Great Energy Predictor III competition,” Sci. Data, vol. 7, Art. no. 368, 2020. 
+[15] EcoMind-AI project repository and measurement records, GitHub, 2026. [Online]. 
+Available: https://github.com/shashu123456/EcoMind-AI 
+[16] W. McKinney, “Data structures for statistical computing in Python,” Proc. 9th Python in 
+Science Conf., 2010, pp. 51–56. 
+[17] F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” J. Mach. Learn. Res., vol. 
+12, pp. 2825–2830, 2011. 
+
+===== PAGE 57 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 47 
+APPENDIX A 
+SNAPSHOTS 
+The screenshots of the running platform are to be inserted in the frames below, in the order in 
+which the stages appear in the interface. Replace each frame with the corresponding screenshot 
+before submission. 
+Insert screenshot of the mission-control dashboard here 
+ 
+Figure A.1 ECOMIND AI MISSION-CONTROL DASHBOARD 
+Insert screenshot of the anomaly episodes page here 
+ 
+Figure A.2 ANOMALY EPISODES PAGE 
+
+===== PAGE 58 =====
+EcoMind AI: A Traceable Energy Analytics Platform 
+Dept. CSE (IoT & CyS incl. BCT) 
+2026-2027 
+Page 48 
+Insert screenshot of the forecast page here 
+ 
+Figure A.3 FORECAST AND COST PAGE 
+Insert screenshot of the action plan and report page here 
+ 
+Figure A.4 ACTION PLAN AND REPORT PAGE 
