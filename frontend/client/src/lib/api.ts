@@ -50,15 +50,34 @@ async function request<T>(
     if (s) url += `?${s}`;
   }
   const token = getToken();
-  const res = await fetch(url, {
-    ...rest,
-    headers: {
-      ...(json !== undefined ? { "Content-Type": "application/json" } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(headers || {}),
-    },
-    body: json !== undefined ? JSON.stringify(json) : rest.body,
-  });
+  const method = (rest.method || "GET").toUpperCase();
+  // A sleeping host answers 502/503 (or drops the socket) while it boots, then
+  // serves normally. Retrying reads for a bounded window turns that into a slow
+  // page instead of a dead one. Writes are never retried: replaying a stage
+  // execution because its response was lost would run the stage twice.
+  const retryable = method === "GET";
+  const maxAttempts = retryable ? 6 : 1;
+  let res: Response | null = null;
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      res = await fetch(url, {
+        ...rest,
+        headers: {
+          ...(json !== undefined ? { "Content-Type": "application/json" } : {}),
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...(headers || {}),
+        },
+        body: json !== undefined ? JSON.stringify(json) : rest.body,
+      });
+      if (![502, 503, 504].includes(res.status) || attempt === maxAttempts - 1) break;
+    } catch (err) {
+      lastError = err;
+      if (attempt === maxAttempts - 1) throw err;
+    }
+    await new Promise(resolve => setTimeout(resolve, Math.min(2000 * (attempt + 1), 10000)));
+  }
+  if (!res) throw (lastError instanceof Error ? lastError : new Error("Network request failed"));
   if (res.status === 401) {
     setToken(null);
     throw new ApiError(401, "Session expired. Please sign in again.");

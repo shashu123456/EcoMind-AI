@@ -191,7 +191,9 @@ def _device_frames(framed: pd.DataFrame, target: str) -> Dict[str, pd.DataFrame]
     for device, chunk in framed.groupby(DEVICE_COLUMN, sort=True):
         if not isinstance(chunk, pd.DataFrame) or not len(chunk):
             continue
-        frames[str(device)] = chunk.copy()
+        # `groupby` already hands back a fresh frame; copying it again doubled
+        # the stage's memory for no isolation the caller needs.
+        frames[str(device)] = chunk
     return frames
 
 
@@ -297,7 +299,21 @@ def _build_hourly_path(
         except Exception:
             pass
 
-    frames = _device_frames(framed, target)
+    # Only the columns the recursion actually reads. The processed frame carries
+    # every derived feature the transformation stage wrote, and splitting all of
+    # them per device doubled memory for columns nothing here touches — which is
+    # what pushed this stage over a small instance's budget at load time.
+    # Deduplicated: the target can also appear in the feature list, and a
+    # repeated column name makes `framed[needed]` return a frame per column,
+    # which pandas then refuses to treat as a 1-d series further down.
+    needed = list(
+        dict.fromkeys(
+            c
+            for c in ("timestamp", DEVICE_COLUMN, target, "temperature_c", *feature_cols)
+            if c in framed.columns
+        )
+    )
+    frames = _device_frames(framed[needed], target)
     histories: Dict[str, List[float]] = {}
     profiles: Dict[str, Dict[str, np.ndarray]] = {}
     last_ts: Optional[datetime] = None
@@ -318,17 +334,18 @@ def _build_hourly_path(
         raise ValueError("No hourly history found; the dataset needs a timestamp and a target.")
 
     # Recorded history, aggregated per hour, so the chart has observed data.
+    # Only the last 168 hours are ever returned, so only those rows are summed:
+    # the previous loop walked every reading in the frame to build a dict it then
+    # sliced, which cost seconds and a dict entry per row for data thrown away.
     observed: Dict[datetime, float] = {}
-    for device, df in frames.items():
-        if "timestamp" not in df.columns:
-            continue
-        ts = pd.to_datetime(df["timestamp"], errors="coerce")
-        vals = pd.to_numeric(df[target], errors="coerce")
-        for t, v in zip(ts, vals):
-            if pd.isna(t) or pd.isna(v):
-                continue
-            key = t.to_pydatetime().replace(minute=0, second=0, microsecond=0)
-            observed[key] = observed.get(key, 0.0) + float(v)
+    if "timestamp" in framed.columns:
+        ts_all = pd.to_datetime(framed["timestamp"], errors="coerce")
+        vals_all = pd.to_numeric(framed[target], errors="coerce")
+        cutoff = last_ts - timedelta(hours=HISTORY_TAIL_HOURS + 1)
+        mask = ts_all.notna() & vals_all.notna() & (ts_all >= cutoff)
+        if mask.any():
+            hourly = vals_all[mask].groupby(ts_all[mask].dt.floor("h")).sum()
+            observed = {ts.to_pydatetime(): float(v) for ts, v in hourly.items()}
 
     # The recursion touches a handful of columns per hour and holds the rest at
     # each device's profile. Precomputing the column positions keeps the inner
@@ -426,11 +443,12 @@ def _build_hourly_path(
         ts_series = pd.to_datetime(framed["timestamp"], errors="coerce")
         temp = pd.to_numeric(framed["temperature_c"], errors="coerce")
         by_slot: Dict[int, float] = {}
-        for t, v in zip(ts_series, temp):
-            if pd.isna(t) or pd.isna(v):
-                continue
-            slot = int(t.weekday()) * 24 + int(t.hour)
-            by_slot.setdefault(slot, float(v))
+        valid = ts_series.notna() & temp.notna()
+        if valid.any():
+            slots = (ts_series[valid].dt.weekday * 24 + ts_series[valid].dt.hour)
+            # First recorded reading for each weekday-hour, as the loop did.
+            firsts = temp[valid].groupby(slots).first()
+            by_slot = {int(k): float(v) for k, v in firsts.items()}
         for point in forecast_points:
             t = datetime.fromisoformat(point["timestamp"])
             value = by_slot.get(t.weekday() * 24 + t.hour)
@@ -696,7 +714,10 @@ def generate(
 
     backtest = _backtest(estimator, framed, feature_cols, target)
     sigma = float(backtest.get("residual_std") or 0.0)
-    mape = float(backtest.get("mape") or 0.0)
+    # No reported MAPE means no comparable error, so the band falls back to the
+    # neutral 5% the recursion uses for an unmeasured model rather than 0%,
+    # which would print a 100% confidence beside a forecast nobody scored.
+    mape = float(backtest["mape"]) if backtest.get("mape") is not None else 5.0
 
     path = _build_hourly_path(estimator, framed, feature_cols, target, hours, sigma, mape)
     points = path["points"]
@@ -791,7 +812,10 @@ def generate_all(db: Session, dataset_id: str, run_id: str | None = None) -> dic
     estimator, meta, retrained = _load_or_refit(db, model, X, y, feature_cols, target)
     backtest = _backtest(estimator, framed, feature_cols, target)
     sigma = float(backtest.get("residual_std") or 0.0)
-    mape = float(backtest.get("mape") or 0.0)
+    # No reported MAPE means no comparable error, so the band falls back to the
+    # neutral 5% the recursion uses for an unmeasured model rather than 0%,
+    # which would print a 100% confidence beside a forecast nobody scored.
+    mape = float(backtest["mape"]) if backtest.get("mape") is not None else 5.0
     features = _feature_contributions(model, framed, feature_cols, target)
 
     max_hours = HORIZON_HOURS[DEFAULT_HORIZON]
@@ -882,8 +906,8 @@ def generate_all(db: Session, dataset_id: str, run_id: str | None = None) -> dic
                 "method": row.method,
                 "confidence_note": (
                     f"Recursive hourly inference with a {sigma:,.1f} kWh residual band; "
-                    f"{backtest.get('mape', 0):.2f}% MAPE on the held-out tail."
-                    if sigma
+                    f"{backtest['mape']:.2f}% MAPE on the held-out tail."
+                    if sigma and backtest.get("mape") is not None
                     else "Recursive hourly inference; residual band unavailable."
                 ),
                 "forecast_id": row.id,
@@ -1019,13 +1043,22 @@ def forecast_stage(run, db: Session, params: dict):
             f"{short['total_kwh']:,.0f} kWh projected over the next {short['horizon'].upper()} at "
             f"₹{short['total_cost_inr']:,.0f} ({short['co2_tonnes']:,.2f} tCO2). "
             f"Method: recursive hourly inference with {output['selected_algorithm']}, "
-            f"{output['mape_backtest']:.2f}% MAPE on the held-out tail."
+            + (
+                f"{output['mape_backtest']:.2f}% MAPE on the held-out tail."
+                if output.get("mape_backtest") is not None
+                else "backtest error not reported for this dataset."
+            )
         )
     else:
         decision = "Forecast generated, but no short-horizon totals were recorded."
     confidence = 0.0
     try:
-        confidence = max(0.0, min(1.0, 1.0 - float(output["mape_backtest"] or 0.0) / 20.0))
+        if output.get("mape_backtest") is None:
+            # No comparable error to convert into confidence; claiming certainty
+            # because the number is missing is the one thing not to do.
+            confidence = 0.5
+        else:
+            confidence = max(0.0, min(1.0, 1.0 - float(output["mape_backtest"]) / 20.0))
     except (TypeError, ValueError):
         confidence = 0.0
     return {
@@ -1173,9 +1206,9 @@ def detail(db: Session, dataset_id: str, horizon: str = DEFAULT_HORIZON) -> dict
         "horizon": horizon,
         "horizon_label": HORIZON_LABELS.get(horizon, horizon),
         "confidence_pct": round(
-            max(0.0, min(99.0, 100.0 - float(quality.get("mape") or 0.0))), 1
+            max(0.0, min(99.0, 100.0 - float(quality["mape"]))), 1
         )
-        if quality
+        if quality and quality.get("mape") is not None
         else None,
         "model_version": f"{model.algorithm} v{model.version}" if model else None,
         "generated_at": row.generated_at.isoformat() if row.generated_at else None,

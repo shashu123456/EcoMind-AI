@@ -77,3 +77,9 @@ paper_build/pdf/
 /package.json
 COMMIT_MSG
 pnpm-lock.yaml
+
+# Generated report/paper build artifacts are kept out of the repo.
+report_build/
+paper_build/
+*.docx
+!docs/**/*.md

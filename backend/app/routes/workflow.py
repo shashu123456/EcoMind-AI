@@ -9,6 +9,7 @@ import json
 from datetime import datetime, timedelta
 
 from app.core.config import settings
+from app.core.memory import release_memory
 from app.core.security import (
     STREAM_TOKEN_TTL_SECONDS,
     create_stream_token,
@@ -418,6 +419,11 @@ def exec_stage(
             emit(run, "run_completed", stages_completed=completed)
         db.commit()
         db.refresh(trace)
+
+    # The stage's frames are out of scope now. Handing the freed heap back to the
+    # OS here — rather than when the process exits — is what keeps a ten-stage
+    # run inside a small instance's memory budget instead of dying on stage eight.
+    release_memory()
 
     return {
         "trace": json_safe(_trace_payload(trace)),

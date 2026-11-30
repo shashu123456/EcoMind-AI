@@ -114,12 +114,25 @@ def time_ordered_split(X, y, test_frac: float = 0.3):
 def metrics_dict(y_true, y_pred) -> dict:
     yt = np.asarray(y_true, dtype=float)
     yp = np.asarray(y_pred, dtype=float)
-    mape = float(np.mean(np.abs((yt - yp) / np.clip(np.abs(yt), 1e-9, None)))) * 100
+    # MAPE divides by the actual reading, so a handful of near-zero hours (a
+    # meter that is off, or a night-time baseline of 0.0001 kWh) turns a good
+    # model into a billion-percent error: 0.9 predicted against 0.000001
+    # observed is 90,000,000%. Those rows are not forecast failures, they are
+    # readings too small to divide by, so the average is taken over readings of
+    # a meaningful magnitude and reported as None when there are none.
+    magnitude = np.abs(yt)
+    floor = max(float(np.mean(magnitude)) * 0.01 if magnitude.size else 0.0, 1e-9)
+    meaningful = magnitude >= floor
+    mape = (
+        float(np.mean(np.abs((yt[meaningful] - yp[meaningful]) / magnitude[meaningful]))) * 100
+        if meaningful.any()
+        else None
+    )
     return {
         "r2": round(float(r2_score(yt, yp)), 4),
         "rmse": round(float(np.sqrt(mean_squared_error(yt, yp))), 4),
         "mae": round(float(mean_absolute_error(yt, yp)), 4),
-        "mape": round(mape, 2),
+        "mape": round(mape, 2) if mape is not None else None,
         "explained_variance": round(float(explained_variance_score(yt, yp)), 4),
     }
 

@@ -25,7 +25,18 @@ services:
       # to start in production without a real key (>= 32 chars), by design.
       - key: ECOMIND_SECRET_KEY
         generateValue: true
+      # Sized for the free plan's 512 MB. The race still trains on 20,000 real
+      # rows per candidate, which is enough to separate them, and the frame that
+      # builds those rows is what used to exhaust the instance.
       - key: ECOMIND_ML_SAMPLE_ROWS
-        value: "30000"
+        value: "20000"
       - key: PYTHONUNBUFFERED
         value: "1"
+      # glibc otherwise opens one malloc arena per thread and never returns the
+      # arenas the pipeline's batch work leaves behind. Two arenas is plenty for
+      # a single uvicorn worker and keeps resident memory flat across stages.
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      # Trim aggressively instead of holding a large free heap for reuse.
+      - key: MALLOC_TRIM_THRESHOLD_
+        value: "131072"
