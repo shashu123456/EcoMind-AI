@@ -1,0 +1,21 @@
+flowchart TD
+    S1["1. Dataset Library"]
+    S2["2. Import Dataset"]
+    S3["3. Schema Discovery"]
+    S4["4. Data Quality"]
+    S5["5. Transformation"]
+    S6["6. Model Selection"]
+    G{"All six preparation<br/>stages complete?"}
+    S7["7. Anomaly Detection"]
+    S8["8. Energy Forecasting"]
+    S9["9. Action Plan"]
+    S10["10. Report"]
+    subgraph PREP["Preparation: stages 1 to 6"]
+        S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    end
+    subgraph DEC["Decision: stages 7 to 10"]
+        S7 --> S8 --> S9 --> S10
+    end
+    S6 --> G
+    G -- "yes" --> S7
+    G -- "no, return to stage 1" --> S1

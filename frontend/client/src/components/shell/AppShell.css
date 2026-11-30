@@ -556,21 +556,50 @@
 
 /* ══ Docked activity terminal: reserve real space, never cover content ══ */
 .eco-app--terminal .view-shell { padding-bottom: 252px; }
-.eco-app--terminal .stage-nav { margin-bottom: 0; bottom: 264px; }
 .eco-app--terminal .overview-footer, .eco-app--terminal .database-trace { margin-bottom: 0; }
 
-/* Step bar under every pipeline page: previous / next plus the next action. */
-.stage-nav { align-items: center; background: var(--eco-panel); border: 1px solid var(--eco-line); border-radius: 12px; display: flex; gap: 14px; justify-content: space-between; margin: 22px 0 4px; padding: 11px 14px; position: sticky; bottom: 66px; z-index: 9; }
-.stage-nav__side { align-items: center; background: transparent; border: 1px solid var(--eco-line); border-radius: 8px; color: var(--eco-text-soft); cursor: pointer; display: inline-flex; font: 10px/1 ui-monospace, monospace; gap: 6px; letter-spacing: .04em; padding: 8px 11px; text-transform: uppercase; transition: border-color .15s, color .15s; white-space: nowrap; }
-.stage-nav__side:hover:not(:disabled) { border-color: var(--eco-line-strong); color: var(--eco-text); }
-.stage-nav__side:disabled { cursor: default; opacity: .35; }
-.stage-nav__mid { align-items: center; display: flex; flex: 1; flex-wrap: wrap; gap: 4px 10px; justify-content: center; min-width: 0; text-align: center; }
-.stage-nav__step { color: var(--eco-text-muted); font: 9px/1 ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; width: 100%; }
-.stage-nav__hint { color: var(--eco-text-soft); font-size: 11px; line-height: 1.5; }
-.stage-nav__action { align-items: center; background: var(--eco-mint); border: 0; border-radius: 7px; color: #10241a; cursor: pointer; display: inline-flex; font: 10px/1 ui-monospace, monospace; gap: 5px; letter-spacing: .05em; padding: 7px 10px; text-transform: uppercase; }
-.stage-nav__action:disabled { cursor: progress; opacity: .6; }
-@media (max-width: 760px) { .stage-nav { align-items: stretch; flex-wrap: wrap; }.stage-nav__mid { order: -1; width: 100%; }.stage-nav__side { flex: 1; justify-content: center; } }
-@media (max-width: 880px) { .stage-nav { bottom: 54px; }.eco-app--terminal .stage-nav { bottom: 300px; } }
+/* ══ Pipeline dock: a launcher, never a bar across the page ══════════
+   The old sticky step bar covered the bottom of every pipeline page. The dock
+   keeps the same previous / next / record actions one click away and reserves
+   no space until the reader opens it. */
+.pipeline-dock { align-items: flex-end; display: flex; flex-direction: column; gap: 10px; position: fixed; right: 12px; top: 52%; transform: translateY(-50%); z-index: 13; }
+.pipeline-dock__launcher { align-items: center; background: color-mix(in srgb, var(--eco-panel-2) 94%, #07100b); border: 1px solid var(--eco-line-strong); border-radius: 12px 4px 4px 12px; box-shadow: -12px 14px 38px rgb(0 0 0 / 34%); color: var(--eco-text-soft); cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 9px 0 8px; transition: border-color .16s ease, background .16s ease, transform .16s ease; width: 40px; }
+.pipeline-dock__launcher > svg { color: var(--eco-text-muted); transition: color .16s ease; }
+.pipeline-dock__launcher:hover > svg { color: var(--eco-mint); }
+.pipeline-dock__launcher:hover { border-color: var(--eco-mint); transform: translateY(-1px); }
+.pipeline-dock__launcher:focus-visible { outline: 2px solid var(--eco-mint); outline-offset: 2px; }
+.pipeline-dock__badge { align-items: center; color: var(--eco-mint); display: grid; height: 30px; justify-items: center; position: relative; width: 30px; }
+.pipeline-dock__ring { inset: 0; position: absolute; transform: rotate(-90deg); }
+.pipeline-dock__ring-track { fill: none; stroke: rgb(182 243 107 / 16%); stroke-width: 2; }
+.pipeline-dock__ring-value { fill: none; stroke: var(--eco-mint); stroke-linecap: round; stroke-width: 2; transition: stroke-dashoffset .5s ease; }
+.pipeline-dock__label { align-items: center; display: flex; }
+.pipeline-dock__label > strong { color: var(--eco-mint); font: 8.5px/1 ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.pipeline-dock__panel { animation: dock-in .18s ease both; background: color-mix(in srgb, var(--eco-panel) 96%, #07100b); border: 1px solid var(--eco-line-strong); border-radius: 14px; box-shadow: 0 28px 80px rgb(0 0 0 / 50%); display: grid; gap: 11px; padding: 13px; position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); width: min(332px, calc(100vw - 76px)); }
+@keyframes dock-in { from { opacity: 0; transform: translate(8px, -50%) scale(.98); } to { opacity: 1; transform: translate(0, -50%); } }
+.pipeline-dock__head { align-items: flex-start; display: flex; gap: 10px; justify-content: space-between; }
+.pipeline-dock__title { display: grid; gap: 4px; }
+.pipeline-dock__eyebrow { color: var(--eco-text-muted); font: 8.5px/1 ui-monospace, monospace; letter-spacing: .13em; text-transform: uppercase; }
+.pipeline-dock__title strong { align-items: baseline; color: var(--eco-text); display: inline-flex; font-size: 13px; gap: 7px; }
+.pipeline-dock__title .mono-note { color: var(--eco-mint); font-size: 9px; }
+.pipeline-dock__head-right { align-items: center; display: flex; gap: 6px; }
+.pipeline-dock__state { border: 1px solid var(--eco-line); border-radius: 99px; color: var(--eco-text-muted); font: 8px/1 ui-monospace, monospace; letter-spacing: .09em; padding: 4px 7px; text-transform: uppercase; white-space: nowrap; }
+.pipeline-dock__state.is-recorded { border-color: rgb(182 243 107 / 34%); color: var(--eco-mint); }
+.pipeline-dock__close { background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--eco-text-muted); cursor: pointer; display: grid; height: 24px; place-items: center; width: 24px; }
+.pipeline-dock__close:hover { border-color: var(--eco-line); color: var(--eco-text); }
+.pipeline-dock__hint { color: var(--eco-text-soft); font-size: 11px; line-height: 1.55; margin: 0; }
+.pipeline-dock__rail { display: grid; gap: 4px; grid-template-columns: repeat(10, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.pipeline-dock__seg { align-items: center; background: var(--eco-panel-3); border: 1px solid var(--eco-line); border-radius: 5px; color: var(--eco-text-muted); cursor: pointer; display: flex; font: 8px/1 ui-monospace, monospace; height: 22px; justify-content: center; padding: 0; transition: background .14s ease, border-color .14s ease, color .14s ease; width: 100%; }
+.pipeline-dock__seg:hover { border-color: var(--eco-mint); color: var(--eco-text); }
+.pipeline-dock__seg.is-done { background: rgb(182 243 107 / 16%); border-color: rgb(182 243 107 / 36%); color: var(--eco-mint); }
+.pipeline-dock__seg.is-current { border-color: var(--eco-mint); color: var(--eco-text); box-shadow: 0 0 0 1px rgb(182 243 107 / 32%); }
+.pipeline-dock__foot { align-items: center; border-top: 1px solid var(--eco-line); display: flex; gap: 6px; justify-content: space-between; padding-top: 10px; }
+.pipeline-dock__ghost { align-items: center; background: transparent; border: 1px solid var(--eco-line); border-radius: 7px; color: var(--eco-text-soft); cursor: pointer; display: inline-flex; font: 9px/1 ui-monospace, monospace; gap: 4px; letter-spacing: .05em; padding: 7px 8px; text-transform: uppercase; transition: border-color .15s, color .15s; }
+.pipeline-dock__ghost:hover:not(:disabled) { border-color: var(--eco-line-strong); color: var(--eco-text); }
+.pipeline-dock__ghost:disabled { cursor: default; opacity: .35; }
+.pipeline-dock__primary { align-items: center; background: var(--eco-mint); border: 0; border-radius: 7px; color: #10241a; cursor: pointer; display: inline-flex; flex: 1; font: 9.5px/1 ui-monospace, monospace; gap: 5px; justify-content: center; letter-spacing: .05em; padding: 8px 9px; text-transform: uppercase; white-space: nowrap; }
+.pipeline-dock__primary:disabled { cursor: progress; opacity: .6; }
+@media (max-width: 880px) { .pipeline-dock { right: 8px; top: 48%; } }
+@media (max-width: 620px) { .pipeline-dock { right: 6px; top: 44%; } .pipeline-dock__launcher { width: 38px; } .pipeline-dock__panel { width: min(320px, calc(100vw - 58px)); } }
 @media (max-width: 1180px) { .eco-app--terminal .view-shell { padding-bottom: 300px; } }
 @media (max-width: 620px) { .eco-app--terminal .view-shell { padding-bottom: 330px; } }
 

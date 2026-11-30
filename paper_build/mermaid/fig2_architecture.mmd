@@ -1,0 +1,12 @@
+flowchart TD
+    BR["Browser: React 19 and TypeScript<br/>single-page application"]
+    API["FastAPI: authentication,<br/>upload limits, stage order"]
+    SVC["Analytics services: schema, quality,<br/>transformation, model race, anomaly,<br/>forecast, actions, report"]
+    DB[("SQLite in WAL mode:<br/>23 tables, versioned<br/>stage snapshots")]
+    CT["Shared contracts: schema, tariff,<br/>carbon factor, baseline version"]
+    BR -->|"HTTP/JSON"| API
+    API -->|"server-sent events"| BR
+    API --> SVC
+    SVC --> DB
+    CT --- SVC
+    CT --- DB

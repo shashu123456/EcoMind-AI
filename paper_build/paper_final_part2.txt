@@ -1,0 +1,130 @@
+**IV. DATA PREPARATION AND QUALITY**
+
+The evaluation uses the UCI Electricity Load Diagrams 2011–2014 data set, distributed through Zenodo [15]. Its export holds 236,757 hourly rows from nine whole-building meters covering roughly three years, projected onto our 14-column schema of timestamp, meter identifier, energy, voltage, power factor, temperature, humidity and occupancy. Of those rows, 235,574 carry both a usable timestamp and an energy value and are scanned by the anomaly stage. The provenance record keeps the DOI, the licence (CC BY 4.0), the source URL and the collection method. The Building Data Genome Project 2 [16] is not part of this evaluation.
+
+Import keeps the source row count and records the date range, the number of meters and the number of buildings. Schema Discovery then gives each column a role: timestamp, meter identifier, target, exogenous numeric, categorical or metadata. Every assignment carries its evidence, such as the share of parseable timestamps, the count of distinct identifiers or a set of sample values. The platform does not guess quietly. A low-confidence assignment is flagged on the schema page and can be corrected before any quality rule runs.
+
+Data Quality tests five dimensions: completeness, validity, consistency, timeliness and accuracy. All the rules are structural. Completeness counts missing cells, validity checks semantic bounds and blank identifiers, consistency looks for duplicate rows and for timestamp order within each meter, timeliness compares the median sampling interval against missed intervals, and accuracy tests for a constant voltage signal where a voltage column exists. The five dimensions carry equal weight, critical rules tolerate no violation, and a rule passes at 80 for informational and warning levels and at 70 for critical ones. Statistical outliers are left out on purpose, since a high reading is something for the anomaly stage to explain rather than a defect in the data [7], [8].
+
+**TABLE I. DATA-QUALITY EVIDENCE FOR THE REFERENCE DATA SET**
+
+h>
+
+| **Dimension** | **Rule** | **Result on reference set** |
+| --- | --- | --- |
+| Completeness | Missing values | 99.96% (1,183 of 3,314,598 cells) |
+| Validity | Semantic bounds | 100% (1,177,870 values checked) |
+| Validity | Identifiers | 100% (0 blank; 9 assets) |
+| Consistency | Duplicates | 99.99% (27 duplicate rows) |
+| Consistency | Timestamp order | 99.99% (27 rows; 9 series) |
+| Timeliness | Hourly gaps | 100% (0 missed; 3,600 s median) |
+| Accuracy | Sensor health | Not triggered (no voltage column) |
+
+The resulting quality score is 99.8. Missing values appear only in energy, where 1,183 of 3,314,598 cells are empty, or 0.04%; the affected meter column is 99.5% complete. Across nine meter series there are 27 duplicate rows and 27 rows whose timestamps fall out of order, both at a rate near 0.0001. Nothing is missing at the median cadence of 3,600 s, and all 1,177,870 values tested against semantic bounds pass. These figures describe a clean public data set. They are not a promise that a utility export will score as well.
+
+Transformation records five steps: normalising column names and types, encoding categorical fields, scaling numeric features, aggregating to the modelling grain, and deriving calendar and lag features. Fitting happens only on the training portion of the chronological split, which keeps leakage out. The matrix that results has eight features: occupancy count, weekend flag, month, temperature, hour of day, day of week, one-hour lag and humidity. After the 60,000-row cap the most recent 59,414 rows are kept, the last 30% is held out, and 41,589 rows remain for training. The model race and the forecast stage both use this same matrix contract.
+
+**V. MODEL SELECTION**
+
+Six regressors are trained on that one matrix and split: linear regression, ridge regression, gradient boosting, extra trees, XGBoost and random forest. The split is chronological and holds out the last 30%, because a random split would allow the model to learn from the future. Numeric features are min-max scaled inside the training portion. Each candidate records R², RMSE, MAE, training time and feature contributions. The aim is not to arrive at the most complex model available; it is to let the data pick among plausible families and to leave a record of why it picked.
+
+Candidates are ranked by a composite that rewards accuracy, error and speed together:
+
+S = 0.50 R²n + 0.35 RMSEn + 0.15 Speedn (1)
+
+Each term is min-max normalised across the six candidates, with R² and Speed oriented so that higher is better and RMSE so that lower is better. A margin of 0.02 or less between the top two is reported as a near-tie. The model record keeps the winning criterion and the criteria that lost, so a reader can tell whether the winner was more accurate or simply faster.
+
+**TABLE II. MODEL RACE ON ONE CHRONOLOGICAL SPLIT (RMSE AND MAE IN kWh)**
+
+h>
+
+| **Model** | **R²** | **RMSE** | **MAE** | **Time (s)** | **Score** |
+| --- | --- | --- | --- | --- | --- |
+| Linear | 0.0779 | 1015.27 | 364.91 | 0.059 | 1.000 |
+| Ridge | 0.0779 | 1015.27 | 364.91 | 0.401 | 0.998 |
+| Gradient boosting | −0.1034 | 1110.57 | 398.04 | 22.917 | 0.558 |
+| Extra trees | −0.3399 | 1223.81 | 401.03 | 13.489 | 0.176 |
+| XGBoost | −0.3824 | 1243.10 | 504.94 | 5.230 | 0.138 |
+| Random forest | −0.3891 | 1246.08 | 485.32 | 33.088 | 0.000 |
+
+Linear regression takes the top composite of 1.000, but calling it a tie with ridge would be closer to the truth: the margin is 0.0016, and the two models share the same R² with almost identical RMSE and MAE. Linear is chosen for its 0.059 s training time, not for accuracy. Gradient boosting and the tree ensembles return negative R² on the held-out period, which means they do worse than predicting the mean. That is a useful negative result. With eight features and a highly variable target, the flexible models fit the training period and fail to carry forward.
+
+The linear coefficients also make the data legible instead of hiding it behind a mechanism. Occupancy count accounts for 48.6% of scaled importance, the weekend flag for 32.7%, month for 18.3% and temperature for 6.6%, while the remaining calendar and lag terms each fall below 2%. An R² of 0.0779 fits a data set in which whole-building consumption is driven by equipment, weather and occupancy behaviour that the export does not observe. The platform shows that value as it is. It does not substitute a training score or a friendlier split.
+
+**VI. ANOMALY DETECTION**
+
+The detector is statistical by choice. A learned anomaly model would need labelled faults, and the reference data set has none. Instead we build a baseline from each meter's own history and ask whether a reading is unusually high for that meter at that hour. The answer then arrives in the units an operator already works with: expected kWh, actual kWh, excess kWh, the ratio to baseline and the number of consecutive readings.
+
+For meter m, hour-of-week h and hour-of-day d, the baseline blends a fine weekly profile with a coarser daily one:
+
+b(m,h) = w · bhow(m,h) + (1 − w) · bhod(m,h), w = n/(n+4) (2)
+
+Here b_how and b_hod are medians and n is the number of samples in the hour-of-week bin, capped at eight. A well-populated bin is trusted more, and a sparse one leans on the daily profile. Medians rather than means are used so that one past spike cannot lift the baseline and mask the next.
+
+Normal variation is measured by the median absolute deviation of the residuals, with a floor that stops a near-constant meter from turning rounding noise into a large score:
+
+s(m) = max(0.6745 · MAD(rm), 0.05) (3)
+
+Only positive residuals count as waste. A reading is flagged once its robust z-score passes six, which is the configured threshold of 0.60 times the saturation constant of ten. A persistence term weights the episode score so that a sustained run ranks above a lone spike:
+
+score = clip[ (z̄/10) · (0.75 + 0.25 · min(1, (k−1)/24)), 0, 1 ] (4)
+
+where z̄ is the mean robust z-score inside the episode and k is its number of readings. Scores of 0.90, 0.75 and 0.60 separate critical, high and moderate severity, and anything lower is low. Consecutive flagged readings merge into a single episode, and a gap longer than one sampling interval closes it, so a fault lasting a day does not appear as twenty-four separate alerts.
+
+Each episode receives one reason code from an ordered rule set. A short and extreme event is an extreme spike. A run of at least three readings staying above five times baseline is sustained overuse. A run that falls entirely on a weekend is a weekend anomaly, and one that falls entirely between 22:00 and 05:00 is night usage. A run of at least 24 readings below baseline is an equipment failure, a steady 1.00–1.25× run is meter drift, and an exact mirror of a peer meter is a wrong-room map. A second check reports a meter that reads below 2% of its typical value for six hours or more as an equipment failure with zero excess energy, since the risk there is an unmonitored load rather than wasted energy.
+
+Fig. 3 traces one reading through the whole path to an actionable episode. The pass runs per meter, so a site-wide baseline cannot conceal a meter that is abnormal against its own record. Only positive residuals are flagged, and consecutive flags are merged before a reason code and a price are attached.
+
+![](<IMAGE>)
+
+**Fig. 3. Anomaly-detection pipeline. The same pass runs on every meter, only positive residuals are flagged, and consecutive flags are merged into one episode.**
+
+On the reference set the detector returned 5,541 episodes, or 2.35% of the 235,574 scanned readings. Together they represent 15.15 GWh of excess energy, Rs. 2.82 million and 7,577 t CO2. The scan took 57.4 s, roughly 4,100 readings per second. Fig. 4 sets episode counts beside extra energy, and the two views disagree in an informative way: extreme spikes are fewer than sustained overuse yet account for 10.86 GWh, while 3,655 sustained episodes account for 3.74 GWh. Weekend and night episodes carry less energy but are the most directly actionable, because they usually point to a schedule that was left running.
+
+![](<IMAGE>)
+
+**Fig. 4. Anomaly episodes by cause. (a) Episode count on a log scale. (b) Extra energy in GWh.**
+
+Severity is concentrated in the high band. There are 3,051 high episodes carrying 12.15 GWh, 220 critical episodes carrying 1.73 GWh, 522 moderate episodes carrying 0.42 GWh and 1,748 low episodes carrying 0.86 GWh. Two stopped-meter episodes also appeared for BLDG-003-MTR: 23 consecutive hours at 0.000 kWh against a usual 205 kWh per hour. That case is reported as an equipment failure with zero excess, because the operational risk is a load that nobody is watching.
+
+**VII. FORECASTING AND COST**
+
+The forecast stage loads the selected model and the feature list stored with it. If that model is unavailable, or its schema has moved, the stage refits on the same matrix and marks the run as retrained. Backtesting uses a chronological holdout rather than a random sample, and on the reference run the chosen linear model reports R² 0.0779 and 49.23% MAPE. Both numbers follow from a noisy target with many near-zero hours, where a small absolute error becomes a large percentage error. They are reported as measured.
+
+The 24-hour, 7-day and 30-day horizons are produced recursively from the selected model. The 12-month view instead applies a damped trend to monthly totals, because a year of hourly recursion would compound error beyond what this data can support. An uncertainty band, derived from the held-out residuals, travels with the forecast rather than being assumed fixed, and a calibration factor is stored per run so that bands can be compared across horizons.
+
+Cost and carbon come from one shared model. Energy used between 09:00 and 22:00 is priced at Rs. 0.28/kWh, energy between 22:00 and 24:00 at Rs. 0.17/kWh, and off-peak energy at Rs. 0.09/kWh. Carbon is taken as 0.5 kg CO2/kWh. Anomaly excess, forecast energy and recommended savings all pass through the same functions, which is why the three views reconcile. The tariff is a configurable assumption, not a statement about any particular utility.
+
+**TABLE III. FORECAST OUTPUTS FOR THE REFERENCE RUN**
+
+h>
+
+| **Horizon** | **Energy** | **Cost (Rs.)** | **CO2 (t)** | **Basis** |
+| --- | --- | --- | --- | --- |
+| 24 hours | 117.1 MWh | 23,402 | 58.6 | Recursive |
+| 7 days | 802.3 MWh | 153,649 | 401.2 | Recursive |
+| 30 days | 3.45 GWh | 661,700 | 1,723.1 | Recursive |
+| 12 months | 42.77 GWh | — | 21,386.9 | Damped trend |
+
+The 30-day figure sums nine building-level forecasts and is therefore an estate total, not a single meter projection. The 12-month figure is a planning estimate with a wider band, and it carries no cost total in this run: the platform leaves the field empty rather than inventing a tariff for a horizon over which prices will move. That is a deliberate limit on the output, not a calculation that failed.
+
+**VIII. RECOMMENDATIONS AND REPORTING**
+
+The action stage converts episodes into maintenance actions through a playbook. Savings are never the full excess. Each class has a recovery fraction that can be defended: 0.70 for sustained overuse, 0.55 for night usage, 0.40 for weekend anomalies, 0.10 for extreme spikes, and 0.00 for equipment failure, meter drift and wrong-room mapping. The fractions encode the difference between a standing condition that a schedule change can remove and a transient event or measurement error that it cannot. Overlapping episodes are grouped before savings are computed, so the same excess is never counted twice.
+
+Payback is installed cost divided by the monthly recoverable saving. Beyond 12 months an action is marked marginal, and beyond 36 months it is reported as not viable rather than as a precise number of months. Priority comes from rank within the current estate rather than from a fixed rupee threshold, since a three-meter site and a five-hundred-meter campus differ by orders of magnitude. An action also becomes P1 whenever its absolute monthly saving exceeds Rs. 4,000, which lets a small estate surface a material item.
+
+The reference run produced 34 actions with a combined estimated saving of 3.95 GWh and Rs. 790,782 against an installed cost of Rs. 90,000. Table IV lists the top three. BLDG-009-MTR is the largest single opportunity at 968,917 kWh and Rs. 193,783 over the assessment window, with a payback of 0.8 months and confidence 0.82. BLDG-001 and BLDG-004 follow at 481,226 kWh and 371,980 kWh. All three are scheduling and setpoint actions rather than capital replacements, which is why the paybacks are short.
+
+**TABLE IV. TOP ACTIONS IN THE REFERENCE RUN (34 ACTIONS TOTAL)**
+
+h>
+
+| **Meter** | **Saving (kWh)** | **Saving (Rs.)** | **Payback** | **Conf.** |
+| --- | --- | --- | --- | --- |
+| BLDG-009-MTR | 968,917 | 193,783 | 0.8 mo | 0.82 |
+| BLDG-001-MTR | 481,226 | 96,245 | 1.7 mo | 0.82 |
+| BLDG-004-MTR | 371,980 | 74,396 | 2.2 mo | 0.82 |
+| BLDG-008-MTR | 265,461 | 53,092 | 3.1 mo | 0.82 |
+
+The report stage assembles twelve fixed sections, running from estate summary and data quality through anomaly detail and forecast to priority actions and a method appendix. Every chart is accompanied by a written reading of it, and the stored report exports in six formats. The report is not a narrative written after the analysis; it reads the same stored snapshots the interface uses. That is where traceability is tested in practice, because a reader can move from a sentence in the report back to the anomaly, the baseline and the tariff that produced it.

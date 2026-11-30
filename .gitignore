@@ -67,6 +67,9 @@ $RECYCLE.BIN
 # Agent session transcripts
 session-ses_*.md
 
+# Paper build proofs (regenerate with paper_build/build_docx.py)
+paper_build/pdf/
+
 # Stray artifacts this repo has carried
 .cloud-attachments/
 *.bak
